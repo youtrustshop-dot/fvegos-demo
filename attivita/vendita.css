@@ -304,3 +304,8 @@
 .garanzia-sigillo b{width:auto;aspect-ratio:auto;background:none;color:var(--fg);font:590 30px var(--display);letter-spacing:-.05em;line-height:1}
 .garanzia-sigillo small{font-size:12.5px;color:var(--fg-3)}
 .garanzia{border-color:var(--line)}
+/* Garanzia senza riquadro: una frase grande tra due righe sottili (19/12) */
+.garanzia{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:clamp(40px,6vw,72px) 0 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line);text-align:center}
+.garanzia-tit{display:block;font-size:14px;color:var(--fg-3);letter-spacing:.02em;margin-bottom:14px}
+.garanzia h3{font-size:clamp(28px,4.2vw,48px);line-height:1.08;letter-spacing:-.045em;max-width:20em;margin:0 auto;text-wrap:balance}
+.garanzia p{margin:16px auto 0;max-width:34em;font-size:17px}

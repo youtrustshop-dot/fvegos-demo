@@ -9,8 +9,8 @@
 <title>Conti che Tornano · Fvegos per le attività</title>
 <meta name="description" content="Carta fedeltà nel Wallet dei clienti per bar, ristoranti, saloni e palestre. Notifiche quando vuoi tu, i clienti tornati contati dall'app. 14 giorni gratis.">
 <link rel="icon" href="../risorse/carbonio/icon.png">
-<link rel="stylesheet" href="stile.css?v=15">
-<link rel="stylesheet" href="vendita.css?v=15">
+<link rel="stylesheet" href="stile.css?v=16">
+<link rel="stylesheet" href="vendita.css?v=16">
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -21,7 +21,6 @@
     <nav class="nav-links" aria-label="Sezioni">
       <a href="#circuito">Il circuito</a>
       <a href="#come">Come funziona</a>
-      <a href="#rende">Quanto rende</a>
       <a href="#offerta">Piani e garanzia</a>
     </nav>
     <a class="btn p small" href="#prenota" data-apri="prenota">Prova gratis</a>
@@ -33,7 +32,6 @@
   <nav aria-label="Menu">
     <a href="#circuito">Il circuito</a>
     <a href="#come">Come funziona</a>
-    <a href="#rende">Quanto rende</a>
     <a href="#offerta">Piani e garanzia</a>
     <a href="#domande">Domande</a>
   </nav>
@@ -109,7 +107,7 @@
   <div class="wrap tre-link">
     <a class="riquadro entra" href="#come"><span data-ico="wallet"></span><span><b>Nel Wallet, senza app</b>Il cliente inquadra il QR alla cassa</span><span data-ico="freccia"></span></a>
     <a class="riquadro entra d1" href="#circuito"><span data-ico="orologio"></span><span><b>Notifiche quando vuoi tu</b>Ti diciamo quali ore sono vuote</span><span data-ico="freccia"></span></a>
-    <a class="riquadro entra d2" href="#rende"><span data-ico="euro"></span><span><b>Sai chi torna</b>I clienti tornati dopo ogni notifica</span><span data-ico="freccia"></span></a>
+    <a class="riquadro entra d2" href="#offerta"><span data-ico="euro"></span><span><b>Sai chi torna</b>I clienti tornati dopo ogni notifica</span><span data-ico="freccia"></span></a>
   </div>
 </section>
 
@@ -157,24 +155,6 @@
   </div>
 </section>
 
-<!-- Quanto rende -->
-<section class="sec" id="rende">
-  <div class="wrap duo">
-    <div>
-      <h2 class="entra titolo-sez">Il tuo conto, con ipotesi prudenti.</h2>
-      <p class="lead entra d1">Sposta i cursori con i tuoi numeri. Quelli veri li vedi nell'app dopo il primo mese.</p>
-      <div class="scheda entra d1">
-        <div class="cursore"><label for="r-clienti">Clienti diversi in un mese <output id="ro-clienti">1.200</output></label><input id="r-clienti" type="range" min="100" max="3000" step="50" value="1200"></div>
-        <div class="cursore"><label for="r-scontrino">Scontrino medio <output id="ro-scontrino">18 €</output></label><input id="r-scontrino" type="range" min="3" max="80" step="1" value="18"></div>
-        <div class="cursore"><label for="r-margine">Ti resta, su ogni scontrino <output id="ro-margine">60%</output></label><input id="r-margine" type="range" min="15" max="75" step="5" value="60"></div>
-        <div class="cursore"><label for="r-ritorno">Iscritti che tornano dopo una notifica <output id="ro-ritorno">6%</output></label><input id="r-ritorno" type="range" min="1" max="15" step="1" value="6"></div>
-      </div>
-      <p class="nota">Ipotesi: si iscrive alla carta un cliente su tre. Prezzi IVA esclusa.</p>
-    </div>
-    <div class="ricevuta entra d1" id="ricevuta" aria-live="polite"></div>
-  </div>
-</section>
-
 <!-- Piani e garanzia -->
 <section class="sec" id="offerta">
   <div class="wrap">
@@ -186,11 +166,9 @@
     <div class="piani" id="piani"></div>
     <p class="nota entra" style="margin-top:14px">Prezzi e limiti dei piani di esempio, da sostituire con quelli definitivi. Prova di 14 giorni con carta, disdetta prima del giorno 15 senza addebiti. IVA esclusa. Notifiche in più: pacchetti da 10 a 4,90 €.</p>
     <div class="garanzia entra" id="garanzia">
-      <div class="garanzia-sigillo" aria-hidden="true"><b>1°</b><small>mese</small></div>
-      <div>
-        <h3>Se nel primo mese pagato nessun cliente torna con la carta, il secondo è gratis.</h3>
-        <p>Lo conta l'app da sola: timbri dei clienti tornati dopo una notifica. Nessun modulo, nessuna discussione.</p>
-      </div>
+      <span class="garanzia-tit">Garanzia del primo mese</span>
+      <h3>Se nel primo mese pagato nessun cliente torna con la carta, il secondo mese è gratis.</h3>
+      <p>Lo conta l'app da sola, con i timbri dei clienti tornati dopo una notifica. Nessun modulo da compilare.</p>
     </div>
   </div>
 </section>
@@ -250,8 +228,8 @@
 
 <script src="../risorse/carbonio/segno.js"></script>
 <script src="../risorse/carbonio/citta.js"></script>
-<script src="js/comune.js?v=15"></script>
-<script src="js/metallo.js?v=15"></script>
-<script src="js/vendita.js?v=15"></script>
+<script src="js/comune.js?v=16"></script>
+<script src="js/metallo.js?v=16"></script>
+<script src="js/vendita.js?v=16"></script>
 </body>
 </html>

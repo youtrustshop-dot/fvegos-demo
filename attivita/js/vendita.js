@@ -169,7 +169,7 @@
       <div class="riga tot ${netto > 0 ? 'verde' : ''}"><span>Ti resta</span><span>${netto >= 0 ? '' : '- '}${euro(Math.abs(netto))}</span></div>
       <p style="margin-top:12px;font-size:14px;line-height:1.5">${netto > 0 ? 'Con questi numeri il piano si ripaga.' : 'Con questi numeri non si ripaga: prova i 14 giorni e guarda i tuoi.'}</p></div>`;
   };
-  $$('#rende input').forEach(i => i.addEventListener('input', conto)); conto();
+  if ($('#rende')) { $$('#rende input').forEach(i => i.addEventListener('input', conto)); conto(); }
 
   /* Prenotazione: prepara il messaggio, non lo manda */
   const dlg = $('#prenota');
