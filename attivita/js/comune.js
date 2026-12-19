@@ -91,7 +91,8 @@ FV.barra = () => {
       const ctaFuori = c ? c.bottom < 0 : y > hero.offsetTop + hero.offsetHeight * .7;
       const offerta = FV.$('#offerta'), r = offerta?.getBoundingClientRect();
       const sopraOfferta = r && r.top < innerHeight && r.bottom > 0;
-      fisso.classList.toggle('su', ctaFuori && !sopraOfferta);
+      const piede = FV.$('.piede')?.getBoundingClientRect(), sulPiede = piede && piede.top < innerHeight;
+      fisso.classList.toggle('su', ctaFuori && !sopraOfferta && !sulPiede);
     }
     ultimo = y;
   };

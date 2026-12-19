@@ -197,7 +197,7 @@
   const piani = [
     {nome: 'Base', mese: 24.9, per: 'Un locale che parte', voci: ['1 sede', '2 account staff', '8 notifiche al mese', 'Fino a 500 carte nel Wallet', 'Ore vuote e clienti tornati']},
     {nome: 'Pro', mese: 59, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['1 sede', '5 account staff', '30 notifiche al mese', 'Carte illimitate', 'Notifiche programmate', 'Premi diversi per cliente']},
-    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']},
+    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', rete: true, voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']},
     {nome: 'Su misura', mese: 0, per: 'Catene e franchising', voci: ['Sedi senza limite', 'Una persona dedicata', 'Notifiche su misura', 'Collegamento alla tua cassa', 'Carta col tuo marchio']}
   ];
   let periodo = 'mese';
@@ -205,7 +205,7 @@
     $('#piani').innerHTML = piani.map(p => {
       if (!p.mese) return `<article class="piano-card misura"><h3>${p.nome}</h3><p class="per">${p.per}</p><div class="cifra"><b>A preventivo</b></div><p class="risparmio">Prezzo sul tuo numero di sedi</p><ul>${p.voci.map(x => `<li>${FV.ico('ok')}${x}</li>`).join('')}</ul><a class="btn s largo" href="#prenota" data-apri="prenota">Chiedi il prezzo per le tue sedi</a></article>`;
       const prezzo = periodo === 'anno' ? p.mese * 10 : p.mese;
-      return `<article class="piano-card${p.top ? ' top' : ''}">${p.top ? '<span class="consigliato">Il più scelto</span>' : ''}
+      return `<article class="piano-card${p.top ? ' top' : ''}${p.rete ? ' rete' : ''}">${p.top ? '<span class="consigliato">Il più scelto</span>' : ''}${p.rete ? '<span class="etichetta-rete">Per più sedi</span>' : ''}
         <h3>${p.nome}</h3><p class="per">${p.per}</p>
         <div class="cifra"><b>${euro(prezzo, prezzo % 1 ? 2 : 0)}</b><span>${periodo === 'anno' ? 'all\'anno' : 'al mese'}</span></div>
         <p class="risparmio">${periodo === 'anno' ? 'Risparmi ' + euro(p.mese * 2, p.mese % 1 ? 2 : 0) : 'Disdici quando vuoi'}</p>
