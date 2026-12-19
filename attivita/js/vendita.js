@@ -22,7 +22,7 @@
     palestra: {totale: 10, premio: 'una settimana in più', costo: 4, scontrino: 45}
   };
   const salvata = FV.store.get('carta', null);
-  /* Codice di chi ha portato il locale (agente o zona), letto dal link: ?codice=TO-FEDERICO */
+  /* Codice di chi ha portato il locale (agente AI e zona), letto dal link: ?codice=AI-TORINO */
   const codice = (new URLSearchParams(location.search).get('codice') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 24).toUpperCase();
   let settore = document.body.dataset.settore || salvata?.settore || 'pizzeria';
   let nomeLocale = salvata && salvata.nome !== 'Il tuo locale' ? salvata.nome : '';

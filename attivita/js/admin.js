@@ -1,5 +1,5 @@
 'use strict';
-/* Admin: prove di 14 giorni, attività che pagano, notifiche usate, agenti per paese. */
+/* Admin: prove di 14 giorni, attività che pagano, agenti AI per canale e paese. */
 (() => {
   const {$, $$, esc, euro, ico} = FV;
   const locali = [
@@ -11,7 +11,7 @@
   ];
   const prezzo = {Base: 24.9, Pro: 59, Rete: 99, Prova: 0};
   const imbuto = [['Prove iniziate', 26], ['QR al banco', 19], ['Prima notifica', 15], ['Passati a pagamento', 9]];
-  const agenti = [['Federico', 'Italia', 14, 5], ['Agente A', 'Spagna', 7, 2], ['Agente B', 'Polonia', 5, 2]];
+  const agenti = [['Grok Bot', 'Email', 'Italia', 120, 14, 6, 3], ['Hermes', 'Instagram', 'Spagna', 80, 11, 4, 1], ['Grok Bot', 'WhatsApp', 'Italia', 40, 9, 3, 1]];
   const mrr = locali.reduce((a, l) => a + prezzo[l.piano], 0);
   const stato = l => l.piano !== 'Prova' ? ['ok', 'Paga'] : !l.qr ? ['no', 'Manca il QR'] : l.t ? ['ok', 'Clienti tornati'] : ['att', 'Nessuna notifica'];
 
@@ -27,8 +27,12 @@
     <section class="scheda c4"><span class="etichetta">Locali</span>
       <div class="scorre"><table class="tabella"><thead><tr><th>Attività</th><th>Città</th><th>Piano</th><th>Giorni</th><th>Tornati</th><th>Notifiche del mese</th><th>QR</th><th>Stato</th></tr></thead>
       <tbody>${locali.map(l => { const [c, t] = stato(l); return `<tr><td><b>${esc(l.n)}</b></td><td>${l.c}</td><td>${l.piano}</td><td>${l.piano === 'Prova' ? l.g + ' / 14' : l.g}</td><td>${l.t}</td><td>${l.notif}</td><td>${l.qr ? 'Sì' : 'No'}</td><td><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</tbody></table></div></section>
-    <section class="scheda c4"><span class="etichetta">Agenti · pagati quando il locale passa a pagamento</span>
-      <div class="scorre"><table class="tabella"><thead><tr><th>Nome</th><th>Paese</th><th>Prove portate</th><th>Passate a pagamento</th></tr></thead>
-      <tbody>${agenti.map(([n, p, v, f]) => `<tr><td><b>${n}</b></td><td>${p}</td><td>${v}</td><td>${f}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <section class="scheda c4"><span class="etichetta">Agenti AI · ogni messaggio parte solo dopo l'approvazione</span>
+      <div class="scorre"><table class="tabella"><thead><tr><th>Agente</th><th>Canale</th><th>Paese</th><th>Locali contattati</th><th>Risposte</th><th>Prove attivate</th><th>Passate a pagamento</th></tr></thead>
+      <tbody>${agenti.map(([n, c, p, v, r, a, f]) => `<tr><td><b>${n}</b></td><td>${c}</td><td>${p}</td><td>${v}</td><td>${r}</td><td>${a}</td><td>${f}</td></tr>`).join('')}</tbody></table></div></section>
+    <section class="scheda c4"><span class="etichetta">Da approvare</span>
+      <div class="allarme">${ico('messaggio')}<span><b>14 primi messaggi</b> scritti da Grok Bot per saloni di Torino. Nessuno parte finché non li approvi.</span></div>
+      <div class="allarme">${ico('messaggio')}<span><b>3 risposte</b> di Hermes a titolari con domande sul prezzo. Da guardare prima dell'invio.</span></div>
+    </section>`;
   $$('.segmenti button').forEach(b => b.addEventListener('click', () => { $$('.segmenti button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); FV.toast('Nella dimostrazione i dati sono gli stessi.'); }));
 })();
