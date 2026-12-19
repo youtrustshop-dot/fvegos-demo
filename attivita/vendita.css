@@ -289,3 +289,5 @@
   .piani::-webkit-scrollbar{display:none}
   .piani>*{flex:0 0 84%;scroll-snap-align:center}
 }
+.settori button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.settori button[aria-pressed=true] svg{color:var(--bg)}
