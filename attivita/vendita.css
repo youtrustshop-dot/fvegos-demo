@@ -276,3 +276,16 @@
 .fvt-pins button{border-color:#ffffff40;color:#e6ecea}
 .fvt-pins button[aria-pressed=true]{background:#f7fbfa;color:#060809;font-weight:700}
 .fvt-pins button[aria-pressed=true] svg{color:#0b7a3e}
+
+.spot small.tornati,#spot small.tornati{display:block;margin-top:8px;color:var(--fg-2)}
+#spot small.tornati b{display:inline;font-size:inherit;color:var(--mint);font-weight:700}
+
+/* Pagina più corta: meno aria fra le sezioni, foto più basse, finale più stretto */
+#come,#rende,#offerta,#domande,#circuito{padding-block:clamp(56px,7vw,96px)}
+.momento img{aspect-ratio:16/10}
+.finale{padding:clamp(80px,9vw,120px) 0}
+@media (max-width:899px){
+  .piani{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad,20px)*-1);padding:4px var(--pad,20px) 12px;scrollbar-width:none}
+  .piani::-webkit-scrollbar{display:none}
+  .piani>*{flex:0 0 84%;scroll-snap-align:center}
+}

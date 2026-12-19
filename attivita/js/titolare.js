@@ -20,14 +20,14 @@
   const base = nomi.map((n, i) => ({
     id: i, nome: n, timbri: [7, 3, 9, 1, 5, 2, 8, 4, 0, 6, 3, 1, 5, 2][i],
     giorni: [4, 26, 9, 41, 12, 33, 6, 19, 52, 15, 28, 61, 8, 37][i],
-    gruppo: i % 2 ? 'controllo' : 'invitati', consenso: i !== 11
+    tornato: i % 3 === 0, consenso: i !== 11
   }));
-  const stato = store.get('titolare', {clienti: base, approvato: false, timbriOggi: 23});
-  const salva = () => store.set('titolare', stato);
+  const stato = store.get('titolare-v2', {clienti: base, approvato: false, timbriOggi: 23, mandate: 12});
+  const salva = () => store.set('titolare-v2', stato);
   const soglia = 21; /* giorni oltre i quali un cliente è "da invitare" (il doppio del suo ritmo, semplificato) */
 
   const iniz = n => n.split(/\s+/).map(p => p[0]).join('').slice(0, 2);
-  const daInvitare = () => stato.clienti.filter(c => c.gruppo === 'invitati' && c.consenso && c.giorni > soglia);
+  const daInvitare = () => stato.clienti.filter(c => c.consenso && c.giorni > soglia);
 
   /* Approva con il dito: si trascina la manopola fino in fondo, oppure Invio con la tastiera */
   const slitta = (el, fatto) => {
@@ -50,27 +50,27 @@
       <h1 class="saluto">Buonasera<small>Martedì · oggi ${stato.timbriOggi} timbri</small></h1>
       <div class="kpi">
         <div class="scheda tasto"><span class="etichetta">Clienti con la carta</span><span class="numero">${num(212)}</span><span class="delta">+9 questa settimana</span></div>
-        <div class="scheda tasto"><span class="etichetta">Margine in più, finora</span><span class="numero">${euro(422)}</span><span class="delta">giorno 47 di 90</span></div>
+        <div class="scheda tasto"><span class="etichetta">Tornati dopo una notifica</span><span class="numero">${num(38)}</span><span class="delta">questo mese</span></div>
       </div>
-      <div class="sezione-t"><h2>Da approvare</h2></div>
-      ${stato.approvato ? `<div class="scheda tasto"><p class="riga">${ico('ok', 'ok-ico')}<span><b>Invito approvato.</b> Parte martedì alle 17 verso 31 clienti che non vengono da più di tre settimane.</span></p></div>` : `
+      <div class="sezione-t"><h2>Ora vuota in arrivo</h2></div>
+      ${stato.approvato ? `<div class="scheda tasto"><p class="riga">${ico('ok', 'ok-ico')}<span><b>Notifica mandata.</b> È arrivata ora sul telefono di ${inv.length ? 31 : 0} clienti che non vengono da più di tre settimane. Ti diciamo chi torna.</span></p></div>` : `
       <div class="azione">
-        <span class="mono">Invito per martedì 19-21</span>
+        <span class="mono">Martedì 19-21 di solito è vuoto</span>
         <div class="bolla">Ciao, martedì sera da noi c'è posto e si mangia con calma. Ti aspettiamo: con il prossimo timbro ti avvicini alla margherita.</div>
-        <p class="nota">Va a 31 clienti del gruppo invitati che non vengono da più di 3 settimane e hanno accettato i messaggi. Prezzo pieno, nessuno sconto.</p>
-        <div class="slitta" id="slitta"><span class="scia"></span><button class="manopola" type="button" aria-label="Approva l'invito">${ico('freccia')}</button><span class="t">Trascina per approvare</span></div>
-        <span class="conto-48">${ico('orologio')}Approva entro 31 ore: è una delle due condizioni della garanzia.</span>
-        <div class="riga-btn"><button class="btn s small" type="button" id="modifica">Cambia il testo</button><button class="btn s small" type="button" id="salta">Questa volta no</button></div>
+        <p class="nota">Va a 31 clienti che non vengono da più di 3 settimane e hanno accettato le notifiche. Prezzo pieno, nessuno sconto.</p>
+        <div class="slitta" id="slitta"><span class="scia"></span><button class="manopola" type="button" aria-label="Manda la notifica">${ico('freccia')}</button><span class="t">Trascina per mandare</span></div>
+        <span class="mono">Notifiche del mese: ${stato.mandate} su 30, piano Pro</span>
+        <div class="riga-btn"><button class="btn s small" type="button" id="modifica">Cambia il testo</button><button class="btn s small" type="button" id="salta">Non ora</button></div>
       </div>`}
       <div class="sezione-t"><h2>La tua settimana</h2><a href="#mese">Il mese</a></div>
       <div class="scheda tasto">
         <div class="ore">${sett.map(([g, h]) => `<div class="${h < 30 ? 'vuoto-g' : ''}"><i style="--h:${h}%"></i>${g}</div>`).join('')}</div>
-        <p class="nota" style="margin-top:12px">Il martedì è il giorno più vuoto: gli inviti partono lì.</p>
+        <p class="nota" style="margin-top:12px">Il martedì è il giorno più vuoto. L'app te lo segnala, tu decidi se mandare.</p>
       </div>`;
     if (!stato.approvato) {
-      slitta($('#slitta'), () => { stato.approvato = true; salva(); FV.toast('Approvato. Parte martedì alle 17.'); setTimeout(V.oggi, 900); });
+      slitta($('#slitta'), () => { stato.approvato = true; stato.mandate++; salva(); FV.toast('Mandata. Arriva ora ai clienti.'); setTimeout(V.oggi, 900); });
       $('#modifica').addEventListener('click', () => FV.toast('Nella versione vera si apre il testo da cambiare.'));
-      $('#salta').addEventListener('click', () => FV.toast('Va bene. Ti riproponiamo un invito la settimana prossima.'));
+      $('#salta').addEventListener('click', () => FV.toast('Va bene. Ti avvisiamo alla prossima ora vuota.'));
     }
   };
 
@@ -112,22 +112,22 @@
   V.clienti = () => {
     let filtro = 'tutti', q = '';
     vista.innerHTML = `
-      <h1 class="saluto">Clienti<small>212 con la carta · metà invitati, metà gruppo di controllo</small></h1>
+      <h1 class="saluto">Clienti<small>212 con la carta · 31 non vengono da 3 settimane</small></h1>
       <label class="cerca">${ico('utenti')}<span class="sr">Cerca un cliente</span><input id="q" placeholder="Cerca per nome"></label>
       <div class="filtri" role="group" aria-label="Filtra">
         <button type="button" data-f="tutti" aria-pressed="true">Tutti</button>
         <button type="button" data-f="assenti" aria-pressed="false">Non vengono da 3 settimane</button>
         <button type="button" data-f="vicini" aria-pressed="false">Vicini al premio</button>
-        <button type="button" data-f="controllo" aria-pressed="false">Gruppo di controllo</button>
+        <button type="button" data-f="tornati" aria-pressed="false">Tornati con una notifica</button>
       </div>
       <ul class="lista" id="elenco" aria-live="polite"></ul>
-      <p class="nota">Il gruppo di controllo non riceve inviti: serve a misurare. I clienti sono scelti a caso il primo giorno.</p>`;
+      <p class="nota">Le notifiche arrivano solo a chi le ha accettate. Chi vuole smette con un tocco.</p>`;
     const disegna = () => {
       const l = stato.clienti.filter(c => (!q || c.nome.toLowerCase().includes(q)) && (
-        filtro === 'tutti' || (filtro === 'assenti' && c.giorni > soglia) || (filtro === 'vicini' && c.timbri >= 7) || (filtro === 'controllo' && c.gruppo === 'controllo')));
+        filtro === 'tutti' || (filtro === 'assenti' && c.giorni > soglia) || (filtro === 'vicini' && c.timbri >= 7) || (filtro === 'tornati' && c.tornato)));
       $('#elenco').innerHTML = l.length ? l.map(c => `<li><span class="avatar">${esc(iniz(c.nome))}</span>
         <div><b>${esc(c.nome)}</b><small>${c.timbri} timbri · ultima visita ${c.giorni ? c.giorni + ' giorni fa' : 'oggi'}</small></div>
-        <span class="pill ${c.gruppo === 'controllo' ? '' : c.giorni > soglia ? 'att' : 'ok'}">${c.gruppo === 'controllo' ? 'Controllo' : !c.consenso ? 'Niente messaggi' : c.giorni > soglia ? 'Da invitare' : 'Torna'}</span></li>`).join('') : '<li class="vuoto">Nessun cliente con questo filtro.</li>';
+        <span class="pill ${!c.consenso ? '' : c.tornato ? 'ok' : c.giorni > soglia ? 'att' : ''}">${!c.consenso ? 'Niente notifiche' : c.tornato ? 'Tornato' : c.giorni > soglia ? 'Da richiamare' : 'Viene spesso'}</span></li>`).join('') : '<li class="vuoto">Nessun cliente con questo filtro.</li>';
     };
     $('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); disegna(); });
     $$('.filtri button').forEach(b => b.addEventListener('click', () => { filtro = b.dataset.f; $$('.filtri button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); disegna(); }));
@@ -135,32 +135,32 @@
   };
 
   V.mese = () => {
-    const sett = [[42, 40], [47, 41], [50, 43], [52, 42], [54, 44], [55, 45]];
-    const mx = 75;
+    const sett = [[4, 31], [6, 33], [9, 32], [8, 35], [11, 34]];
+    const mx = 40;
     vista.innerHTML = `
-      <h1 class="saluto">Il mese<small>Dal 4 novembre, giorno 47 di 90</small></h1>
+      <h1 class="saluto">Il mese<small>Dicembre · primo mese pagato, giorno 12 di 30</small></h1>
       <div class="duello">
-        <div class="scheda tasto inv"><span class="etichetta">Invitati, visite</span><span class="numero">${num(300)}</span><span class="delta">106 clienti</span></div>
-        <div class="scheda tasto"><span class="etichetta">Controllo, visite</span><span class="numero">${num(255)}</span><span class="small">106 clienti</span></div>
+        <div class="scheda tasto inv"><span class="etichetta">Notifiche mandate</span><span class="numero">${num(stato.mandate)}</span><span class="delta">su 30 del piano Pro</span></div>
+        <div class="scheda tasto"><span class="etichetta">Clienti tornati</span><span class="numero">${num(38)}</span><span class="delta">entro 7 giorni</span></div>
       </div>
       <div class="scheda tasto">
-        <span class="etichetta">Visite per settimana</span>
+        <span class="etichetta">Visite nelle ore vuote, per settimana</span>
         <div class="barre doppie">${sett.map(([a, b], i) => `<div><i class="inv" style="height:${a / mx * 100}%;animation-delay:${i * .06}s"></i><i style="height:${b / mx * 100}%;animation-delay:${i * .06}s"></i><small>S${i + 1}</small></div>`).join('')}</div>
-        <div class="legenda"><span><i class="inv"></i>Invitati</span><span><i></i>Controllo</span></div>
+        <div class="legenda"><span><i class="inv"></i>Tornati con una notifica</span><span><i></i>Altre visite</span></div>
       </div>
       <div class="scheda tasto">
-        <span class="etichetta">Margine in più dagli invitati</span>
-        <span class="numero">${euro(422)}</span>
-        <p class="nota" style="margin-top:8px">45 visite in più degli invitati × scontrino medio 18 € × margine 60% dichiarato da te = 486 €. Tolti i premi consegnati in più (64 €) restano ${euro(422)}, contro ${euro(98)} pagati finora.</p>
+        <span class="etichetta">Incasso dalle ore vuote, stima</span>
+        <span class="numero">${euro(38 * 18)}</span>
+        <p class="nota" style="margin-top:8px">38 visite di clienti tornati × scontrino medio 18 € dichiarato da te. Il piano Pro costa ${euro(59)} al mese.</p>
       </div>
       <div class="scheda tasto garanzia-stato">
-        <span class="etichetta">Garanzia Conti che Tornano</span>
-        <div class="progresso" style="--p:52%"><i></i></div>
-        <p class="nota">Giorno 47 di 90. Finora il margine in più copre il costo ${(422 / 98).toFixed(1).replace('.', ',')} volte.</p>
-        <div class="condizione">${ico('ok')}<span>QR esposto al banco</span><span class="pill ok">Foto del 6/11</span></div>
-        <div class="condizione">${ico('ok')}<span>Inviti approvati entro 48 ore</span><span class="pill ok">6 su 6</span></div>
+        <span class="etichetta">Garanzia del primo mese</span>
+        <div class="progresso" style="--p:40%"><i></i></div>
+        <p class="nota">Se nel primo mese pagato nessun cliente torna con la carta, il secondo è gratis. Sei a 38 clienti tornati: la carta lavora.</p>
+        <div class="condizione">${ico('ok')}<span>QR stampato e al banco</span><span class="pill ok">Fatto</span></div>
+        <div class="condizione">${ico('ok')}<span>Notifiche mandate questo mese</span><span class="pill ok">${stato.mandate}</span></div>
       </div>
-      <p class="nota">Numeri di esempio inventati per la dimostrazione. Il calcolo vero sta nella pagina firmata all'inizio.</p>`;
+      <p class="nota">Numeri di esempio inventati per la dimostrazione.</p>`;
   };
 
   const vai = () => {

@@ -120,3 +120,5 @@
 .slitta.fatta{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .scelte button[aria-pressed=true],.esiti button[aria-pressed=true]{border-color:var(--fg);background:#ffffff0f;box-shadow:0 0 0 1px var(--fg) inset}
 .btn>svg{width:20px;height:20px;flex:none}
+.barre.doppie div{grid-template-rows:minmax(0,1fr) auto}
+.barre.doppie div i{align-self:end}

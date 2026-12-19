@@ -22,6 +22,8 @@
     palestra: {totale: 10, premio: 'una settimana in più', costo: 4, scontrino: 45}
   };
   const salvata = FV.store.get('carta', null);
+  /* Codice di chi ha portato il locale (agente o zona), letto dal link: ?codice=TO-FEDERICO */
+  const codice = (new URLSearchParams(location.search).get('codice') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 24).toUpperCase();
   let settore = document.body.dataset.settore || salvata?.settore || 'pizzeria';
   let nomeLocale = salvata && salvata.nome !== 'Il tuo locale' ? salvata.nome : '';
   let finitura = FV.store.get('finitura', 0);
@@ -101,21 +103,21 @@
 
   /* Il circuito: città 3D di Carbonio con le attività di esempio */
   const circuito = [
-    {nome: 'Pizzeria Esempio', zona: 'Centro', ico: 'pizza', vuoto: 'Martedì, 19-21', invito: 'Martedì sera c\'è posto: con il prossimo timbro arrivi a 8 su 10.'},
-    {nome: 'Bar Centrale', zona: 'Piazza', ico: 'tazza', vuoto: 'Lunedì, 15-18', invito: 'Un caffè lunedì pomeriggio? Ti aspettiamo, il timbro è pronto.'},
-    {nome: 'Salone Aurora', zona: 'Viale', ico: 'forbici', vuoto: 'Mercoledì mattina', invito: 'Mercoledì mattina abbiamo posto per la piega, senza attese.'},
-    {nome: 'Palestra Nord', zona: 'Nord', ico: 'peso', vuoto: 'Venerdì, 14-17', invito: 'Venerdì pomeriggio la sala è libera: ti aspettiamo.'},
-    {nome: 'Sushi Riva', zona: 'Porto', ico: 'scontrino', vuoto: 'Mercoledì, 19-21', invito: 'Mercoledì sera c\'è un tavolo per te. Il timbro arriva al conto.'},
-    {nome: 'Panificio del Mercato', zona: 'Mercato', ico: 'pizza', vuoto: 'Lunedì pomeriggio', invito: 'Lunedì sfornata delle 16: passa a prenderla calda.'},
-    {nome: 'Trattoria Vecchia', zona: 'Borgo', ico: 'scontrino', vuoto: 'Martedì a pranzo', invito: 'Martedì a pranzo c\'è posto, senza prenotare.'},
-    {nome: 'Barbiere Due Torri', zona: 'Est', ico: 'forbici', vuoto: 'Giovedì mattina', invito: 'Giovedì mattina la poltrona è libera dalle 9.'}
+    {nome: 'Pizzeria Esempio', zona: 'Centro', ico: 'pizza', vuoto: 'Martedì, 19-21', invito: 'Martedì sera c\'è posto: con il prossimo timbro arrivi a 8 su 10.', tornati: 6},
+    {nome: 'Bar Centrale', zona: 'Piazza', ico: 'tazza', vuoto: 'Lunedì, 15-18', invito: 'Un caffè lunedì pomeriggio? Ti aspettiamo, il timbro è pronto.', tornati: 4},
+    {nome: 'Salone Aurora', zona: 'Viale', ico: 'forbici', vuoto: 'Mercoledì mattina', invito: 'Mercoledì mattina abbiamo posto per la piega, senza attese.', tornati: 3},
+    {nome: 'Palestra Nord', zona: 'Nord', ico: 'peso', vuoto: 'Venerdì, 14-17', invito: 'Venerdì pomeriggio la sala è libera: ti aspettiamo.', tornati: 5},
+    {nome: 'Sushi Riva', zona: 'Porto', ico: 'scontrino', vuoto: 'Mercoledì, 19-21', invito: 'Mercoledì sera c\'è un tavolo per te. Il timbro arriva al conto.', tornati: 7},
+    {nome: 'Panificio del Mercato', zona: 'Mercato', ico: 'pizza', vuoto: 'Lunedì pomeriggio', invito: 'Lunedì sfornata delle 16: passa a prenderla calda.', tornati: 2},
+    {nome: 'Trattoria Vecchia', zona: 'Borgo', ico: 'scontrino', vuoto: 'Martedì a pranzo', invito: 'Martedì a pranzo c\'è posto, senza prenotare.', tornati: 4},
+    {nome: 'Barbiere Due Torri', zona: 'Est', ico: 'forbici', vuoto: 'Giovedì mattina', invito: 'Giovedì mattina la poltrona è libera dalle 9.', tornati: 3}
   ];
   let pin = 0, citta = null;
   const pins = $('#pins');
   pins.innerHTML = circuito.map((c, i) => `<button class="fvt-pin" type="button" data-pin="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.nome)}, ${esc(c.zona)}">${FV.ico(c.ico)}<span>${esc(c.nome)}</span></button>`).join('') + '<span class="fvt-campus">Fvegos</span>';
   const spot = () => {
     const c = circuito[pin];
-    $('#spot').innerHTML = `<span class="ico">${FV.ico(c.ico)}</span><div><small>${esc(c.zona)} · ora vuota: ${esc(c.vuoto)}</small><b>${esc(c.nome)}</b><p>${esc(c.invito)}</p></div>`;
+    $('#spot').innerHTML = `<span class="ico">${FV.ico(c.ico)}</span><div><small>${esc(c.zona)} · ora vuota: ${esc(c.vuoto)}</small><b>${esc(c.nome)}</b><p>${esc(c.invito)}</p><small class="tornati">Tornati dopo l'ultima notifica: <b>${c.tornati}</b></small></div>`;
     $('#c-quale').textContent = c.nome;
   };
   const vai = i => {
@@ -185,7 +187,7 @@
   dlg.addEventListener('close', () => {
     if (dlg.returnValue !== 'ok') return;
     if (!$('#pr-locale').value.trim()) return;
-    FV.toast('Carta creata. Nella dimostrazione non si apre nessun account.');
+    FV.toast('Carta creata' + (codice ? ' con il codice ' + codice : '') + '. Nella dimostrazione non si apre nessun account.');
   });
   $('#pr-form').addEventListener('submit', e => {
     if (e.submitter?.value === 'ok' && !$('#pr-locale').value.trim()) { e.preventDefault(); $('#pr-locale').focus(); }
@@ -235,3 +237,9 @@
     });
   });
 })();
+
+/* Sul telefono i piani scorrono di lato: si parte dal piano consigliato */
+addEventListener('load', () => {
+  const fila = document.querySelector('#piani'), top = fila && fila.querySelector('.top');
+  if (top && matchMedia('(max-width: 899px)').matches) fila.scrollLeft = top.offsetLeft - (fila.clientWidth - top.offsetWidth) / 2;
+});

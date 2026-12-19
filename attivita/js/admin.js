@@ -1,36 +1,34 @@
 'use strict';
-/* Admin: posti da fondatore, imbuto delle 100 visite, allarmi della garanzia, soci, ambasciatori. */
+/* Admin: prove di 14 giorni, attività che pagano, notifiche usate, agenti per paese. */
 (() => {
   const {$, $$, esc, euro, ico} = FV;
-  const soci = [
-    {n: 'Pizzeria Esempio', q: 'Politeama', g: 47, m: 422, p: 98, qr: true, inv: '6/6'},
-    {n: 'Bar del Porto', q: 'Kalsa', g: 33, m: 118, p: 49, qr: true, inv: '4/4'},
-    {n: 'Salone Aurora', q: 'Libertà', g: 21, m: 0, p: 49, qr: false, inv: '1/2'},
-    {n: 'Palestra Monte', q: 'Noce', g: 12, m: 0, p: 0, qr: true, inv: '0/0'},
-    {n: 'Panificio Rosa', q: 'Zisa', g: 2, m: 0, p: 0, qr: false, inv: '0/0'}
+  const locali = [
+    {n: 'Pizzeria Esempio', c: 'Torino', piano: 'Pro', g: 42, t: 38, notif: '12/30', qr: true},
+    {n: 'Bar del Porto', c: 'Genova', piano: 'Base', g: 31, t: 9, notif: '6/8', qr: true},
+    {n: 'Salone Aurora', c: 'Bologna', piano: 'Prova', g: 9, t: 0, notif: '0/8', qr: false},
+    {n: 'Barberia Nove', c: 'Madrid', piano: 'Prova', g: 4, t: 0, notif: '0/8', qr: true},
+    {n: 'Caffè Centrale', c: 'Varsavia', piano: 'Prova', g: 12, t: 5, notif: '3/8', qr: true}
   ];
-  const presi = soci.length;
-  const imbuto = [['Visite fatte', 31], ['Setup fissati', 8], ['Carte attive', 5], ['Garanzia superata', 0]];
-  const amb = [['Federico', 14, 3, 3], ['Studente A', 9, 1, 1], ['Studente B', 8, 1, 1]];
-  const stato = s => s.g < 14 ? ['', 'Avvio'] : !s.qr || s.inv.split('/')[0] !== s.inv.split('/')[1] ? ['no', 'Condizione a rischio'] : s.m >= s.p ? ['ok', 'Si ripaga'] : ['att', 'Sotto il costo'];
+  const prezzo = {Base: 24.9, Pro: 59, Rete: 99, Prova: 0};
+  const imbuto = [['Prove iniziate', 26], ['QR al banco', 19], ['Prima notifica', 15], ['Passati a pagamento', 9]];
+  const agenti = [['Federico', 'Italia', 14, 5], ['Agente A', 'Spagna', 7, 2], ['Agente B', 'Polonia', 5, 2]];
+  const mrr = locali.reduce((a, l) => a + prezzo[l.piano], 0);
+  const stato = l => l.piano !== 'Prova' ? ['ok', 'Paga'] : !l.qr ? ['no', 'Manca il QR'] : l.t ? ['ok', 'Clienti tornati'] : ['att', 'Nessuna notifica'];
 
   $('#admin').innerHTML = `
-    <section class="scheda c2"><span class="etichetta">Posti da fondatore</span><span class="numero">${presi}<small>su 20</small></span>
-      <div class="posti-grande" aria-label="${presi} posti presi su 20">${Array.from({length: 20}, (_, i) => `<i class="${i < presi ? 'preso' : ''}"></i>`).join('')}</div>
-      <p class="nota" style="margin-top:12px">Sulla pagina il contatore compare da 5 posti presi: ora si vede. Dal ventunesimo il prezzo è 79 €.</p></section>
-    <section class="scheda c2"><span class="etichetta">Le 100 visite</span>
-      <div class="imbuto" style="margin-top:10px">${imbuto.map(([t, n]) => `<div class="gradino"><span>${t}</span><span class="barra"><i style="width:${Math.max(2, n / 31 * 100)}%"></i></span><b>${n}</b></div>`).join('')}</div>
-      <p class="nota" style="margin-top:12px">Una firma ogni ${(31 / 8).toFixed(1).replace('.', ',')} visite. Obiettivo: una ogni cinque.</p></section>
-    <section class="scheda c2"><span class="etichetta">Da fare oggi</span>
-      ${soci.filter(s => !s.qr || s.inv.split('/')[0] !== s.inv.split('/')[1]).map(s => `<div class="allarme">${ico('orologio')}<span><b>${esc(s.n)}</b>: ${!s.qr ? 'manca la foto del QR esposto' : 'un invito aspetta l\'approvazione da più di 24 ore'}. Senza, la garanzia non vale: chiamalo.</span></div>`).join('')}
+    <section class="scheda c2"><span class="etichetta">Dalla prova al pagamento</span>
+      <div class="imbuto" style="margin-top:10px">${imbuto.map(([t, n]) => `<div class="gradino"><span>${t}</span><span class="barra"><i style="width:${Math.max(2, n / 26 * 100)}%"></i></span><b>${n}</b></div>`).join('')}</div>
+      <p class="nota" style="margin-top:12px">Passano a pagamento ${Math.round(9 / 26 * 100)} prove su 100. Il numero da spingere: la prima notifica nei primi 7 giorni.</p></section>
+    <section class="scheda c2"><span class="etichetta">Incasso ricorrente, questi locali</span><span class="numero">${euro(mrr)}<small>al mese</small></span>
+      <p class="nota" style="margin-top:8px">Tre prove in corso. Se passano tutte al piano Base, ${euro(mrr + 3 * 24.9)} al mese.</p></section>
+    <section class="scheda c4"><span class="etichetta">Da fare oggi</span>
+      ${locali.filter(l => l.piano === 'Prova' && (!l.qr || !l.t)).map(l => `<div class="allarme">${ico('orologio')}<span><b>${esc(l.n)}</b>, giorno ${l.g} di 14: ${!l.qr ? 'il QR non è ancora al banco. Mandagli di nuovo il file da stampare' : 'nessun cliente è ancora tornato. Aiutalo a mandare la prima notifica'}.</span></div>`).join('')}
     </section>
-    <section class="scheda c2"><span class="etichetta">Margine in più misurato, tutti i soci</span><span class="numero">${euro(soci.reduce((a, s) => a + s.m, 0))}</span>
-      <p class="nota" style="margin-top:8px">Contro ${euro(soci.reduce((a, s) => a + s.p, 0))} pagati. Rimborsi possibili oggi: al massimo ${euro(3 * 49 * presi)}.</p></section>
-    <section class="scheda c4"><span class="etichetta">Soci</span>
-      <div class="scorre"><table class="tabella"><thead><tr><th>Attività</th><th>Quartiere</th><th>Giorno</th><th>Margine in più</th><th>Pagato</th><th>QR</th><th>Inviti</th><th>Stato</th></tr></thead>
-      <tbody>${soci.map(s => { const [c, t] = stato(s); return `<tr><td><b>${esc(s.n)}</b></td><td>${s.q}</td><td>${s.g} / 90</td><td>${euro(s.m)}</td><td>${euro(s.p)}</td><td>${s.qr ? 'Sì' : 'No'}</td><td>${s.inv}</td><td><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</tbody></table></div></section>
-    <section class="scheda c4"><span class="etichetta">Ambasciatori · pagati in tre parti: firma, QR e primo invito, 90 giorni superati</span>
-      <div class="scorre"><table class="tabella"><thead><tr><th>Nome</th><th>Visite</th><th>Firme</th><th>QR e invito fatti</th><th>Oltre 90 giorni</th></tr></thead>
-      <tbody>${amb.map(([n, v, f, q]) => `<tr><td><b>${n}</b></td><td>${v}</td><td>${f}</td><td>${q}</td><td>0</td></tr>`).join('')}</tbody></table></div></section>`;
+    <section class="scheda c4"><span class="etichetta">Locali</span>
+      <div class="scorre"><table class="tabella"><thead><tr><th>Attività</th><th>Città</th><th>Piano</th><th>Giorni</th><th>Tornati</th><th>Notifiche del mese</th><th>QR</th><th>Stato</th></tr></thead>
+      <tbody>${locali.map(l => { const [c, t] = stato(l); return `<tr><td><b>${esc(l.n)}</b></td><td>${l.c}</td><td>${l.piano}</td><td>${l.piano === 'Prova' ? l.g + ' / 14' : l.g}</td><td>${l.t}</td><td>${l.notif}</td><td>${l.qr ? 'Sì' : 'No'}</td><td><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</tbody></table></div></section>
+    <section class="scheda c4"><span class="etichetta">Agenti · pagati quando il locale passa a pagamento</span>
+      <div class="scorre"><table class="tabella"><thead><tr><th>Nome</th><th>Paese</th><th>Prove portate</th><th>Passate a pagamento</th></tr></thead>
+      <tbody>${agenti.map(([n, p, v, f]) => `<tr><td><b>${n}</b></td><td>${p}</td><td>${v}</td><td>${f}</td></tr>`).join('')}</tbody></table></div></section>`;
   $$('.segmenti button').forEach(b => b.addEventListener('click', () => { $$('.segmenti button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); FV.toast('Nella dimostrazione i dati sono gli stessi.'); }));
 })();
