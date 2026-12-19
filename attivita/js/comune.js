@@ -86,10 +86,12 @@ FV.barra = () => {
     const y = scrollY;
     nav?.classList.toggle('stretta', y > 40);
     if (fisso && hero) {
-      const fineHero = hero.offsetTop + hero.offsetHeight * .7;
+      // la barra compare solo quando il bottone grande dell'apertura è uscito dallo schermo
+      const cta = hero.querySelector('.btn.p'), c = cta?.getBoundingClientRect();
+      const ctaFuori = c ? c.bottom < 0 : y > hero.offsetTop + hero.offsetHeight * .7;
       const offerta = FV.$('#offerta'), r = offerta?.getBoundingClientRect();
       const sopraOfferta = r && r.top < innerHeight && r.bottom > 0;
-      fisso.classList.toggle('su', y > fineHero && !sopraOfferta);
+      fisso.classList.toggle('su', ctaFuori && !sopraOfferta);
     }
     ultimo = y;
   };

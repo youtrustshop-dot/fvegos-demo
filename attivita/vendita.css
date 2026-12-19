@@ -291,3 +291,16 @@
 }
 .settori button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .settori button[aria-pressed=true] svg{color:var(--bg)}
+
+/* Verde solo sul logo e sul titolo: il resto bianco e grigi (19/12 sera) */
+.link svg,.gira svg,.riquadro svg,.condizioni svg,.piano-card.top li svg,.nastro-in span svg{color:var(--fg-2)}
+.link:hover,.faq summary:hover{color:var(--fg)}
+.ev em,.periodo em,.momento .quando,#spot small.tornati b{color:var(--fg)}
+.momento .quando{color:var(--fg-3);text-transform:none}
+.spot .ico,.pila .ico{background:#ffffff0d;border:1px solid var(--line-2);color:var(--fg)}
+.consigliato{background:#ffffff12;color:var(--fg);box-shadow:0 0 0 1px #ffffff2e inset}
+.garanzia{background:var(--bg-1)}
+.garanzia-sigillo{width:clamp(76px,9vw,96px);border-radius:22px;background:#ffffff0a;box-shadow:0 0 0 1px var(--line-2) inset;place-content:center;gap:2px;text-align:center}
+.garanzia-sigillo b{width:auto;aspect-ratio:auto;background:none;color:var(--fg);font:590 30px var(--display);letter-spacing:-.05em;line-height:1}
+.garanzia-sigillo small{font-size:12.5px;color:var(--fg-3)}
+.garanzia{border-color:var(--line)}

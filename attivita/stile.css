@@ -385,3 +385,17 @@ p,li,summary,dd,.lead,figcaption,td{text-wrap:pretty}
 .btn{font-weight:700}
 /* Timbri: verde solo nel segno, fondo scuro tinto, più calmi sul nero */
 .timbro.pieno{background:color-mix(in srgb,var(--acc) 16%,#0b1210);color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent) inset}
+
+/* Verde solo sul logo e sul titolo (19/12 sera) */
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--fg) var(--v,50%),var(--bg-4) var(--v,50%))}
+input[type=range]::-moz-range-progress{background:var(--fg)}
+.colonna.noi li svg{color:var(--fg-2)}
+.pila .ico{background:#ffffff0d;border-color:var(--line-2);color:var(--fg)}
+.faq details[open] summary i{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.passo.acceso:before{border-color:var(--fg);background:var(--fg);box-shadow:0 0 0 6px #ffffff14}
+.passi .riempi{background:var(--fg)}
+.posti i.preso{background:var(--fg);border-color:var(--fg)}
+.avatar{color:var(--fg)}
+.timbro.pieno{background:#ffffff14;color:var(--fg);box-shadow:0 0 0 1px #ffffff33 inset}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 5px #ffffff26,0 4px 10px #0008}
+input[type=range]::-moz-range-thumb{box-shadow:0 0 0 5px #ffffff26}
