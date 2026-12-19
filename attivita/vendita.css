@@ -250,3 +250,10 @@
 .faq summary{transition:color .3s}
 .faq summary:hover{color:var(--mint)}
 .faq details{transition:background .4s}
+
+/* Quattro piani e il livello su misura */
+@media (min-width:900px){.piani{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.piani{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.piano-card.misura{background:transparent;box-shadow:0 0 0 1px var(--line-2) inset}
+.piano-card.misura .cifra b{font-size:clamp(36px,3.4vw,46px);letter-spacing:-.05em;background:linear-gradient(110deg,#f3fbf9,#afb9b7 58%,#baffdf);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (min-width:1200px){.piani .piano-card .cifra b{font-size:clamp(44px,3.6vw,56px)}.piano-card .cifra{flex-wrap:nowrap}.piano-card .cifra span{white-space:nowrap}.piano-card.misura .cifra b{font-size:clamp(28px,2.4vw,36px);white-space:nowrap}}

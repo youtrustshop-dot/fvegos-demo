@@ -22,7 +22,7 @@
     palestra: {totale: 10, premio: 'una settimana in più', costo: 4, scontrino: 45}
   };
   const salvata = FV.store.get('carta', null);
-  let settore = salvata?.settore || 'pizzeria';
+  let settore = document.body.dataset.settore || salvata?.settore || 'pizzeria';
   let nomeLocale = salvata && salvata.nome !== 'Il tuo locale' ? salvata.nome : '';
   let finitura = FV.store.get('finitura', 0);
 
@@ -32,7 +32,7 @@
   const [tela, telaRetro] = $$('canvas', modello);
   const dipingi = () => {
     const p = premi[settore], fatti = Math.round(p.totale * .7);
-    const opz = {nome: nomeLocale || 'Pizzeria Esempio', riga: `${fatti} timbri su ${p.totale} · premio: ${p.premio}`, fatti, totale: p.totale};
+    const opz = {nome: nomeLocale || ({bar: 'Bar Esempio', salone: 'Salone Esempio', palestra: 'Palestra Esempio'}[settore] || 'Pizzeria Esempio'), riga: `${fatti} timbri su ${p.totale} · premio: ${p.premio}`, fatti, totale: p.totale};
     Metallo.base(tela, finitura, false, opz); Metallo.base(telaRetro, finitura, true, opz);
   };
   dipingi(); document.fonts?.ready.then(dipingi);
@@ -194,12 +194,14 @@
   /* Piani: tre a vista, il centrale consigliato */
   const piani = [
     {nome: 'Base', mese: 24.9, per: 'Un locale che parte', voci: ['1 sede', '2 account staff', '8 notifiche al mese', 'Fino a 500 carte nel Wallet', 'Ore vuote e clienti tornati']},
-    {nome: 'Pro', mese: 49, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['1 sede', '5 account staff', '30 notifiche al mese', 'Carte illimitate', 'Notifiche programmate', 'Premi diversi per cliente']},
-    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']}
+    {nome: 'Pro', mese: 59, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['1 sede', '5 account staff', '30 notifiche al mese', 'Carte illimitate', 'Notifiche programmate', 'Premi diversi per cliente']},
+    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']},
+    {nome: 'Su misura', mese: 0, per: 'Catene e franchising', voci: ['Sedi senza limite', 'Una persona dedicata', 'Notifiche su misura', 'Collegamento alla tua cassa', 'Carta col tuo marchio']}
   ];
   let periodo = 'mese';
   const disegnaPiani = () => {
     $('#piani').innerHTML = piani.map(p => {
+      if (!p.mese) return `<article class="piano-card misura"><h3>${p.nome}</h3><p class="per">${p.per}</p><div class="cifra"><b>A preventivo</b></div><p class="risparmio">Prezzo sul tuo numero di sedi</p><ul>${p.voci.map(x => `<li>${FV.ico('ok')}${x}</li>`).join('')}</ul><a class="btn s largo" href="#prenota" data-apri="prenota">Chiedi il prezzo per le tue sedi</a></article>`;
       const prezzo = periodo === 'anno' ? p.mese * 10 : p.mese;
       return `<article class="piano-card${p.top ? ' top' : ''}">${p.top ? '<span class="consigliato">Il più scelto</span>' : ''}
         <h3>${p.nome}</h3><p class="per">${p.per}</p>

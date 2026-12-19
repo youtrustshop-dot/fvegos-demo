@@ -46,13 +46,13 @@
 <section class="hero" id="top">
   <div class="hero-in">
     <div class="hero-testo">
-      <h1 class="entra">I clienti tornano <em>nei giorni vuoti.</em></h1>
+      <h1 class="entra">Riempi le ore vuote. <em>Senza sconti.</em></h1>
       <p class="lead entra d1">La carta fedeltà del tuo locale nel Wallet dei clienti, pronta in 5 minuti. Quando il locale è vuoto mandi una notifica, e l'app conta chi torna.</p>
       <div class="azioni entra d2">
         <a class="btn p" href="#prenota" data-apri="prenota">Prova 14 giorni gratis <span data-ico="freccia" data-ico-class="freccia"></span></a>
         <a class="link" href="#rende"><span data-ico="euro"></span>Calcola quanto rende</a>
       </div>
-      <p class="nota entra d3">14 giorni gratis, senza carta di credito. Poi da 24,90 € al mese.</p>
+      <p class="nota entra d3">14 giorni gratis, poi da 24,90 € al mese. Disdici quando vuoi.</p>
     </div>
 
     <div class="oggetto entra d1" id="oggetto">
@@ -87,12 +87,37 @@
   </div>
 </section>
 
+<!-- La tua carta -->
+<section class="sec tua-carta" id="carta">
+  <div class="wrap duo">
+    <div>
+      <h2 class="entra titolo-sez">Scrivi il nome del tuo locale.</h2>
+      <p class="lead entra d1">La carta in apertura prende il tuo nome e il premio del tuo settore.</p>
+      <form class="campo-unico entra d1" id="carta-form" autocomplete="off">
+        <label class="sr" for="c-nome">Nome del locale</label>
+        <input id="c-nome" maxlength="24" placeholder="Nome del tuo locale" value="">
+        <button class="btn p" type="submit">Prova la carta</button>
+      </form>
+      <div class="settori entra d2" role="group" aria-label="Il tuo settore">
+        <button type="button" data-s="pizzeria" aria-pressed="true"><span data-ico="pizza"></span>Pizzeria</button>
+        <button type="button" data-s="bar" aria-pressed="false"><span data-ico="tazza"></span>Bar</button>
+        <button type="button" data-s="salone" aria-pressed="false"><span data-ico="forbici"></span>Salone</button>
+        <button type="button" data-s="palestra" aria-pressed="false"><span data-ico="peso"></span>Palestra</button>
+      </div>
+      <p class="small entra d3" id="c-premio-nota"></p>
+    </div>
+    <div class="wallet entra d1" aria-label="La carta nel Wallet del cliente">
+      <div class="wallet-tel"><div id="wallet-pass"></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- Tre cose in breve -->
 <section class="sec breve" id="problema">
   <div class="wrap tre-link">
     <a class="riquadro entra" href="#come"><span data-ico="wallet"></span><span><b>Nel Wallet, senza app</b>Il cliente inquadra il QR alla cassa</span><span data-ico="freccia"></span></a>
     <a class="riquadro entra d1" href="#circuito"><span data-ico="orologio"></span><span><b>Notifiche quando vuoi tu</b>Ti diciamo quali ore sono vuote</span><span data-ico="freccia"></span></a>
-    <a class="riquadro entra d2" href="#rende"><span data-ico="euro"></span><span><b>Chi torna, contato</b>Visite dopo ogni notifica</span><span data-ico="freccia"></span></a>
+    <a class="riquadro entra d2" href="#rende"><span data-ico="euro"></span><span><b>Sai chi torna</b>I clienti tornati dopo ogni notifica</span><span data-ico="freccia"></span></a>
   </div>
 </section>
 
@@ -140,31 +165,6 @@
   </div>
 </section>
 
-<!-- La tua carta -->
-<section class="sec tua-carta" id="carta">
-  <div class="wrap duo">
-    <div>
-      <h2 class="entra titolo-sez">Scrivi il nome del tuo locale.</h2>
-      <p class="lead entra d1">La carta in apertura prende il tuo nome e il premio del tuo settore.</p>
-      <form class="campo-unico entra d1" id="carta-form" autocomplete="off">
-        <label class="sr" for="c-nome">Nome del locale</label>
-        <input id="c-nome" maxlength="24" placeholder="Nome del tuo locale" value="">
-        <button class="btn p" type="submit">Prova la carta</button>
-      </form>
-      <div class="settori entra d2" role="group" aria-label="Il tuo settore">
-        <button type="button" data-s="pizzeria" aria-pressed="true"><span data-ico="pizza"></span>Pizzeria</button>
-        <button type="button" data-s="bar" aria-pressed="false"><span data-ico="tazza"></span>Bar</button>
-        <button type="button" data-s="salone" aria-pressed="false"><span data-ico="forbici"></span>Salone</button>
-        <button type="button" data-s="palestra" aria-pressed="false"><span data-ico="peso"></span>Palestra</button>
-      </div>
-      <p class="small entra d3" id="c-premio-nota"></p>
-    </div>
-    <div class="wallet entra d1" aria-label="La carta nel Wallet del cliente">
-      <div class="wallet-tel"><div id="wallet-pass"></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- Quanto rende -->
 <section class="sec" id="rende">
   <div class="wrap duo">
@@ -192,7 +192,7 @@
       <button type="button" data-p="anno" aria-pressed="false">Annuale <em>2 mesi in regalo</em></button>
     </div>
     <div class="piani" id="piani"></div>
-    <p class="nota entra" style="margin-top:14px">Prezzi e limiti dei piani di esempio, da sostituire con quelli definitivi. IVA esclusa. Notifiche in più: pacchetti da 10 a 4,90 €.</p>
+    <p class="nota entra" style="margin-top:14px">Prezzi e limiti dei piani di esempio, da sostituire con quelli definitivi. Prova di 14 giorni con carta, disdetta prima del giorno 15 senza addebiti. IVA esclusa. Notifiche in più: pacchetti da 10 a 4,90 €.</p>
     <div class="garanzia entra" id="garanzia">
       <div class="garanzia-sigillo" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="giro" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#giro">garanzia del primo mese · garanzia del primo mese ·</textPath></text></svg><b>1°</b></div>
       <div>
@@ -213,8 +213,9 @@
       <details><summary>I miei clienti devono scaricare un'app?<i></i></summary><div class="faq-r"><p>No. Inquadrano il QR alla cassa e la carta va nel Wallet di Apple o di Google. Il timbro lo mette chi sta alla cassa, in due secondi.</p></div></details>
       <details><summary>Quante notifiche posso mandare?<i></i></summary><div class="faq-r"><p>Dipende dal piano. Se finiscono, compri un pacchetto da 10. Il tetto c'è anche per i tuoi clienti: chi riceve troppi messaggi li spegne.</p></div></details>
       <details><summary>Come so che una notifica ha funzionato?<i></i></summary><div class="faq-r"><p>L'app conta chi ha ricevuto la notifica ed è passato alla cassa nei 7 giorni dopo. Lo vedi per ogni messaggio.</p></div></details>
-      <details><summary>Cosa succede dopo i 14 giorni?<i></i></summary><div class="faq-r"><p>Scegli un piano o ti fermi. Non chiediamo la carta di credito per la prova, quindi niente addebiti a sorpresa.</p></div></details>
+      <details><summary>Cosa succede dopo i 14 giorni?<i></i></summary><div class="faq-r"><p>Per la prova ti chiediamo la carta: il primo addebito arriva il giorno 15 e ti avvisiamo 3 giorni prima. Se disdici prima, non paghi niente.</p></div></details>
       <details><summary>Le altre carte fedeltà costano meno: perché Fvegos?<i></i></summary><div class="faq-r"><p>Abbiamo letto i prezzi di 18 carte digitali il 19 dicembre 2026: vanno da 6 a 40 € al mese e contano timbri e iscritti. Fvegos ti dice quali ore sono vuote e quanti clienti tornano dopo ogni notifica.</p></div></details>
+      <details><summary>Posso usarla in più sedi?<i></i></summary><div class="faq-r"><p>Sì. Con il piano Rete gestisci fino a 5 sedi da un solo conto e le confronti. Per catene e franchising c'è il piano Su misura.</p></div></details>
       <details><summary>Chi vede i dati dei miei clienti?<i></i></summary><div class="faq-r"><p>Tu e Fvegos, per far funzionare la carta. Le notifiche arrivano solo a chi le ha accettate, e ognuno può spegnerle con un tocco.</p></div></details>
     </div>
   </div>
@@ -251,7 +252,7 @@
     <div class="campo"><label for="pr-quando">Settore</label><select id="pr-quando"><option>Bar</option><option>Ristorante o pizzeria</option><option>Salone</option><option>Palestra</option><option>Altro</option></select></div>
     <div class="anteprima" id="pr-anteprima" aria-live="polite"></div>
     <button class="btn p big largo" value="ok">Crea la mia carta</button>
-    <p class="nota">Nella dimostrazione non si crea nessun account e nessun dato lascia il dispositivo.</p>
+    <p class="nota">Primo addebito il giorno 15, con avviso 3 giorni prima. Nella dimostrazione non si crea nessun account e nessun dato lascia il dispositivo.</p>
   </form>
 </dialog>
 
