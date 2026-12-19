@@ -270,3 +270,9 @@
   .strumenti{display:none}
   .oggetto{margin-top:0}
 }
+
+/* Coerenza col bottone chiaro: freccia scura sul bianco, punto attivo della mappa chiaro */
+.btn.p svg{color:currentColor}
+.fvt-pins button{border-color:#ffffff40;color:#e6ecea}
+.fvt-pins button[aria-pressed=true]{background:#f7fbfa;color:#060809;font-weight:700}
+.fvt-pins button[aria-pressed=true] svg{color:#0b7a3e}
