@@ -322,3 +322,8 @@
 .piede-link a{color:var(--fg)}
 .piede-basso{display:flex;flex-wrap:wrap;gap:10px 32px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--fg-3)}
 .piano-card.misura .cifra b{color:var(--fg);background:none;-webkit-text-fill-color:currentColor}
+
+/* Tre piani, "Su misura" come riga (20/12) */
+.su-misura{margin:18px 0 0;color:var(--fg-2);font-size:16px}
+.su-misura a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){.piani{grid-template-columns:repeat(3,minmax(0,1fr))}}

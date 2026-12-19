@@ -9,8 +9,8 @@
 <title>Conti che Tornano · Fvegos per parrucchieri e barbieri</title>
 <meta name="description" content="Carta fedeltà nel Wallet dei clienti per bar, ristoranti, saloni e palestre. Notifiche quando vuoi tu, i clienti tornati contati dall'app. 14 giorni gratis.">
 <link rel="icon" href="../risorse/carbonio/icon.png">
-<link rel="stylesheet" href="stile.css?v=19">
-<link rel="stylesheet" href="vendita.css?v=19">
+<link rel="stylesheet" href="stile.css?v=20">
+<link rel="stylesheet" href="vendita.css?v=20">
 </head>
 <body data-settore="salone">
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -19,7 +19,6 @@
   <div class="nav-in">
     <a class="brand" href="#top" data-marchio="Attività" aria-label="Fvegos per le attività, inizio pagina"></a>
     <nav class="nav-links" aria-label="Sezioni">
-      <a href="#circuito">Il circuito</a>
       <a href="#come">Come funziona</a>
       <a href="#offerta">Piani e garanzia</a>
     </nav>
@@ -30,7 +29,6 @@
 
 <div class="tendina" id="tendina" hidden>
   <nav aria-label="Menu">
-    <a href="#circuito">Il circuito</a>
     <a href="#come">Come funziona</a>
     <a href="#offerta">Piani e garanzia</a>
     <a href="#domande">Domande</a>
@@ -49,7 +47,7 @@
       <div class="azioni entra d2">
         <a class="btn p" href="#prenota" data-apri="prenota">Prova 14 giorni gratis <span data-ico="freccia" data-ico-class="freccia"></span></a>
       </div>
-      <p class="nota entra d3">Poi da 24,90 € al mese. Disdici quando vuoi.</p>
+      <p class="nota entra d3">Poi da 24,90 € al mese. Se nessun cliente torna, il secondo mese è gratis.</p>
     </div>
 
     <div class="oggetto entra d1" id="oggetto">
@@ -106,25 +104,8 @@
 <section class="sec breve" id="problema">
   <div class="wrap tre-link">
     <a class="riquadro entra" href="#come"><span data-ico="wallet"></span><span><b>Nel Wallet, senza app</b>Il cliente inquadra il QR alla cassa</span><span data-ico="freccia"></span></a>
-    <a class="riquadro entra d1" href="#circuito"><span data-ico="orologio"></span><span><b>Notifiche quando vuoi tu</b>Ti diciamo quali ore sono vuote</span><span data-ico="freccia"></span></a>
+    <a class="riquadro entra d1" href="#come"><span data-ico="orologio"></span><span><b>Notifiche quando vuoi tu</b>Ti diciamo quali ore sono vuote</span><span data-ico="freccia"></span></a>
     <a class="riquadro entra d2" href="#offerta"><span data-ico="euro"></span><span><b>Sai chi torna</b>I clienti tornati dopo ogni notifica</span><span data-ico="freccia"></span></a>
-  </div>
-</section>
-
-<!-- Il circuito: la città 3D di Carbonio -->
-<section class="sec circuito" id="circuito">
-  <div class="citta-palco">
-    <div class="citta-testo">
-      <h2 class="entra">Ogni locale, la sua carta.</h2>
-      <p class="lead entra d1">Tocca un punto: vedi l'ora vuota che l'app ha trovato e la notifica che il titolare ha scelto di mandare.</p>
-      <div class="spot entra d2" id="spot" aria-live="polite"></div>
-      <div class="scorri entra d2"><button class="tondo" type="button" id="c-prima" aria-label="Attività precedente" data-ico="freccia"></button><span id="c-quale">Pizzeria Esempio</span><button class="tondo" type="button" id="c-dopo" aria-label="Attività successiva" data-ico="freccia"></button></div>
-      <p class="nota">Quartiere e attività di esempio.</p>
-    </div>
-    <div class="citta-mappa">
-      <div class="fvt-content" id="citta"><canvas class="fvt-canvas" aria-hidden="true"></canvas><div class="fvt-pins" id="pins"></div></div>
-      <p class="citta-aiuto"><span data-ico="luogo"></span>Trascina per ruotare il quartiere</p>
-    </div>
   </div>
 </section>
 
@@ -159,14 +140,11 @@
 <section class="sec" id="offerta">
   <div class="wrap">
     <h2 class="entra titolo-sez">14 giorni gratis. Poi scegli il piano.</h2>
-    <div class="periodo entra" role="group" aria-label="Pagamento">
-      <button type="button" data-p="mese" aria-pressed="true">Mensile</button>
-      <button type="button" data-p="anno" aria-pressed="false">Annuale <em>2 mesi in regalo</em></button>
-    </div>
     <div class="piani" id="piani"></div>
+    <p class="su-misura entra">Hai più di 5 sedi? <a href="#prenota" data-apri="prenota">Chiedi il prezzo per le tue sedi</a></p>
     <p class="nota entra" style="margin-top:14px">Prezzi e limiti dei piani di esempio, da sostituire con quelli definitivi. Prova di 14 giorni con carta, disdetta prima del giorno 15 senza addebiti. IVA esclusa. Notifiche in più: pacchetti da 10 a 4,90 €.</p>
     <div class="garanzia entra" id="garanzia">
-      <span class="garanzia-tit">Garanzia del primo mese</span>
+      <span class="garanzia-tit">Garanzia del cliente che torna</span>
       <h3>Se nel primo mese pagato nessun cliente torna con la carta, il secondo mese è gratis.</h3>
       <p>Lo conta l'app da sola, con i timbri dei clienti tornati dopo una notifica. Nessun modulo da compilare.</p>
     </div>
@@ -181,11 +159,7 @@
       <details><summary>Devo fare sconti ai clienti?<i></i></summary><div class="faq-r"><p>No. Le notifiche portano clienti a prezzo pieno. Il premio dopo i timbri lo scegli tu.</p></div></details>
       <details><summary>Quanto tempo mi chiede?<i></i></summary><div class="faq-r"><p>5 minuti per creare la carta. Poi una notifica quando hai un'ora vuota: due righe dal telefono.</p></div></details>
       <details><summary>I miei clienti devono scaricare un'app?<i></i></summary><div class="faq-r"><p>No. Inquadrano il QR alla cassa e la carta va nel Wallet di Apple o di Google. Il timbro lo mette chi sta alla cassa, in due secondi.</p></div></details>
-      <details><summary>Quante notifiche posso mandare?<i></i></summary><div class="faq-r"><p>Dipende dal piano. Se finiscono, compri un pacchetto da 10. Il tetto c'è anche per i tuoi clienti: chi riceve troppi messaggi li spegne.</p></div></details>
-      <details><summary>Come so che una notifica ha funzionato?<i></i></summary><div class="faq-r"><p>L'app conta chi ha ricevuto la notifica ed è passato alla cassa nei 7 giorni dopo. Lo vedi per ogni messaggio.</p></div></details>
       <details><summary>Cosa succede dopo i 14 giorni?<i></i></summary><div class="faq-r"><p>Per la prova ti chiediamo la carta: il primo addebito arriva il giorno 15 e ti avvisiamo 3 giorni prima. Se disdici prima, non paghi niente.</p></div></details>
-      <details><summary>Le altre carte fedeltà costano meno: perché Fvegos?<i></i></summary><div class="faq-r"><p>Abbiamo letto i prezzi di 18 carte digitali il 19 dicembre 2026: vanno da 6 a 40 € al mese e contano timbri e iscritti. Fvegos ti dice quali ore sono vuote e quanti clienti tornano dopo ogni notifica.</p></div></details>
-      <details><summary>Posso usarla in più sedi?<i></i></summary><div class="faq-r"><p>Sì. Con il piano Rete gestisci fino a 5 sedi da un solo conto e le confronti. Per catene e franchising c'è il piano Su misura.</p></div></details>
       <details><summary>Chi vede i dati dei miei clienti?<i></i></summary><div class="faq-r"><p>Tu e Fvegos, per far funzionare la carta. Le notifiche arrivano solo a chi le ha accettate, e ognuno può spegnerle con un tocco.</p></div></details>
     </div>
   </div>
@@ -235,9 +209,8 @@
 </dialog>
 
 <script src="../risorse/carbonio/segno.js"></script>
-<script src="../risorse/carbonio/citta.js"></script>
-<script src="js/comune.js?v=19"></script>
-<script src="js/metallo.js?v=19"></script>
-<script src="js/vendita.js?v=19"></script>
+<script src="js/comune.js?v=20"></script>
+<script src="js/metallo.js?v=20"></script>
+<script src="js/vendita.js?v=20"></script>
 </body>
 </html>

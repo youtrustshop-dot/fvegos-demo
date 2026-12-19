@@ -101,37 +101,6 @@
   $$('.materiali button').forEach(b => b.addEventListener('click', () => scegliFinitura(+b.dataset.m)));
   scegliFinitura(finitura);
 
-  /* Il circuito: città 3D di Carbonio con le attività di esempio */
-  const circuito = [
-    {nome: 'Pizzeria Esempio', zona: 'Centro', ico: 'pizza', vuoto: 'Martedì, 19-21', invito: 'Martedì sera c\'è posto: con il prossimo timbro arrivi a 8 su 10.', tornati: 6},
-    {nome: 'Bar Centrale', zona: 'Piazza', ico: 'tazza', vuoto: 'Lunedì, 15-18', invito: 'Un caffè lunedì pomeriggio? Ti aspettiamo, il timbro è pronto.', tornati: 4},
-    {nome: 'Salone Aurora', zona: 'Viale', ico: 'forbici', vuoto: 'Mercoledì mattina', invito: 'Mercoledì mattina abbiamo posto per la piega, senza attese.', tornati: 3},
-    {nome: 'Palestra Nord', zona: 'Nord', ico: 'peso', vuoto: 'Venerdì, 14-17', invito: 'Venerdì pomeriggio la sala è libera: ti aspettiamo.', tornati: 5},
-    {nome: 'Sushi Riva', zona: 'Porto', ico: 'scontrino', vuoto: 'Mercoledì, 19-21', invito: 'Mercoledì sera c\'è un tavolo per te. Il timbro arriva al conto.', tornati: 7},
-    {nome: 'Panificio del Mercato', zona: 'Mercato', ico: 'pizza', vuoto: 'Lunedì pomeriggio', invito: 'Lunedì sfornata delle 16: passa a prenderla calda.', tornati: 2},
-    {nome: 'Trattoria Vecchia', zona: 'Borgo', ico: 'scontrino', vuoto: 'Martedì a pranzo', invito: 'Martedì a pranzo c\'è posto, senza prenotare.', tornati: 4},
-    {nome: 'Barbiere Due Torri', zona: 'Est', ico: 'forbici', vuoto: 'Giovedì mattina', invito: 'Giovedì mattina la poltrona è libera dalle 9.', tornati: 3}
-  ];
-  let pin = 0, citta = null;
-  const pins = $('#pins');
-  pins.innerHTML = circuito.map((c, i) => `<button class="fvt-pin" type="button" data-pin="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.nome)}, ${esc(c.zona)}">${FV.ico(c.ico)}<span>${esc(c.nome)}</span></button>`).join('') + '<span class="fvt-campus">Fvegos</span>';
-  const spot = () => {
-    const c = circuito[pin];
-    $('#spot').innerHTML = `<span class="ico">${FV.ico(c.ico)}</span><div><small>${esc(c.zona)} · ora vuota: ${esc(c.vuoto)}</small><b>${esc(c.nome)}</b><p>${esc(c.invito)}</p><small class="tornati">Tornati dopo l'ultima notifica: <b>${c.tornati}</b></small></div>`;
-    $('#c-quale').textContent = c.nome;
-  };
-  const vai = i => {
-    pin = (i + circuito.length) % circuito.length;
-    $$('.fvt-pin').forEach((b, j) => b.setAttribute('aria-pressed', String(j === pin)));
-    try { citta?.place(pin); } catch {}
-    spot();
-  };
-  try { citta = window.FVTown ? FVTown.init($('#citta'), pin) : null; } catch (e) { citta = null; console.warn('Città 3D non disponibile', e); }
-  $$('.fvt-pin').forEach(b => b.addEventListener('click', () => vai(+b.dataset.pin)));
-  $('#c-prima').addEventListener('click', () => vai(pin - 1));
-  $('#c-dopo').addEventListener('click', () => vai(pin + 1));
-  spot();
-
   /* Cursori: riempimento colorato fino al pollice */
   const riempi = r => r.style.setProperty('--v', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
   $$('input[type=range]').forEach(r => { riempi(r); r.addEventListener('input', () => riempi(r)); });
@@ -197,8 +166,7 @@
   const piani = [
     {nome: 'Base', mese: 24.9, per: 'Un locale che parte', voci: ['1 sede', '2 account staff', '8 notifiche al mese', 'Fino a 500 carte nel Wallet', 'Ore vuote e clienti tornati']},
     {nome: 'Pro', mese: 59, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['1 sede', '5 account staff', '30 notifiche al mese', 'Carte illimitate', 'Notifiche programmate', 'Premi diversi per cliente']},
-    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', rete: true, voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']},
-    {nome: 'Su misura', mese: 0, per: 'Catene e franchising', voci: ['Sedi senza limite', 'Una persona dedicata', 'Notifiche su misura', 'Collegamento alla tua cassa', 'Carta col tuo marchio']}
+    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', rete: true, voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']}
   ];
   let periodo = 'mese';
   const disegnaPiani = () => {
