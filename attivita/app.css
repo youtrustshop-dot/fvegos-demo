@@ -23,8 +23,8 @@
 
 /* Approva con il dito (Slide to Confirm) */
 .slitta{position:relative;height:56px;border-radius:99px;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;font:600 15px var(--body);color:var(--fg-2);overflow:hidden;touch-action:none;user-select:none}
-.slitta .scia{position:absolute;left:0;top:0;bottom:0;width:calc(var(--x,0px) + 52px);background:linear-gradient(90deg,#1afb5722,#1afb5766);border-radius:99px}
-.slitta .manopola{position:absolute;left:3px;top:3px;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--on);display:grid;place-items:center;transform:translateX(var(--x,0px));box-shadow:0 0 20px #1afb5777;cursor:grab}
+.slitta .scia{position:absolute;left:0;top:0;bottom:0;width:calc(var(--x,0px) + 52px);background:linear-gradient(90deg,#34e87422,#34e87466);border-radius:99px}
+.slitta .manopola{position:absolute;left:3px;top:3px;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--on);display:grid;place-items:center;transform:translateX(var(--x,0px));box-shadow:0 0 20px #34e87477;cursor:grab}
 .slitta .manopola svg{width:22px;height:22px}
 .slitta.fatta{background:var(--mint);color:var(--on);border-color:var(--mint)}
 .slitta.fatta .manopola,.slitta.fatta .scia{display:none}
@@ -84,7 +84,7 @@
 @media (min-width:700px){.scelte{grid-template-columns:repeat(4,1fr)}}
 .scelte button{display:grid;gap:10px;justify-items:start;padding:18px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--bg-1);text-align:left;font:590 17px var(--display);min-height:88px;transition:.25s}
 .scelte button svg{width:26px;height:26px;color:var(--mint)}
-.scelte button[aria-pressed=true]{border-color:var(--mint);background:#1afb5714;box-shadow:0 0 0 1px var(--mint) inset}
+.scelte button[aria-pressed=true]{border-color:var(--mint);background:#34e87414;box-shadow:0 0 0 1px var(--mint) inset}
 .due{display:grid;gap:24px;align-items:center}
 @media (min-width:860px){.due{grid-template-columns:1fr 1fr}}
 .copione{display:grid;gap:10px;padding:16px 18px;border-radius:var(--r);background:var(--bg-2);border:1px solid var(--line);font-size:15px;color:var(--fg-2)}
@@ -98,7 +98,7 @@
 @media (min-width:700px){.esiti{grid-template-columns:repeat(3,1fr)}}
 .esiti button{min-height:72px;border-radius:var(--r);border:1px solid var(--line-2);font:590 16px var(--display);display:grid;place-items:center;gap:4px;padding:10px}
 .esiti button small{font:400 14px var(--body);color:var(--fg-3)}
-.esiti button[aria-pressed=true]{border-color:var(--mint);background:#1afb5714}
+.esiti button[aria-pressed=true]{border-color:var(--mint);background:#34e87414}
 
 /* Admin */
 .admin-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0 24px}
