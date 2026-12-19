@@ -227,7 +227,7 @@
 .piano-card.top{background:linear-gradient(150deg,#1f2729,#0f1415 40%,#1a2224 70%,#0c1011);box-shadow:0 0 0 1px #ffffff2e inset,0 40px 80px -40px #000}
 .piano-card.top:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,#ffffff12 45%,transparent 60%);background-size:250% 100%;animation:riflesso 7s var(--ease) infinite;pointer-events:none}
 .piano-card.top li svg{color:var(--mint)}
-.consigliato{position:absolute;top:18px;right:18px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--mint);color:#060809}
+.consigliato{position:absolute;top:18px;right:18px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:#34e87422;color:var(--mint);box-shadow:0 0 0 1px #34e87455 inset}
 @keyframes riflesso{0%,55%{background-position:120% 0}100%{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.piano-card.top:before{animation:none}}
 
