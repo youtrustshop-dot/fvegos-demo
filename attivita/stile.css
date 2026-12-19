@@ -381,3 +381,5 @@ p,li,summary,dd,.lead,figcaption,td{text-wrap:pretty}
 .btn.p:after{background:linear-gradient(110deg,transparent 30%,#ffffffb0 50%,transparent 70%)}
 .btn.p svg{color:var(--mint)}
 .btn.p:hover{box-shadow:0 0 0 1px #ffffff50 inset,0 14px 34px -14px #000}
+
+.btn{font-weight:650}
