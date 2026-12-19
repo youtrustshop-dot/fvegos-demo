@@ -382,4 +382,4 @@ p,li,summary,dd,.lead,figcaption,td{text-wrap:pretty}
 .btn.p svg{color:var(--mint)}
 .btn.p:hover{box-shadow:0 0 0 1px #ffffff50 inset,0 14px 34px -14px #000}
 
-.btn{font-weight:650}
+.btn{font-weight:700}
