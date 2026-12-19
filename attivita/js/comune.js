@@ -200,3 +200,38 @@ FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale =
     <div class="pass-campi"><div><small>Premio</small><b>${FV.esc(premio)}</b></div><div style="text-align:right"><small>Cliente</small><b>${FV.esc(cliente)}</b></div></div>
     <div class="pass-qr">${FV.qr(nome + cliente)}</div><p class="pass-piede">Mostra alla cassa</p></div>`;
 };
+
+/* A capo per unità di senso: le paroline restano attaccate alla parola dopo,
+   i numeri alla loro unità, e l'ultima parola di titoli e paragrafi non resta mai da sola. */
+(() => {
+  const DEBOLI = 'il lo la i gli le un uno una di a da in con su per tra fra e o ed ma se che non al allo alla ai agli alle del dello della dei degli delle dal dalla dai nel nella nei nelle sul sulla sui col è ci ti mi si ne poi più come dopo ogni nessun quando'.split(' ');
+  const deboli = new RegExp(`(^|[\\s\\u00a0(«])(${DEBOLI.join('|')}) `, 'giu');
+  const numeri = /(\d[\d.,]*%?) (?=\S)/g;
+  const BLOCCHI = 'H1,H2,H3,H4,P,LI,SUMMARY,LABEL,FIGCAPTION,DD,DT,SPAN,SMALL';
+  const sistema = radice => {
+    const w = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement?.closest('script,style,svg,textarea,input,code') ? 2 : 1});
+    const nodi = []; let n; while ((n = w.nextNode())) nodi.push(n);
+    for (const t of nodi) {
+      let s = t.nodeValue;
+      s = s.replace(deboli, (m, a, p) => `${a}${p}\u00a0`).replace(deboli, (m, a, p) => `${a}${p}\u00a0`).replace(numeri, '$1\u00a0');
+      if (s !== t.nodeValue) t.nodeValue = s;
+    }
+    // ultima parola mai sola: si lega alla penultima nel testo finale del blocco
+    radice.querySelectorAll?.(BLOCCHI.toLowerCase()).forEach(b => {
+      const w2 = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let ult = null, x;
+      while ((x = w2.nextNode())) if (x.nodeValue.trim()) ult = x;
+      if (!ult || ult.parentElement.closest('svg')) return;
+      const v = ult.nodeValue, fine = v.trimEnd(), i = fine.lastIndexOf(' ');
+      // già legata (l'ultimo spazio è indivisibile) o parola unica: non si tocca, così la regola non si ripete
+      if (i > 0 && fine.lastIndexOf('\u00a0') < i && fine.slice(i + 1).length < 14) ult.nodeValue = v.slice(0, i) + '\u00a0' + v.slice(i + 1);
+    });
+  };
+  FV.acapo = sistema;
+  sistema(document.body);
+  let attesa = 0; const da = new Set();
+  new MutationObserver(ms => {
+    ms.forEach(m => m.addedNodes.forEach(a => { const e = a.nodeType === 1 ? a : a.parentElement; if (e) da.add(e); }));
+    if (attesa) return;
+    attesa = requestAnimationFrame(() => { attesa = 0; const l = [...da]; da.clear(); l.forEach(e => e.isConnected && sistema(e.parentElement || e)); });
+  }).observe(document.body, {childList: true, subtree: true});
+})();
