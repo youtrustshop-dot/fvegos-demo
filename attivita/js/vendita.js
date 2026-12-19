@@ -101,21 +101,21 @@
 
   /* Il circuito: città 3D di Carbonio con le attività di esempio */
   const circuito = [
-    {nome: 'Pizzeria Esempio', zona: 'Kalsa', ico: 'pizza', vuoto: 'Martedì, 19-21', invito: 'Martedì sera c\'è posto: con il prossimo timbro arrivi a 8 su 10.'},
-    {nome: 'Bar del Cassaro', zona: 'Centro', ico: 'tazza', vuoto: 'Lunedì, 15-18', invito: 'Un caffè lunedì pomeriggio? Il timbro vale doppio fino alle 18.'},
-    {nome: 'Salone Libertà', zona: 'Libertà', ico: 'forbici', vuoto: 'Mercoledì mattina', invito: 'Mercoledì mattina abbiamo posto per la piega, senza attese.'},
-    {nome: 'Palestra Politeama', zona: 'Politeama', ico: 'peso', vuoto: 'Venerdì, 14-17', invito: 'Venerdì pomeriggio la sala è libera: ti aspettiamo.'},
-    {nome: 'Sushi Politeama', zona: 'Politeama', ico: 'scontrino', vuoto: 'Mercoledì, 19-21', invito: 'Mercoledì sera c\'è un tavolo per te. Il timbro arriva al conto.'},
-    {nome: 'Panificio Ballarò', zona: 'Ballarò', ico: 'pizza', vuoto: 'Lunedì pomeriggio', invito: 'Lunedì sfornata delle 16: passa a prenderla calda.'},
-    {nome: 'Trattoria del Capo', zona: 'Capo', ico: 'scontrino', vuoto: 'Martedì a pranzo', invito: 'Martedì a pranzo c\'è posto, senza prenotare.'},
-    {nome: 'Barbiere della Zisa', zona: 'Zisa', ico: 'forbici', vuoto: 'Giovedì mattina', invito: 'Giovedì mattina la poltrona è libera dalle 9.'}
+    {nome: 'Pizzeria Esempio', zona: 'Centro', ico: 'pizza', vuoto: 'Martedì, 19-21', invito: 'Martedì sera c\'è posto: con il prossimo timbro arrivi a 8 su 10.'},
+    {nome: 'Bar Centrale', zona: 'Piazza', ico: 'tazza', vuoto: 'Lunedì, 15-18', invito: 'Un caffè lunedì pomeriggio? Ti aspettiamo, il timbro è pronto.'},
+    {nome: 'Salone Aurora', zona: 'Viale', ico: 'forbici', vuoto: 'Mercoledì mattina', invito: 'Mercoledì mattina abbiamo posto per la piega, senza attese.'},
+    {nome: 'Palestra Nord', zona: 'Nord', ico: 'peso', vuoto: 'Venerdì, 14-17', invito: 'Venerdì pomeriggio la sala è libera: ti aspettiamo.'},
+    {nome: 'Sushi Riva', zona: 'Porto', ico: 'scontrino', vuoto: 'Mercoledì, 19-21', invito: 'Mercoledì sera c\'è un tavolo per te. Il timbro arriva al conto.'},
+    {nome: 'Panificio del Mercato', zona: 'Mercato', ico: 'pizza', vuoto: 'Lunedì pomeriggio', invito: 'Lunedì sfornata delle 16: passa a prenderla calda.'},
+    {nome: 'Trattoria Vecchia', zona: 'Borgo', ico: 'scontrino', vuoto: 'Martedì a pranzo', invito: 'Martedì a pranzo c\'è posto, senza prenotare.'},
+    {nome: 'Barbiere Due Torri', zona: 'Est', ico: 'forbici', vuoto: 'Giovedì mattina', invito: 'Giovedì mattina la poltrona è libera dalle 9.'}
   ];
   let pin = 0, citta = null;
   const pins = $('#pins');
   pins.innerHTML = circuito.map((c, i) => `<button class="fvt-pin" type="button" data-pin="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.nome)}, ${esc(c.zona)}">${FV.ico(c.ico)}<span>${esc(c.nome)}</span></button>`).join('') + '<span class="fvt-campus">Fvegos</span>';
   const spot = () => {
     const c = circuito[pin];
-    $('#spot').innerHTML = `<span class="ico">${FV.ico(c.ico)}</span><div><small>${esc(c.zona)} · giorno vuoto: ${esc(c.vuoto)}</small><b>${esc(c.nome)}</b><p>${esc(c.invito)}</p></div>`;
+    $('#spot').innerHTML = `<span class="ico">${FV.ico(c.ico)}</span><div><small>${esc(c.zona)} · ora vuota: ${esc(c.vuoto)}</small><b>${esc(c.nome)}</b><p>${esc(c.invito)}</p></div>`;
     $('#c-quale').textContent = c.nome;
   };
   const vai = i => {
@@ -134,19 +134,10 @@
   const riempi = r => r.style.setProperty('--v', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
   $$('input[type=range]').forEach(r => { riempi(r); r.addEventListener('input', () => riempi(r)); });
 
-  /* Il conto dello sconto */
-  const sconto = () => {
-    const e = +$('#s-euro').value, c = +$('#s-clienti').value, q = +$('#s-quota').value / 100;
-    $('#o-euro').textContent = euro(e, e % 1 ? 2 : 0); $('#o-clienti').textContent = num(c); $('#o-quota').textContent = Math.round(q * 100) + '%';
-    const reg = e * c * q;
-    $('#o-regalato').textContent = euro(reg); $('#o-anno').textContent = euro(reg * 12) + ' in un anno';
-  };
-  $$('#sconto input').forEach(i => i.addEventListener('input', sconto)); sconto();
-
   /* La tua carta: nome e settore cambiano la tessera in apertura e la carta nel Wallet */
   const aggiornaCarta = () => {
     const p = premi[settore], nome = nomeLocale || 'Il tuo locale';
-    $('#c-premio-nota').textContent = `Premio dopo ${p.totale} timbri: ${p.premio}. A te costa circa ${euro(p.costo, p.costo % 1 ? 2 : 0)}, il cliente ha speso circa ${euro(p.scontrino * p.totale)} prima di riceverlo.`;
+    $('#c-premio-nota').textContent = `Premio dopo ${p.totale} timbri: ${p.premio}. Lo scegli tu e lo cambi quando vuoi.`;
     $('#wallet-pass').innerHTML = FV.pass({nome, settore, fatti: Math.round(p.totale * .7), totale: p.totale, premio: p.premio[0].toUpperCase() + p.premio.slice(1), cliente: 'Giulia'});
     dipingi();
     FV.store.set('carta', {nome, settore});
@@ -165,17 +156,16 @@
   const conto = () => {
     const cl = +$('#r-clienti').value, sc = +$('#r-scontrino').value, mg = +$('#r-margine').value / 100, rt = +$('#r-ritorno').value / 100;
     $('#ro-clienti').textContent = num(cl); $('#ro-scontrino').textContent = euro(sc); $('#ro-margine').textContent = Math.round(mg * 100) + '%'; $('#ro-ritorno').textContent = Math.round(rt * 100) + '%';
-    const iscritti = Math.round(cl / 3), invitati = Math.round(iscritti / 2), visite = Math.round(invitati * rt);
-    const margine = visite * sc * mg, netto = margine - 49;
+    const iscritti = Math.round(cl / 3), visite = Math.round(iscritti * rt);
+    const margine = visite * sc * mg, netto = margine - 24.9;
     ric.innerHTML = `<div class="stampa"><h4>Il tuo conto, al mese</h4>
       <div class="riga"><span>Iscritti alla carta</span><span>${num(iscritti)}</span></div>
-      <div class="riga"><span>Invitati (metà)</span><span>${num(invitati)}</span></div>
-      <div class="riga"><span>Visite in più</span><span>${num(visite)}</span></div>
+      <div class="riga"><span>Tornati dopo una notifica</span><span>${num(visite)}</span></div>
       <div class="riga"><span>Incasso in più</span><span>${euro(visite * sc)}</span></div>
       <div class="riga"><span>Margine in più</span><span>${euro(margine)}</span></div>
-      <div class="riga"><span>Fvegos fondatori</span><span>- ${euro(49)}</span></div>
+      <div class="riga"><span>Piano Base</span><span>- ${euro(24.9, 2)}</span></div>
       <div class="riga tot ${netto > 0 ? 'verde' : ''}"><span>Ti resta</span><span>${netto >= 0 ? '' : '- '}${euro(Math.abs(netto))}</span></div>
-      <p style="margin-top:12px;font-size:14px;line-height:1.5">${netto > 0 ? 'Con questi numeri Fvegos si ripaga.' : 'Con questi numeri non si ripaga: a 90 giorni scatta la garanzia e ti restituiamo tutto.'}</p></div>`;
+      <p style="margin-top:12px;font-size:14px;line-height:1.5">${netto > 0 ? 'Con questi numeri il piano si ripaga.' : 'Con questi numeri non si ripaga: prova i 14 giorni e guarda i tuoi.'}</p></div>`;
   };
   $$('#rende input').forEach(i => i.addEventListener('input', conto)); conto();
 
@@ -183,7 +173,7 @@
   const dlg = $('#prenota');
   const anteprima = () => {
     const l = $('#pr-locale').value.trim(), z = $('#pr-zona').value.trim(), q = $('#pr-quando').value;
-    $('#pr-anteprima').textContent = l ? `Ciao Federico, sono di ${l}${z ? ' (' + z + ')' : ''}. Mi interessa Conti che Tornano: potete passare per la visita di 15 minuti? Il momento più tranquillo è: ${q.toLowerCase()}.` : '';
+    $('#pr-anteprima').textContent = l ? `${l}${z ? ', ' + z : ''} · ${q}. La carta è pronta da provare per 14 giorni, senza carta di credito.` : '';
   };
   $$('#pr-form input,#pr-form select').forEach(i => i.addEventListener('input', anteprima));
   $$('[data-apri="prenota"]').forEach(a => a.addEventListener('click', e => {
@@ -195,9 +185,51 @@
   dlg.addEventListener('close', () => {
     if (dlg.returnValue !== 'ok') return;
     if (!$('#pr-locale').value.trim()) return;
-    FV.toast('Messaggio pronto. Nella dimostrazione non parte.');
+    FV.toast('Carta creata. Nella dimostrazione non si apre nessun account.');
   });
   $('#pr-form').addEventListener('submit', e => {
     if (e.submitter?.value === 'ok' && !$('#pr-locale').value.trim()) { e.preventDefault(); $('#pr-locale').focus(); }
+  });
+
+  /* Piani: tre a vista, il centrale consigliato */
+  const piani = [
+    {nome: 'Base', mese: 24.9, per: 'Un locale che parte', voci: ['1 sede', '2 account staff', '8 notifiche al mese', 'Fino a 500 carte nel Wallet', 'Ore vuote e clienti tornati']},
+    {nome: 'Pro', mese: 49, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['1 sede', '5 account staff', '30 notifiche al mese', 'Carte illimitate', 'Notifiche programmate', 'Premi diversi per cliente']},
+    {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', voci: ['Fino a 5 sedi', 'Staff illimitato', '100 notifiche al mese', 'Carte illimitate', 'Confronto tra sedi']}
+  ];
+  let periodo = 'mese';
+  const disegnaPiani = () => {
+    $('#piani').innerHTML = piani.map(p => {
+      const prezzo = periodo === 'anno' ? p.mese * 10 : p.mese;
+      return `<article class="piano-card${p.top ? ' top' : ''}">${p.top ? '<span class="consigliato">Il più scelto</span>' : ''}
+        <h3>${p.nome}</h3><p class="per">${p.per}</p>
+        <div class="cifra"><b>${euro(prezzo, prezzo % 1 ? 2 : 0)}</b><span>${periodo === 'anno' ? 'all\'anno' : 'al mese'}</span></div>
+        <p class="risparmio">${periodo === 'anno' ? 'Risparmi ' + euro(p.mese * 2, p.mese % 1 ? 2 : 0) : 'Disdici quando vuoi'}</p>
+        <ul>${p.voci.map(v => `<li>${FV.ico('ok')}${v}</li>`).join('')}</ul>
+        <a class="btn ${p.top ? 'p' : 's'} largo" href="#prenota" data-apri="prenota">Prova 14 giorni gratis</a></article>`;
+    }).join('');
+    $$('#piani [data-apri="prenota"]').forEach(a => a.addEventListener('click', e => { if (typeof dlg.showModal !== 'function') return; e.preventDefault(); anteprima(); dlg.showModal(); }));
+  };
+  $$('.periodo button').forEach(b => b.addEventListener('click', () => {
+    periodo = b.dataset.p; $$('.periodo button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); disegnaPiani();
+  }));
+  disegnaPiani();
+
+  /* Domande: apertura morbida */
+  $$('.faq details').forEach(d => {
+    const r = $('.faq-r', d);
+    $('summary', d).addEventListener('click', e => {
+      if (FV.fermo) return;
+      e.preventDefault();
+      if (d.open) {
+        r.style.height = r.scrollHeight + 'px';
+        requestAnimationFrame(() => { r.style.height = '0px'; d.classList.remove('aperta'); });
+        r.addEventListener('transitionend', () => { d.open = false; r.style.height = ''; }, {once: true});
+      } else {
+        d.open = true; r.style.height = '0px';
+        requestAnimationFrame(() => { r.style.height = r.scrollHeight + 'px'; d.classList.add('aperta'); });
+        r.addEventListener('transitionend', () => { r.style.height = 'auto'; }, {once: true});
+      }
+    });
   });
 })();

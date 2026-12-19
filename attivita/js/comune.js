@@ -187,10 +187,14 @@ FV.qr = (seme = 'FV') => {
 
 /* Pass del Wallet: usato in vendita, app e carta */
 FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale = 10, premio = 'Una margherita', cliente = 'Giulia', colore = '#a1fcd0', nuovo = -1} = {}) => {
-  const iniz = nome.split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
-  const timbri = Array.from({length: totale}, (_, i) => `<span class="timbro ${i < fatti ? 'pieno' : ''} ${i === nuovo ? 'nuovo' : ''}">${i < fatti ? FV.ico('timbro') : ''}</span>`).join('');
-  return `<div class="pass" style="--acc:${colore}"><div class="pass-top"><span class="pass-logo">${FV.esc(iniz)}</span><span class="pass-nome">${FV.esc(nome)}</span><span class="pass-tag">Fvegos</span></div>
-    <div class="timbri" aria-label="${fatti} timbri su ${totale}">${timbri}</div>
+  const B = window.FVBrand;
+  const segno = B ? `<svg viewBox="0 0 98 100" fill="currentColor" aria-hidden="true"><path d="${B.mark}"/></svg>` : '';
+  const timbri = Array.from({length: totale}, (_, i) => `<span class="timbro ${i < fatti ? 'pieno' : ''} ${i === nuovo ? 'nuovo' : ''}">${i < fatti ? segno : ''}</span>`).join('');
+  const mancano = Math.max(0, totale - fatti);
+  return `<div class="pass" style="--acc:${colore}">
+    <div class="pass-top"><span class="pass-logo">${segno}</span><span class="pass-nome">${FV.esc(nome)}</span><span class="pass-campo"><small>Timbri</small><b>${fatti}/${totale}</b></span></div>
+    <div class="pass-striscia"><small>Carta fedeltà</small><b>${mancano ? (mancano === 1 ? 'Manca 1 timbro' : `Mancano ${mancano} timbri`) : 'Premio pronto'}</b>
+      <div class="timbri" style="--n:${totale}" aria-label="${fatti} timbri su ${totale}">${timbri}</div></div>
     <div class="pass-campi"><div><small>Premio</small><b>${FV.esc(premio)}</b></div><div style="text-align:right"><small>Cliente</small><b>${FV.esc(cliente)}</b></div></div>
-    <div class="pass-qr">${FV.qr(nome + cliente)}</div></div>`;
+    <div class="pass-qr">${FV.qr(nome + cliente)}</div><p class="pass-piede">Mostra alla cassa</p></div>`;
 };
