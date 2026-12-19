@@ -262,3 +262,11 @@
 .nav:not(.stretta) .nav-in>.btn{opacity:0;pointer-events:none;transform:scale(.9)}
 .nav .nav-in>.btn{transition:opacity .4s,transform .4s var(--ease-out)}
 .strumenti{opacity:.55;transition:opacity .3s}.oggetto:hover .strumenti,.strumenti:focus-within{opacity:1}
+
+/* Telefono: un solo invito alla volta. In apertura il bottone della pagina, poi la barra in basso; la barra in alto resta solo marchio e menu */
+@media (max-width:979px){
+  .nav .nav-in>.btn{display:none}
+  .menu-apri{margin-left:auto}
+  .strumenti{display:none}
+  .oggetto{margin-top:0}
+}
