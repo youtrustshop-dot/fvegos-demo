@@ -186,7 +186,7 @@ FV.qr = (seme = 'FV') => {
 };
 
 /* Pass del Wallet: usato in vendita, app e carta */
-FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale = 10, premio = 'Una margherita', cliente = 'Giulia', colore = '#1afb57', nuovo = -1} = {}) => {
+FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale = 10, premio = 'Una margherita', cliente = 'Giulia', colore = '#34e874', nuovo = -1} = {}) => {
   const B = window.FVBrand;
   const segno = B ? `<svg viewBox="0 0 98 100" fill="currentColor" aria-hidden="true"><path d="${B.mark}"/></svg>` : '';
   const timbri = Array.from({length: totale}, (_, i) => `<span class="timbro ${i < fatti ? 'pieno' : ''} ${i === nuovo ? 'nuovo' : ''}">${i < fatti ? segno : ''}</span>`).join('');
