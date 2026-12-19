@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; img-src 'self' file: data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#04090f">
+<meta name="robots" content="noindex,nofollow">
+<title>La tua carta di Pizzeria Esempio</title>
+<link rel="icon" href="../risorse/carbonio/icon.png">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="cliente" id="cliente">
+  <p class="where">Pizzeria Esempio · Palermo</p>
+  <h1 style="font-size:38px">La tua carta, nel telefono.</h1>
+  <p class="lead" style="font-size:17px">Ogni volta che vieni ti mettiamo un timbro. Al decimo, una margherita offerta da noi.</p>
+  <div id="pass-cliente"></div>
+  <div class="campo"><label for="nome">Come ti chiami</label><input id="nome" autocomplete="given-name" maxlength="24" placeholder="Il tuo nome"></div>
+  <label class="consenso"><input type="checkbox" id="msg"><span><b>Avvisami quando c'è posto.</b> Al massimo un messaggio a settimana, solo da Pizzeria Esempio. Puoi smettere quando vuoi con un tocco.</span></label>
+  <button class="wallet-btn" type="button" id="aggiungi"><span data-ico="wallet"></span>Aggiungi al Wallet</button>
+  <p class="nota">La carta funziona anche senza messaggi. Nome e visite li vede solo Pizzeria Esempio, con Fvegos che gestisce la carta. Dimostrazione: niente viene salvato fuori da questo telefono.</p>
+  <ol class="passi-cliente" aria-label="Come funziona">
+    <li>Mostra la carta alla cassa quando paghi.</li>
+    <li>Ti mettiamo un timbro: la carta si aggiorna da sola.</li>
+    <li>Al decimo timbro la margherita è tua.</li>
+  </ol>
+  <p class="nota" style="text-align:center;margin-top:12px">Carta fedeltà di <span data-marchio="" class="brand" style="display:inline-flex;vertical-align:middle;font-size:15px"></span></p>
+</main>
+<script src="../risorse/carbonio/segno.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/cliente.js"></script>
+</body>
+</html>

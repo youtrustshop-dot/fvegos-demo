@@ -1,0 +1,114 @@
+/* App del titolare, carta del cliente, visita e admin: ciò che non sta in stile.css */
+.tondo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);flex:none}
+.tondo svg{width:20px;height:20px}
+.app-head .brand svg.parola{height:15px}
+.demo{font-size:14px;color:var(--fg-3);padding:2px 0 14px}
+#vista{display:grid;gap:14px;outline:0}
+#vista>*{animation:su .45s var(--ease-out) both}
+#vista>*:nth-child(2){animation-delay:.04s}#vista>*:nth-child(3){animation-delay:.08s}#vista>*:nth-child(4){animation-delay:.12s}#vista>*:nth-child(5){animation-delay:.16s}
+.saluto{font:590 30px/1.1 var(--display);letter-spacing:-.03em}
+.saluto small{display:block;font:400 15px var(--body);letter-spacing:0;color:var(--fg-3);margin-top:6px}
+.sezione-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.sezione-t h2{font-size:20px;letter-spacing:-.03em}
+.sezione-t a,.sezione-t button{font-size:14.5px;color:var(--mint);min-height:44px;display:inline-flex;align-items:center}
+.scheda.tasto{box-shadow:0 1px 0 #ffffff12 inset,0 -2px 0 #0006 inset,0 10px 24px -14px #000}
+.giorno .scheda.tasto{box-shadow:0 1px 0 #fff inset,0 -2px 0 #0000000f inset,0 10px 24px -16px #0b1f1640}
+.ore{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.ore div{display:grid;gap:5px;justify-items:center;font-size:14px;color:var(--fg-3)}
+.ore i{width:100%;height:64px;border-radius:8px;background:var(--bg-3);position:relative;overflow:hidden}
+.ore i:after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--bg-4)}
+.ore div.vuoto-g i{outline:1.5px dashed var(--ember);outline-offset:-1.5px}
+.ore div.vuoto-g i:after{background:#ffb68a55}
+.ore div.vuoto-g{color:var(--ember);font-weight:600}
+
+/* Approva con il dito (Slide to Confirm) */
+.slitta{position:relative;height:56px;border-radius:99px;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;font:600 15px var(--body);color:var(--fg-2);overflow:hidden;touch-action:none;user-select:none}
+.slitta .scia{position:absolute;left:0;top:0;bottom:0;width:calc(var(--x,0px) + 52px);background:linear-gradient(90deg,#a1fcd022,#a1fcd066);border-radius:99px}
+.slitta .manopola{position:absolute;left:3px;top:3px;width:48px;height:48px;border-radius:50%;background:var(--mint);color:var(--on);display:grid;place-items:center;transform:translateX(var(--x,0px));box-shadow:0 0 20px #a1fcd077;cursor:grab}
+.slitta .manopola svg{width:22px;height:22px}
+.slitta.fatta{background:var(--mint);color:var(--on);border-color:var(--mint)}
+.slitta.fatta .manopola,.slitta.fatta .scia{display:none}
+.slitta span.t{position:relative;pointer-events:none}
+.conto-48{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ember)}
+.conto-48 svg{width:16px;height:16px}
+
+/* Timbra */
+.timbra-box{display:grid;gap:14px}
+.scanner .finto{position:relative;z-index:1;width:46%;background:#fff;border-radius:12px;padding:8px;opacity:.9}
+.esito-timbro{display:grid;gap:14px;justify-items:center;text-align:center;padding:10px 0}
+.esito-timbro .pass{width:min(100%,340px);margin:0}
+.tastierino{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tastierino button{min-height:56px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);font:590 22px var(--display)}
+.tastierino button:active{background:var(--bg-4)}
+
+/* Clienti */
+.cerca{position:relative}
+.cerca input{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);padding:0 16px 0 46px;font-size:17px}
+.cerca svg{position:absolute;left:15px;top:15px;width:22px;height:22px;color:var(--fg-3)}
+.filtri{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filtri button{flex:none;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--line-2);font-size:14.5px;color:var(--fg-2)}
+.filtri button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.lista li .avatar{width:40px;height:40px;font-size:14px}
+.lista li button{min-height:44px}
+
+/* Il mese */
+.duello{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duello .scheda{padding:16px}
+.duello .scheda.inv{border-color:var(--line-3)}
+.legenda{display:flex;gap:16px;font-size:14px;color:var(--fg-3)}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--bg-4)}
+.legenda i.inv{background:var(--mint)}
+.barre.doppie div{grid-template-columns:1fr 1fr;display:grid;align-items:end;column-gap:3px}
+.barre.doppie div small{grid-column:1/3;text-align:center}
+.garanzia-stato{display:grid;gap:12px}
+.progresso{height:10px;border-radius:10px;background:var(--bg-3);overflow:hidden}
+.progresso i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan));border-radius:10px;width:var(--p);animation:allarga 1.2s var(--ease-out) both;transform-origin:left}
+.condizione{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.condizione svg{width:20px;height:20px;color:var(--mint)}
+
+/* Carta del cliente */
+.cliente{min-height:100svh;display:grid;align-content:start;gap:18px;max-width:440px;margin:0 auto;padding:22px 18px 40px}
+.cliente .pass{margin:0}
+.wallet-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;background:#000;color:#fff;font:600 16px var(--body);border:1px solid #ffffff33}
+.wallet-btn svg{width:22px;height:22px}
+.consenso{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:14px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);font-size:15px;color:var(--fg-2)}
+.consenso input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--mint)}
+.passi-cliente{display:grid;gap:10px;counter-reset:p}
+.passi-cliente li{display:block;font-size:15.5px;color:var(--fg-2);counter-increment:p}
+
+
+/* Visita */
+.visita .lead{max-width:none}
+.visita h1{font-size:clamp(34px,6vw,64px)}
+.scelte{display:grid;gap:10px}
+@media (min-width:700px){.scelte{grid-template-columns:repeat(4,1fr)}}
+.scelte button{display:grid;gap:10px;justify-items:start;padding:18px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--bg-1);text-align:left;font:590 17px var(--display);min-height:88px;transition:.25s}
+.scelte button svg{width:26px;height:26px;color:var(--mint)}
+.scelte button[aria-pressed=true]{border-color:var(--mint);background:#a1fcd014;box-shadow:0 0 0 1px var(--mint) inset}
+.due{display:grid;gap:24px;align-items:center}
+@media (min-width:860px){.due{grid-template-columns:1fr 1fr}}
+.copione{display:grid;gap:10px;padding:16px 18px;border-radius:var(--r);background:var(--bg-2);border:1px solid var(--line);font-size:15px;color:var(--fg-2)}
+.copione b{font:400 14px var(--mono);color:var(--fg-3)}
+.risposte{display:grid;gap:8px}
+.risposte details{border-radius:14px;background:var(--bg-1);border:1px solid var(--line)}
+.risposte summary{min-height:52px;display:flex;align-items:center;padding:0 16px;font-weight:600;cursor:pointer;list-style:none}
+.risposte summary::-webkit-details-marker{display:none}
+.risposte p{padding:0 16px 16px;color:var(--fg-2);font-size:15.5px}
+.esiti{display:grid;gap:10px}
+@media (min-width:700px){.esiti{grid-template-columns:repeat(3,1fr)}}
+.esiti button{min-height:72px;border-radius:var(--r);border:1px solid var(--line-2);font:590 16px var(--display);display:grid;place-items:center;gap:4px;padding:10px}
+.esiti button small{font:400 14px var(--body);color:var(--fg-3)}
+.esiti button[aria-pressed=true]{border-color:var(--mint);background:#a1fcd014}
+
+/* Admin */
+.admin-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 0 24px}
+.admin-head h1{font-size:clamp(30px,3.4vw,44px)}
+.admin-grid{display:grid;gap:14px}
+@media (min-width:900px){.admin-grid{grid-template-columns:repeat(4,1fr)}.admin-grid .c2{grid-column:span 2}.admin-grid .c4{grid-column:span 4}}
+.posti-grande{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.posti-grande i{aspect-ratio:1;border-radius:6px;border:1px solid var(--line-2)}
+.posti-grande i.preso{background:var(--mint);border-color:var(--mint)}
+.posti-grande i.prova{background:#9eefff55;border-color:var(--cyan)}
+.allarme{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}
+.allarme:first-of-type{border-top:0}
+.allarme svg{width:20px;height:20px;color:var(--ember)}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; img-src 'self' file: data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#04090f">
+<meta name="robots" content="noindex,nofollow">
+<title>Fvegos · Admin</title>
+<link rel="icon" href="../risorse/carbonio/icon.png">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="admin">
+  <header class="admin-head">
+    <span class="brand" data-marchio="Admin"></span>
+    <div class="spazio"></div>
+    <div class="segmenti" role="group" aria-label="Periodo" style="min-width:260px">
+      <button type="button" aria-pressed="true">Dall'inizio</button><button type="button" aria-pressed="false">Questo mese</button>
+    </div>
+  </header>
+  <h1>Conti che Tornano</h1>
+  <p class="nota" style="margin:8px 0 24px">Dati di esempio inventati. Da qui si guarda una cosa sola: i soci fondatori arrivano a 90 giorni con la garanzia superata?</p>
+  <main class="admin-grid" id="admin"></main>
+</div>
+<script src="../risorse/carbonio/segno.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; img-src 'self' file: data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#060809">
+<meta name="robots" content="noindex,nofollow">
+<title>Conti che Tornano · Fvegos per le attività di Palermo</title>
+<meta name="description" content="Carta fedeltà nel Wallet per bar, pizzerie, saloni e palestre di Palermo. Inviti nelle ore vuote a prezzo pieno e il margine in più misurato in euro. Se a 90 giorni non copre quello che hai pagato, ti restituiamo tutto.">
+<link rel="icon" href="../risorse/carbonio/icon.png">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="vendita.css">
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" data-marchio="Attività" aria-label="Fvegos per le attività, inizio pagina"></a>
+    <nav class="nav-links" aria-label="Sezioni">
+      <a href="#circuito">Il circuito</a>
+      <a href="#come">Come funziona</a>
+      <a href="#rende">Quanto rende</a>
+      <a href="#offerta">Prezzo e garanzia</a>
+    </nav>
+    <a class="btn p small" href="#prenota" data-apri="prenota">Prenota la visita</a>
+    <button class="tondo menu-apri" type="button" aria-label="Apri il menu" aria-expanded="false" data-ico="menu"></button>
+  </div>
+</header>
+
+<div class="tendina" id="tendina" hidden>
+  <nav aria-label="Menu">
+    <a href="#circuito">Il circuito</a>
+    <a href="#come">Come funziona</a>
+    <a href="#rende">Quanto rende</a>
+    <a href="#offerta">Prezzo e garanzia</a>
+    <a href="#domande">Domande</a>
+  </nav>
+  <a class="btn p big" href="#prenota" data-apri="prenota">Prenota la visita di 15 minuti</a>
+</div>
+
+<main id="contenuto">
+
+<!-- Apertura: la carta di metallo, come Carbonio -->
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-testo">
+      <h1 class="entra">I clienti tornano <em>nei giorni vuoti.</em></h1>
+      <p class="lead entra d1">La carta fedeltà del tuo locale nel Wallet dei clienti, in 48 ore. Gli inviti partono solo nelle ore vuote, a prezzo pieno. Se a 90 giorni il margine in più non copre quello che ci hai pagato, ti restituiamo tutto.</p>
+      <div class="azioni entra d2">
+        <a class="btn p" href="#prenota" data-apri="prenota">Prenota la visita <span data-ico="freccia" data-ico-class="freccia"></span></a>
+        <a class="link" href="#rende"><span data-ico="euro"></span>Calcola quanto rende</a>
+      </div>
+      <p class="nota entra d3">Palermo, 20 posti da socio fondatore a 49 € al mese.</p>
+    </div>
+
+    <div class="oggetto entra d1" id="oggetto">
+      <div class="luce" aria-hidden="true"></div>
+      <div class="piano">
+        <div class="galleggia" id="galleggia">
+          <button class="modello" id="modello" type="button" aria-pressed="false" aria-label="Gira la carta per vedere il retro">
+            <span class="bordo" style="--lv:0"></span><span class="bordo" style="--lv:1"></span><span class="bordo" style="--lv:2"></span><span class="bordo" style="--lv:3"></span><span class="bordo" style="--lv:4"></span>
+            <span class="fronte"><canvas width="1422" height="892"></canvas></span>
+            <span class="retro"><canvas width="1422" height="892"></canvas></span>
+          </button>
+        </div>
+      </div>
+      <div class="strumenti">
+        <div class="materiali" role="group" aria-label="Finitura della carta">
+          <button type="button" data-m="0" aria-pressed="true" aria-label="Grafite"><i style="background:linear-gradient(135deg,#6b777a,#11171a)"></i></button>
+          <button type="button" data-m="1" aria-pressed="false" aria-label="Argento"><i style="background:linear-gradient(135deg,#f5f7f6,#a7b2c2)"></i></button>
+          <button type="button" data-m="2" aria-pressed="false" aria-label="Menta"><i style="background:linear-gradient(135deg,#0c8b7b,#012923)"></i></button>
+          <span id="finitura">Grafite</span>
+        </div>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="gira" type="button" id="gira"><span data-ico="lampo"></span><span>Gira la carta</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidenza entra d2" aria-label="Esempi di inviti nelle ore vuote">
+    <span class="ev-tit">Inviti di questa settimana</span>
+    <a href="#circuito" class="ev"><img src="../risorse/foto/pizza2-s.webp" alt="" width="56" height="56"><span><b>Pizzeria Esempio</b>Martedì, 19-21</span><em>+1 timbro</em></a>
+    <a href="#circuito" class="ev"><img src="../risorse/foto/coffee-s.webp" alt="" width="56" height="56"><span><b>Bar del Cassaro</b>Lunedì, 15-18</span><em>+1 timbro</em></a>
+    <a href="#circuito" class="ev"><img src="../risorse/foto/sushi-s.webp" alt="" width="56" height="56"><span><b>Sushi Politeama</b>Mercoledì, 19-21</span><em>+1 timbro</em></a>
+  </div>
+</section>
+
+<!-- Il problema: foto grande e il conto dello sconto -->
+<section class="sec problema" id="problema">
+  <div class="wrap duo">
+    <figure class="foto-scheda entra">
+      <img src="../risorse/foto/rest.webp" alt="Sala di un ristorante con i tavoli vuoti" loading="lazy">
+      <figcaption>
+        <h2>Lo sconto fisso lo prendono anche i clienti che sarebbero tornati comunque.</h2>
+        <p>Prova con i tuoi numeri quanto margine regali ogni mese a chi veniva lo stesso.</p>
+      </figcaption>
+    </figure>
+    <div class="scheda conto-sconto entra d1" id="sconto">
+      <h3>Il conto dello sconto</h3>
+      <div class="cursore"><label for="s-euro">Sconto a scontrino <output id="o-euro">2 €</output></label><input id="s-euro" type="range" min="0.5" max="6" step="0.5" value="2"></div>
+      <div class="cursore"><label for="s-clienti">Clienti con lo sconto al mese <output id="o-clienti">200</output></label><input id="s-clienti" type="range" min="20" max="800" step="10" value="200"></div>
+      <div class="cursore"><label for="s-quota">Di questi, sarebbero tornati comunque <output id="o-quota">70%</output></label><input id="s-quota" type="range" min="30" max="95" step="5" value="70"></div>
+      <div class="totale"><span>Margine regalato al mese</span><b id="o-regalato">280 €</b></div>
+      <p class="nota" id="o-anno">3.360 € in un anno</p>
+    </div>
+  </div>
+  <div class="wrap tre-link">
+    <a class="riquadro entra" href="#come"><span data-ico="wallet"></span><span><b>Nel Wallet, senza app</b>Il cliente inquadra il QR al banco</span><span data-ico="freccia"></span></a>
+    <a class="riquadro entra d1" href="#circuito"><span data-ico="orologio"></span><span><b>Solo nelle ore vuote</b>Scegli tu giorni e fasce</span><span data-ico="freccia"></span></a>
+    <a class="riquadro entra d2" href="#rende"><span data-ico="euro"></span><span><b>Il conto in euro</b>Metà clienti invitati, metà no</span><span data-ico="freccia"></span></a>
+  </div>
+</section>
+
+<!-- Il circuito: la città 3D di Carbonio -->
+<section class="sec circuito" id="circuito">
+  <div class="citta-palco">
+    <div class="citta-testo">
+      <h2 class="entra">Il circuito di Palermo.</h2>
+      <p class="lead entra d1">Ogni punto è un'attività con la sua carta. Tocca un punto: vedi il giorno che vuole riempire e l'invito che parte.</p>
+      <div class="spot entra d2" id="spot" aria-live="polite"></div>
+      <div class="scorri entra d2"><button class="tondo" type="button" id="c-prima" aria-label="Attività precedente" data-ico="freccia"></button><span id="c-quale">Pizzeria Esempio</span><button class="tondo" type="button" id="c-dopo" aria-label="Attività successiva" data-ico="freccia"></button></div>
+      <p class="nota">Quartiere e attività di esempio.</p>
+    </div>
+    <div class="citta-mappa">
+      <div class="fvt-content" id="citta"><canvas class="fvt-canvas" aria-hidden="true"></canvas><div class="fvt-pins" id="pins"></div></div>
+      <p class="citta-aiuto"><span data-ico="luogo"></span>Trascina per ruotare il quartiere</p>
+    </div>
+  </div>
+</section>
+
+<!-- Come funziona: tre momenti, con foto vere -->
+<section class="sec" id="come">
+  <div class="wrap">
+    <h2 class="entra titolo-sez">Tre momenti. Il tuo lavoro è approvare.</h2>
+    <div class="momenti">
+      <article class="momento entra">
+        <img src="../risorse/foto/coffee.webp" alt="Banco di un bar con il caffè in preparazione" loading="lazy">
+        <span class="quando">Giorno 2</span>
+        <h3>La carta è attiva al tuo banco</h3>
+        <p>Disegniamo la carta con il tuo nome e il tuo premio. Veniamo noi a mettere il QR e a provare il timbro con chi sta alla cassa.</p>
+      </article>
+      <article class="momento entra d1">
+        <img src="../risorse/foto/latte.webp" alt="Cliente che prende un cappuccino al bancone" loading="lazy">
+        <span class="quando">Dal giorno 14</span>
+        <h3>Gli inviti riempiono le ore vuote</h3>
+        <p>Scegli le fasce da riempire. L'invito arriva a chi non viene da più tempo del solito, a prezzo pieno, dopo il tuo sì sul telefono.</p>
+      </article>
+      <article class="momento entra d2">
+        <img src="../risorse/foto/cafe2.webp" alt="Locale con i tavoli occupati" loading="lazy">
+        <span class="quando">Giorni 30, 60 e 90</span>
+        <h3>Il conto, letto insieme</h3>
+        <p>Metà dei clienti riceve gli inviti, metà no. La differenza di incasso tra i due gruppi è il margine che porta Fvegos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- La tua carta -->
+<section class="sec tua-carta" id="carta">
+  <div class="wrap duo">
+    <div>
+      <h2 class="entra titolo-sez">Scrivi il nome del tuo locale.</h2>
+      <p class="lead entra d1">La carta in apertura prende il tuo nome e il premio del tuo settore.</p>
+      <form class="campo-unico entra d1" id="carta-form" autocomplete="off">
+        <label class="sr" for="c-nome">Nome del locale</label>
+        <input id="c-nome" maxlength="24" placeholder="Nome del tuo locale" value="">
+        <button class="btn p" type="submit">Prova la carta</button>
+      </form>
+      <div class="settori entra d2" role="group" aria-label="Il tuo settore">
+        <button type="button" data-s="pizzeria" aria-pressed="true"><span data-ico="pizza"></span>Pizzeria</button>
+        <button type="button" data-s="bar" aria-pressed="false"><span data-ico="tazza"></span>Bar</button>
+        <button type="button" data-s="salone" aria-pressed="false"><span data-ico="forbici"></span>Salone</button>
+        <button type="button" data-s="palestra" aria-pressed="false"><span data-ico="peso"></span>Palestra</button>
+      </div>
+      <p class="small entra d3" id="c-premio-nota">Premio dopo 10 timbri: una margherita. A te costa circa 3 €, il cliente ha speso circa 180 € prima di riceverla.</p>
+    </div>
+    <div class="wallet entra d1" aria-label="La carta nel Wallet del cliente">
+      <div class="wallet-tel"><div id="wallet-pass"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quanto rende -->
+<section class="sec" id="rende">
+  <div class="wrap duo">
+    <div>
+      <h2 class="entra titolo-sez">Il tuo conto, con ipotesi prudenti.</h2>
+      <p class="lead entra d1">Sposta i cursori con i tuoi numeri. Il conto vero arriva dopo 30 giorni.</p>
+      <div class="scheda entra d1">
+        <div class="cursore"><label for="r-clienti">Clienti diversi in un mese <output id="ro-clienti">1.200</output></label><input id="r-clienti" type="range" min="100" max="3000" step="50" value="1200"></div>
+        <div class="cursore"><label for="r-scontrino">Scontrino medio <output id="ro-scontrino">18 €</output></label><input id="r-scontrino" type="range" min="3" max="80" step="1" value="18"></div>
+        <div class="cursore"><label for="r-margine">Ti resta, su ogni scontrino <output id="ro-margine">60%</output></label><input id="r-margine" type="range" min="15" max="75" step="5" value="60"></div>
+        <div class="cursore"><label for="r-ritorno">Invitati che tornano una volta in più al mese <output id="ro-ritorno">6%</output></label><input id="r-ritorno" type="range" min="1" max="15" step="1" value="6"></div>
+      </div>
+      <p class="nota">Ipotesi: si iscrive alla carta un cliente su tre; metà degli iscritti riceve gli inviti, l'altra metà fa da gruppo di controllo. Prezzi IVA esclusa.</p>
+    </div>
+    <div class="ricevuta entra d1" id="ricevuta" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- Prezzo e garanzia -->
+<section class="sec" id="offerta">
+  <div class="wrap">
+    <h2 class="entra titolo-sez">Conti che Tornano: 90 giorni per 20 attività di Palermo.</h2>
+    <div class="offerta-griglia">
+      <div class="scheda prezzo-scheda entra">
+        <div class="prezzo"><span class="cifra">49 €</span><span class="per">al mese per i fondatori</span></div>
+        <ul class="condizioni">
+          <li><span data-ico="ok"></span>I primi 5 soci non pagano niente prima: a 90 giorni pagano i tre mesi solo se il margine in più li copre</li>
+          <li><span data-ico="ok"></span>Setup al tuo banco, kit con QR e adesivo, lancio agli studenti Fvegos della zona</li>
+          <li><span data-ico="ok"></span>Nessun costo di attivazione, disdici quando vuoi</li>
+          <li><span data-ico="ok"></span>Una attività per categoria in ogni quartiere</li>
+          <li><span data-ico="ok"></span>Dal ventunesimo socio il prezzo è 79 €</li>
+        </ul>
+        <a class="btn p big largo" href="#prenota" data-apri="prenota">Prenota la visita di 15 minuti <span data-ico="freccia" data-ico-class="freccia"></span></a>
+      </div>
+      <div class="biglietto entra d1" id="garanzia">
+        <div class="biglietto-corpo">
+          <span class="giorni"><b>90</b>giorni</span>
+          <h3>Garanzia Conti che Tornano</h3>
+          <p>Se a 90 giorni il margine in più misurato non copre quello che ci hai pagato, ti restituiamo tutto.</p>
+          <p class="small">Ti chiediamo due cose: il QR esposto al banco e gli inviti approvati entro 48 ore. Il metodo di calcolo sta in una pagina che leggi prima di firmare.</p>
+        </div>
+        <div class="biglietto-stacco" aria-hidden="true"><span>Se non rende, ti costa</span><b>0 €</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Domande -->
+<section class="sec" id="domande">
+  <div class="wrap duo domande">
+    <h2 class="entra titolo-sez">Le domande dei titolari.</h2>
+    <div class="faq">
+      <details><summary>Con Fvegos devo fare sconti ai clienti?<i></i></summary><p>No. Gli inviti sono a prezzo pieno. Il premio dopo i timbri lo scegli tu, e qui sopra vedi quanto ti costa.</p></details>
+      <details><summary>Quanto tempo mi chiede ogni settimana?<i></i></summary><p>Pochi minuti: approvi gli inviti dal telefono, uno o due a settimana. Carta, testi e report li prepariamo noi.</p></details>
+      <details><summary>I miei clienti devono scaricare un'app?<i></i></summary><p>No. Inquadrano il QR al banco e la carta va nel Wallet di Apple o di Google. Il timbro lo mette chi sta alla cassa, in due secondi.</p></details>
+      <details><summary>Come fate a sapere che un cliente è tornato grazie a voi?<i></i></summary><p>Metà dei clienti iscritti riceve gli inviti, metà no, scelti a caso. Contiamo solo la differenza di incasso tra i due gruppi.</p></details>
+      <details><summary>Cosa succede se a 90 giorni non rende?<i></i></summary><p>Se sei tra i primi 5 soci non hai pagato niente e non paghi niente. Per gli altri: se il margine in più non copre quello che ci hai pagato, ti restituiamo tutto entro 14 giorni dalla richiesta scritta.</p></details>
+      <details><summary>Le altre carte fedeltà costano meno: perché Fvegos?<i></i></summary><p>Abbiamo letto i prezzi di 18 carte digitali il 19 dicembre 2026: in Italia vanno da 6 a 40 € al mese e contano timbri e iscritti. Nessuna misura il margine con un gruppo di controllo e nessuna lo garantisce.</p></details>
+      <details><summary>Faccio già lo sconto Fvegos agli studenti: cambia qualcosa?<i></i></summary><p>Lo sconto agli studenti resta com'è. Conti che Tornano riguarda tutti i tuoi clienti.</p></details>
+      <details><summary>Chi vede i dati dei miei clienti?<i></i></summary><p>Tu e Fvegos, per far funzionare la carta e il report. I messaggi partono solo a chi li ha accettati, e ognuno può smettere di riceverli con un tocco.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Invito finale su foto -->
+<section class="finale">
+  <img src="../risorse/foto/rest2.webp" alt="" loading="lazy">
+  <div class="wrap finale-in">
+    <h2 class="entra">Veniamo al tuo banco quando il locale è tranquillo.</h2>
+    <p class="lead entra d1">Ti mostriamo la tua carta e facciamo il conto con i tuoi numeri. Va benissimo anche un no.</p>
+    <div class="azioni entra d2"><a class="btn p big" href="#prenota" data-apri="prenota">Prenota la visita di 15 minuti <span data-ico="freccia" data-ico-class="freccia"></span></a></div>
+    <div class="firma entra d3"><span class="avatar">FV</span><span>Federico Vinci, Fvegos. Dal 2020 porta studenti nei locali di Palermo.</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="wrap">
+    <span><strong>Fvegos</strong> · Palermo, dal 2020</span>
+    <span>Dimostrazione: nessun dato lascia questo dispositivo, nessun messaggio parte. Foto di repertorio da Unsplash.</span>
+    <span><a href="titolare.html">App del titolare</a> · <a href="cliente.html">Carta del cliente</a> · <a href="visita.html">Visita</a></span>
+  </div>
+</footer>
+
+<div class="fisso" id="fisso"><span><b>Conti che Tornano</b>49 € al mese, garanzia di 90 giorni</span><a class="btn p small" href="#prenota" data-apri="prenota">Prenota</a></div>
+
+<dialog class="finestra" id="prenota" aria-labelledby="pr-t">
+  <form method="dialog" class="finestra-in" id="pr-form">
+    <button class="chiudi" value="no" aria-label="Chiudi" data-ico="no"></button>
+    <h2 id="pr-t">Quando passiamo?</h2>
+    <div class="campo"><label for="pr-locale">Nome del locale</label><input id="pr-locale" required maxlength="40"></div>
+    <div class="campo"><label for="pr-zona">Quartiere</label><input id="pr-zona" maxlength="40" placeholder="Per esempio Politeama"></div>
+    <div class="campo"><label for="pr-quando">Momento tranquillo</label><select id="pr-quando"><option>Mattina, prima di pranzo</option><option>Pomeriggio, tra le 15 e le 18</option><option>Dopo cena</option></select></div>
+    <div class="anteprima" id="pr-anteprima" aria-live="polite"></div>
+    <button class="btn p big largo" value="ok">Prepara il messaggio per Federico</button>
+    <p class="nota">Nella dimostrazione il messaggio si prepara e non parte. Il numero di WhatsApp di Federico va inserito prima di pubblicare.</p>
+  </form>
+</dialog>
+
+<script src="../risorse/carbonio/segno.js"></script>
+<script src="../risorse/carbonio/citta.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/metallo.js"></script>
+<script src="js/vendita.js"></script>
+</body>
+</html>

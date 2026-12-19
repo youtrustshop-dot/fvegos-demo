@@ -1,0 +1,373 @@
+/* Fvegos per le attività: sistema visivo comune ai cinque pezzi.
+   Base Carbonio, come il sito di Astra: fondo nero neutro, DM Sans per tutto (titoli pesanti e stretti),
+   menta solo per l'azione (bottoni, pillole attive, timbri).
+   Ogni pagina usa solo questi componenti; una misura nuova si aggiunge qui, mai nella pagina. */
+@import url(../risorse/font.css);
+
+:root{
+  color-scheme:dark;
+  --bg:#060809;--bg-1:#0b0d0e;--bg-2:#101314;--bg-3:#15191a;--bg-4:#1d2223;
+  --fg:#f7fbfa;--fg-2:#b1bbba;--fg-3:#8e9799;
+  --line:#f4faf914;--line-2:#f4faf924;--line-3:#f4faf940;
+  --mint:#a1fcd0;--mint-2:#6ff0b4;--cyan:#9eefff;--glow:#40f6ff;--ember:#ffb68a;--gold:#ffd27a;--red:#ff8f7a;--on:#05130d;
+  --display:"dm-sans",system-ui,sans-serif;--body:"dm-sans",system-ui,sans-serif;--mono:"dm-sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--ease-out:cubic-bezier(.16,1,.3,1);
+  --side:clamp(20px,5vw,88px);--max:1240px;--r:20px;--r-s:12px;--r-l:28px;
+  --sec:clamp(72px,11vw,160px);
+  --shadow:0 1px 0 #ffffff0d inset,0 24px 60px -24px #000c;
+}
+@media (prefers-color-scheme:light){:root.giorno-auto{--bg:#f3f6f5}}
+:root.giorno{
+  color-scheme:light;
+  --bg:#f2f5f4;--bg-1:#ffffff;--bg-2:#ffffff;--bg-3:#e9efed;--bg-4:#dde6e3;
+  --fg:#07120d;--fg-2:#2f3d39;--fg-3:#56635f;--line:#07120d14;--line-2:#07120d24;--line-3:#0a6b4a40;
+  --mint:#0b7a52;--mint-2:#0a8f5f;--cyan:#06708a;--on:#ffffff;--shadow:0 18px 40px -22px #0b1f1640;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;letter-spacing:-.006em;font-variant-numeric:tabular-nums;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+img,svg,canvas,video{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,h4{font-family:var(--display);font-weight:590;text-wrap:balance;color:var(--fg)}
+h1{font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.07em}
+h2{font-size:clamp(34px,4vw,58px);line-height:1.02;letter-spacing:-.055em;font-weight:560}
+h3{font-size:clamp(20px,1.6vw,24px);line-height:1.18;letter-spacing:-.03em}
+h4{font-size:17px;line-height:1.3;letter-spacing:-.02em}
+p{text-wrap:pretty}
+em{font-style:normal;color:var(--fg-3)}
+strong{font-weight:650;color:var(--fg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:99;background:var(--mint);color:var(--on);padding:12px 16px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+::selection{background:var(--mint);color:var(--on)}
+
+/* Impaginazione */
+.wrap{width:min(100% - 2*var(--side),var(--max));margin-inline:auto}
+.sec{padding-block:var(--sec);position:relative}
+.sec+.sec{border-top:1px solid var(--line)}
+.lead{font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--fg-2);max-width:36em}
+.small{font-size:15px;color:var(--fg-3)}
+.mono{font-family:var(--mono);font-size:14px;color:var(--fg-3)}
+.where{display:block;font-size:16px;color:var(--fg-2)}
+
+.head{display:grid;gap:18px;max-width:780px;margin-bottom:clamp(36px,5vw,64px)}
+.grid-2{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:1fr}
+@media (min-width:900px){.grid-2{grid-template-columns:1fr 1fr;align-items:center}}
+
+/* 1. Barra in alto: pillola sospesa che si compatta scorrendo */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
+.nav-in{pointer-events:auto;width:min(100% - 24px,1120px);margin-inline:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:999px;background:#060b11b8;border:1px solid var(--line-2);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px -12px #000;transition:width .5s var(--ease-out),background .3s}
+.nav.stretta .nav-in{width:min(100% - 24px,1120px);background:#060809e6}
+.giorno .nav-in{background:#ffffffd0}
+.brand{display:flex;align-items:center;gap:9px;min-height:44px;font:590 19px/1 var(--display);letter-spacing:-.03em}
+.brand svg.segno{width:24px;height:24px;color:var(--mint)}
+.brand svg.parola{height:17px;width:auto}
+.brand small{font:400 14px/1 var(--mono);color:var(--fg-3);border:1px solid var(--line-2);padding:5px 8px;border-radius:99px}
+.nav-links{display:none;gap:4px;margin-left:auto}
+.nav-links a{padding:10px 14px;border-radius:99px;font-size:15px;color:var(--fg-2);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--fg);background:#ffffff0d}
+.nav .btn{margin-left:auto}
+@media (min-width:980px){.nav-links{display:flex}.nav .btn{margin-left:8px}}
+
+/* 2. Bottoni: primario menta con riflesso che passa, secondario a filo */
+.btn{--h:52px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 24px;border-radius:999px;font:600 16px/1 var(--body);letter-spacing:-.01em;white-space:nowrap;isolation:isolate;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn.p{background:var(--mint);color:var(--on);box-shadow:0 0 0 1px #ffffff40 inset}
+.btn.p:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff8c 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease-out)}
+.btn.p:hover:after{transform:translateX(120%)}
+.btn.p:hover{box-shadow:0 0 0 1px #ffffff60 inset;transform:translateY(-1px)}
+.btn.s{border:1px solid var(--line-2);color:var(--fg);background:#ffffff06}
+.btn.s:hover{border-color:var(--line-3);background:#ffffff0d}
+.btn.small{--h:44px;padding:0 18px;font-size:15px}
+.btn.big{--h:60px;padding:0 30px;font-size:17px}
+.btn .freccia{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn:hover .freccia{transform:translateX(3px)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* 3. Prima schermata con shader di fondo */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 0 clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
+.hero canvas.shader{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 20% 100%,var(--bg) 20%,transparent 70%),linear-gradient(180deg,transparent 55%,var(--bg))}
+.hero-grid{display:grid;gap:40px;align-items:end}
+@media (min-width:1020px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero h1 .riga{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .riga>span{display:block}
+.hero .lead{margin-top:24px}
+.azioni{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.firma{display:flex;align-items:center;gap:12px;margin-top:26px;color:var(--fg-3);font-size:14.5px}
+.avatar{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg-4),var(--bg-2));border:1px solid var(--line-2);font:590 14px var(--display);color:var(--mint);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* 4. Telefono con la carta nel Wallet */
+.telefono{--w:300px;position:relative;width:var(--w);aspect-ratio:9/19.3;border-radius:calc(var(--w)*.16);padding:calc(var(--w)*.035);background:linear-gradient(145deg,#2b333b,#0b0f13 40%,#1c2329);box-shadow:0 0 0 1px #ffffff1c inset,0 50px 90px -30px #000,0 0 120px -40px #40f6ff55;margin-inline:auto}
+.telefono .schermo{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.13);overflow:hidden;background:#000;display:flex;flex-direction:column}
+.telefono .isola{position:absolute;top:10px;left:50%;translate:-50% 0;width:32%;height:24px;border-radius:20px;background:#000;z-index:3}
+.telefono .stato{display:flex;justify-content:space-between;padding:14px 22px 6px;font:600 12px/1 var(--body);color:#fff;position:relative;z-index:2}
+.notifica{position:absolute;left:10px;right:10px;top:46px;z-index:4;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px 12px;border-radius:18px;background:#2a2f35e6;backdrop-filter:blur(14px);color:#fff;font-size:12.5px;line-height:1.35;transform:translateY(-130%);opacity:0;transition:transform .6s var(--ease-out),opacity .4s}
+.notifica.vista{transform:none;opacity:1}
+.notifica b{display:block;font-size:12.5px}
+.notifica .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--mint);color:var(--on)}
+
+/* 5. Pass del Wallet */
+.pass{--c1:#0f1a22;--c2:#061017;--acc:var(--mint);position:relative;margin:10px;border-radius:16px;padding:14px 14px 12px;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;box-shadow:0 1px 0 #ffffff22 inset,0 18px 40px -18px #000;overflow:hidden}
+.pass:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0,color-mix(in srgb,var(--acc) 30%,transparent),transparent 60%);pointer-events:none}
+.pass-top{display:flex;align-items:center;gap:9px;position:relative}
+.pass-logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--acc);color:#05130d;font:590 13px var(--display)}
+.pass-nome{font:590 14px/1.1 var(--display);letter-spacing:-.03em}
+.pass-tag{margin-left:auto;font:400 9.5px var(--mono);opacity:.7}
+.timbri{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0 12px;position:relative}
+.timbro{aspect-ratio:1;border-radius:50%;border:1.5px dashed #ffffff40;display:grid;place-items:center}
+.timbro.pieno{border:0;background:var(--acc);color:#05130d;box-shadow:0 0 14px color-mix(in srgb,var(--acc) 60%,transparent)}
+.timbro.pieno svg{width:55%;height:55%}
+.timbro.nuovo{animation:timbro .7s var(--ease-out)}
+@keyframes timbro{0%{transform:scale(1.9) rotate(-25deg);opacity:0}60%{transform:scale(.9)}100%{transform:none;opacity:1}}
+.pass-campi{display:flex;justify-content:space-between;gap:8px;position:relative}
+.pass-campi small{display:block;font:400 8.5px var(--mono);opacity:.6}
+.pass-campi b{font:600 12.5px/1.25 var(--body)}
+.pass-qr{margin:12px auto 0;width:44%;aspect-ratio:1;background:#fff;border-radius:8px;padding:6px;position:relative}
+.pass-qr svg{width:100%;height:100%}
+
+/* 6. Tessera 3D che segue il dito */
+.tessera-scena{perspective:1200px;display:grid;place-items:center}
+.tessera{--rx:8deg;--ry:-16deg;position:relative;width:min(380px,82vw);aspect-ratio:1.586;border-radius:18px;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s var(--ease-out);background:linear-gradient(135deg,#14202a,#05090d 55%,#0d1a20);box-shadow:0 1px 0 #ffffff26 inset,0 40px 80px -30px #000,0 0 0 1px #ffffff14;padding:22px;color:#fff;overflow:hidden;touch-action:none;cursor:grab}
+.tessera:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at var(--lx,30%) var(--ly,20%),#a1fcd033,transparent 60%),repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 9px)}
+.tessera:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff22 48%,transparent 60%);transform:translateX(var(--sh,-40%));mix-blend-mode:screen}
+.tessera>*{position:relative;transform:translateZ(30px)}
+.tessera .chip{width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#d9c27a,#8a7232);box-shadow:inset 0 0 0 1px #0004}
+.tessera .num{position:absolute;left:22px;bottom:52px;font:400 15px var(--mono);opacity:.85}
+.tessera .chi{position:absolute;left:22px;bottom:22px;font:500 12px var(--mono);opacity:.7}
+.tessera .fv{position:absolute;right:22px;top:20px;width:34px;color:var(--mint)}
+
+/* 7. Schede a griglia irregolare */
+.bento{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:760px){.bento{grid-template-columns:repeat(6,1fr)}.bento .c2{grid-column:span 2}.bento .c3{grid-column:span 3}.bento .c4{grid-column:span 4}.bento .c6{grid-column:span 6}}
+.scheda{position:relative;border-radius:var(--r);padding:clamp(22px,2.4vw,32px);background:linear-gradient(180deg,var(--bg-2),var(--bg-1));border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;isolation:isolate}
+.scheda.luce:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),#a1fcd01f,transparent 50%);opacity:0;transition:opacity .4s}
+.scheda.luce:hover:before{opacity:1}
+.scheda h3{margin-bottom:10px}
+.scheda p{color:var(--fg-2);font-size:16px}
+.numero{font:590 clamp(44px,5vw,76px)/.95 var(--display);letter-spacing:-.06em;color:var(--fg)}
+.numero small{font:400 15px var(--body);letter-spacing:0;color:var(--fg-3);margin-left:6px}
+
+/* 8. Passi con linea che si riempie scorrendo */
+.passi{position:relative;display:grid;gap:clamp(28px,4vw,48px);padding-left:44px}
+.passi:before,.passi .riempi{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--line-2);border-radius:2px}
+.passi .riempi{background:linear-gradient(var(--mint),var(--cyan));transform-origin:top;transform:scaleY(var(--p,0));transition:transform .2s linear}
+.passo{position:relative}
+.passo:before{content:"";position:absolute;left:-38px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);transition:.4s var(--ease)}
+.passo.acceso:before{border-color:var(--mint);background:var(--mint);box-shadow:0 0 0 6px #a1fcd01f}
+.passo .quando{font:400 12.5px var(--mono);color:var(--cyan);margin-bottom:8px;display:block}
+.passo p{color:var(--fg-2);max-width:34em}
+
+/* 9. Confronto con l'alternativa */
+.confronto{display:grid;gap:14px}
+@media (min-width:860px){.confronto{grid-template-columns:1fr 1fr}}
+.colonna{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:var(--bg-1)}
+.colonna.noi{border-color:var(--line-3);background:linear-gradient(180deg,#0d1d1a,var(--bg-1));box-shadow:0 0 0 1px #a1fcd014 inset}
+.colonna li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;color:var(--fg-2)}
+.colonna li:first-child{border-top:0}
+.colonna li svg{width:20px;height:20px;margin-top:2px}
+.colonna.noi li svg{color:var(--mint)}
+.colonna:not(.noi) li svg{color:var(--fg-3)}
+
+/* 10. Offerta: scheda con bordo vivo, pila del valore, sigillo della garanzia */
+.offerta{position:relative;border-radius:var(--r-l);padding:1px;background:conic-gradient(from var(--a,0deg),#a1fcd000,#a1fcd0aa,#9eefff66,#a1fcd000 40%)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes giro{to{--a:360deg}}
+@media (prefers-reduced-motion:reduce){.offerta{animation:none;background:var(--line-3)}}
+.offerta-in{border-radius:calc(var(--r-l) - 1px);background:radial-gradient(120% 70% at 50% 0,#0f221d,var(--bg-1) 60%);padding:clamp(24px,4vw,56px);display:grid;gap:clamp(28px,4vw,56px)}
+@media (min-width:980px){.offerta-in{grid-template-columns:1.1fr .9fr}}
+.pila li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.pila li:first-child{border-top:0;padding-top:4px}
+.pila .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#a1fcd014;border:1px solid #a1fcd033;color:var(--mint)}
+.pila .ico svg{width:20px;height:20px}
+.pila h4{margin-bottom:4px}
+.pila p{font-size:15.5px;color:var(--fg-2)}
+.prezzo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prezzo .cifra{font:590 clamp(64px,7vw,104px)/.9 var(--display);letter-spacing:-.07em}
+.prezzo .per{color:var(--fg-2)}
+.prezzo s{color:var(--fg-3);font-size:20px}
+.sigillo{--d:148px;position:relative;width:var(--d);height:var(--d);flex:none}
+.sigillo svg.anello{position:absolute;inset:0;width:100%;height:100%;color:var(--mint)}
+@keyframes ruota{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sigillo svg.anello{animation:none}}
+.sigillo .centro{position:absolute;inset:22%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#123029,#081511);border:1px solid #a1fcd055;font:590 14px/1.15 var(--display);letter-spacing:-.03em}
+.sigillo .centro b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--mint)}
+.garanzia{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:22px;border-radius:var(--r);background:#a1fcd00a;border:1px solid #a1fcd030}
+.garanzia p{flex:1 1 260px;color:var(--fg-2);font-size:16px}
+.garanzia p strong{display:block;color:var(--fg);font:590 20px/1.25 var(--display);letter-spacing:-.03em;margin-bottom:6px}
+.posti{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.posti i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2)}
+.posti i.preso{background:var(--mint);border-color:var(--mint)}
+
+/* 11. Calcolatore con cursori */
+.calc{display:grid;gap:clamp(20px,3vw,40px)}
+@media (min-width:920px){.calc{grid-template-columns:1fr 1fr}}
+.cursore{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.cursore:first-child{border-top:0}
+.cursore label{display:flex;justify-content:space-between;gap:12px;font-size:16px;color:var(--fg-2)}
+.cursore output{font:590 17px var(--display);color:var(--fg)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--mint) var(--v,50%),var(--bg-4) var(--v,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--bg-4)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--mint)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #a1fcd040,0 4px 10px #0008}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #a1fcd040}
+.ricevuta{border-radius:var(--r);background:#f4f1e8;color:#111;padding:26px 24px;font:400 14px/1.6 var(--mono);box-shadow:0 30px 60px -30px #000;position:relative}
+.ricevuta:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,#f4f1e8 6px,transparent 6.5px) 0 0/16px 10px repeat-x}
+.ricevuta .riga{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #0003}
+.ricevuta .tot{font-weight:700;font-size:18px;border:0;padding-top:12px}
+.ricevuta h4{font:700 14px var(--mono);margin-bottom:12px;color:#111}
+
+/* 12. Domande a fisarmonica */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:590 clamp(18px,1.6vw,22px)/1.3 var(--display);letter-spacing:-.03em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:transform .35s var(--ease),background .3s}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:currentColor;translate:-50% -50%}
+.faq summary i:after{rotate:90deg}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--mint);color:var(--on);border-color:var(--mint)}
+.faq details p{padding:0 0 24px;color:var(--fg-2);max-width:42em}
+
+/* 13. Fascia d'invito con luce che segue il puntatore */
+.invito{position:relative;border-radius:var(--r-l);padding:clamp(40px,7vw,96px) clamp(24px,5vw,72px);overflow:hidden;isolation:isolate;background:#050b10;border:1px solid var(--line-2);text-align:center}
+.invito canvas.shader{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.55}
+.invito:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),#a1fcd022,transparent 60%)}
+.invito h2{max-width:14ch;margin-inline:auto}
+.invito .azioni{justify-content:center}
+
+/* 14. Invito fisso in basso sul telefono */
+.fisso{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:#060b11e8;border:1px solid var(--line-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateY(160%);transition:transform .5s var(--ease-out)}
+.fisso.su{transform:none}
+.fisso span{font-size:14px;line-height:1.25;color:var(--fg-2)}
+.fisso span b{display:block;color:var(--fg);font-size:15px}
+.fisso .btn{margin-left:auto}
+@media (min-width:980px){.fisso{display:none}}
+
+/* 15. Persona con foto */
+.persona{display:grid;gap:28px;align-items:center}
+@media (min-width:900px){.persona{grid-template-columns:.8fr 1.2fr}}
+.ritratto{position:relative;aspect-ratio:4/5;border-radius:var(--r-l);overflow:hidden;background:linear-gradient(160deg,var(--bg-3),var(--bg-1));border:1px solid var(--line-2);display:grid;place-items:center}
+.ritratto img{width:100%;height:100%;object-fit:cover}
+.segnaposto{display:grid;gap:10px;place-items:center;text-align:center;padding:24px;color:var(--fg-3);font-size:14.5px}
+.segnaposto svg{width:44px;height:44px;color:var(--fg-3)}
+.foto{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg-3)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:14px;color:#fff;text-shadow:0 1px 8px #000}
+.citazione{font:590 clamp(22px,2.2vw,32px)/1.25 var(--display);letter-spacing:-.03em}
+
+/* 16. Fila di loghi o fatti che scorre */
+.nastro{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);border-block:1px solid var(--line)}
+.nastro-in{display:flex;gap:56px;width:max-content;padding:20px 0;flex-wrap:wrap;justify-content:center}
+.nastro-in span{display:flex;align-items:center;gap:12px;font:590 16px var(--display);color:var(--fg-3);white-space:nowrap}
+.nastro-in span svg{width:18px;height:18px;color:var(--mint)}
+@keyframes nastro{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.nastro-in{animation:none;flex-wrap:wrap}}
+
+/* 17. Entrate allo scorrimento: tre sole, decise qui */
+.entra{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.entra.vista{opacity:1;transform:none}
+.entra.d1{transition-delay:.08s}.entra.d2{transition-delay:.16s}.entra.d3{transition-delay:.24s}
+.svela>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease-out)}
+.svela.vista>span{transform:none}
+.svela:nth-child(2)>span{transition-delay:.08s}.svela:nth-child(3)>span{transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){.entra,.svela>span{opacity:1;transform:none;transition:none}}
+
+/* 18. Piè di pagina */
+.piede{padding:56px 0 calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--fg-3);font-size:14.5px}
+.piede .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
+.piede a:hover{color:var(--fg)}
+@media (min-width:980px){.piede{padding-bottom:56px}}
+
+/* ===== App: titolare, cliente, visita, admin ===== */
+.app{min-height:100svh;display:flex;flex-direction:column;max-width:520px;margin-inline:auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.app-head{display:flex;align-items:center;gap:12px;padding:16px 0 10px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,transparent)}
+.app-head h1{font-size:26px;letter-spacing:-.03em}
+.app-head .chi{margin-left:auto}
+.tab{position:fixed;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;width:min(100% - 20px,500px);display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:24px;background:#0a1118ee;border:1px solid var(--line-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tab a{display:grid;justify-items:center;gap:4px;padding:9px 4px;border-radius:18px;font-size:14px;color:var(--fg-3);min-height:52px;transition:color .2s,background .2s}
+.tab a svg{width:22px;height:22px}
+.tab a[aria-current]{color:var(--mint);background:#a1fcd012}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi .scheda{padding:16px}
+.kpi .numero{font-size:38px;display:block}.kpi .small{display:block}
+.etichetta{font-size:14px;color:var(--fg-3);margin-bottom:6px;display:block}
+.delta{display:block;font:600 14px var(--body);color:var(--mint);margin-top:4px}
+.delta.giu{color:var(--red)}
+.azione{display:grid;gap:14px;border-radius:var(--r);padding:18px;background:linear-gradient(180deg,#0f201b,var(--bg-1));border:1px solid var(--line-3)}
+.azione .bolla{border-radius:16px 16px 16px 4px;padding:12px 14px;background:var(--bg-3);font-size:15.5px;color:var(--fg)}
+.azione .riga-btn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lista{border-radius:var(--r);border:1px solid var(--line);background:var(--bg-1);overflow:hidden}
+.lista li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);min-height:64px}
+.lista li:first-child{border-top:0}
+.lista li b{display:block;font-weight:600;font-size:15.5px}
+.lista li small{color:var(--fg-3);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font:600 14px var(--body);background:var(--bg-3);color:var(--fg-2);white-space:nowrap}
+.pill.ok{background:#a1fcd01a;color:var(--mint)}
+.pill.att{background:#ffb68a1f;color:var(--ember)}
+.pill.no{background:#ff8f7a1f;color:var(--red)}
+.barre{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
+.barre div{flex:1;display:grid;gap:6px;align-content:end;justify-items:center;height:100%}
+.barre i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--bg-4);transform-origin:bottom;animation:cresce .9s var(--ease-out) both}
+.barre i.inv{background:linear-gradient(var(--mint),#2fbf87)}
+.barre small{font-size:14px;color:var(--fg-3)}
+@keyframes cresce{from{transform:scaleY(0)}}
+.segmenti{display:flex;padding:4px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);gap:4px}
+.segmenti button{flex:1;min-height:44px;border-radius:10px;font-size:14.5px;color:var(--fg-2)}
+.segmenti button[aria-pressed=true]{background:var(--bg-4);color:var(--fg);box-shadow:0 1px 0 #ffffff14 inset}
+.campo{display:grid;gap:8px}
+.campo label{font-size:14.5px;color:var(--fg-2)}
+.campo input,.campo select{min-height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg-2);padding:0 16px;font-size:17px}
+.campo input:focus,.campo select:focus{outline:2px solid var(--mint);outline-offset:0;border-color:transparent}
+.scanner{position:relative;aspect-ratio:1;border-radius:var(--r-l);background:radial-gradient(circle,#0f1d18,#05090c);overflow:hidden;display:grid;place-items:center;border:1px solid var(--line-2)}
+.scanner:before{content:"";position:absolute;inset:18%;border-radius:22px;border:2px solid #a1fcd066;box-shadow:0 0 0 999px #0006}
+.scanner:after{content:"";position:absolute;left:20%;right:20%;height:2px;background:var(--mint);top:20%}
+@keyframes scansiona{to{top:80%}}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;padding:12px 18px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 20px 40px -10px #000;animation:su .4s var(--ease-out)}
+@keyframes su{from{opacity:0;transform:translateY(12px)}}
+.vuoto{text-align:center;padding:28px;color:var(--fg-3);font-size:15px}
+.nota{font-size:14px;color:var(--fg-3);line-height:1.45}
+.stack{display:grid;gap:12px}
+.riga{display:flex;align-items:center;gap:10px}
+.spazio{flex:1}
+
+/* Strumento di visita: schermo pieno a passi */
+.visita{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+.visita-top{display:flex;align-items:center;gap:14px;padding:16px var(--side)}
+.avanza{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.avanza i{height:4px;border-radius:4px;background:var(--bg-4);overflow:hidden;position:relative}
+.avanza i.fatto:after,.avanza i.ora:after{content:"";position:absolute;inset:0;background:var(--mint)}
+.avanza i.ora:after{animation:carica 1s var(--ease-out)}
+@keyframes carica{from{transform:scaleX(0);transform-origin:left}}
+.visita-corpo{padding:8px var(--side) 24px;display:grid;align-content:center;gap:28px;width:min(100%,1100px);margin-inline:auto}
+.domanda{border-left:3px solid var(--cyan);padding:12px 16px;border-radius:4px 14px 14px 4px;background:#9eefff0d;font-size:16px;color:var(--fg-2)}
+.domanda b{display:block;font:600 14px var(--mono);color:var(--cyan);margin-bottom:6px}
+.visita-piede{display:flex;gap:10px;padding:14px var(--side) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg-1)}
+.visita-piede .btn{flex:1}
+@media (min-width:700px){.visita-piede .btn{flex:none}.visita-piede{justify-content:flex-end}}
+
+/* Admin */
+.admin{width:min(100% - 2*var(--side),1240px);margin:0 auto;padding:24px 0 60px}
+.imbuto{display:grid;gap:8px}
+.imbuto .gradino{display:grid;grid-template-columns:130px 1fr 70px;gap:12px;align-items:center;font-size:15px}
+.imbuto .barra{height:34px;border-radius:9px;background:var(--bg-3);overflow:hidden}
+.imbuto .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan));border-radius:9px;transform-origin:left;animation:allarga 1s var(--ease-out) both}
+@keyframes allarga{from{transform:scaleX(0)}}
+.tabella{width:100%;border-collapse:collapse;font-size:15px}
+.tabella th{text-align:left;font:400 14px var(--mono);color:var(--fg-3);padding:10px 12px;border-bottom:1px solid var(--line-2)}
+.tabella td{padding:13px 12px;border-bottom:1px solid var(--line)}
+.scorre{overflow-x:auto}
+
+/* Regola di Giuseppe (4/11): mai una parola sola a capo */
+p,li,summary,dd,.lead,figcaption,td{text-wrap:pretty}
+.nav a{white-space:nowrap}

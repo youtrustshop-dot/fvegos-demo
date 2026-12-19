@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; img-src 'self' file: data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#04090f">
+<meta name="robots" content="noindex,nofollow">
+<title>Fvegos · App del titolare</title>
+<link rel="icon" href="../risorse/carbonio/icon.png">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-head">
+    <span class="brand" data-marchio=""></span>
+    <div class="spazio"></div>
+    <button class="tondo" id="tema" type="button" aria-label="Passa al tema chiaro, per il sole" data-ico="sole"></button>
+    <span class="avatar" title="Pizzeria Esempio">PE</span>
+  </header>
+  <p class="demo">Dati di esempio di una pizzeria inventata. Nessun messaggio parte.</p>
+  <main id="vista" tabindex="-1"></main>
+</div>
+<nav class="tab" aria-label="Schermate">
+  <a href="#oggi" data-v="oggi"><span data-ico="casa"></span>Oggi</a>
+  <a href="#timbra" data-v="timbra"><span data-ico="qr"></span>Timbra</a>
+  <a href="#clienti" data-v="clienti"><span data-ico="utenti"></span>Clienti</a>
+  <a href="#mese" data-v="mese"><span data-ico="mese"></span>Il mese</a>
+</nav>
+<script src="../risorse/carbonio/segno.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/titolare.js"></script>
+</body>
+</html>
