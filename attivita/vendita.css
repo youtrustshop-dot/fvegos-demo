@@ -327,3 +327,57 @@
 .su-misura{margin:18px 0 0;color:var(--fg-2);font-size:16px}
 .su-misura a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.piani{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Come funziona in 20 secondi (20/12) */
+.giro-passi{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:6px}
+.giro-passi button{position:relative;display:grid;gap:4px;width:100%;text-align:left;padding:16px 18px 18px;border-radius:16px;background:none;border:0;color:var(--fg-3);font:inherit;cursor:pointer;overflow:hidden}
+.giro-passi b{font-size:18px;color:var(--fg-2);font-weight:600;letter-spacing:-.02em}
+.giro-passi span{font-size:15.5px}
+.giro-passi i{position:absolute;left:18px;right:18px;bottom:8px;height:2px;border-radius:2px;background:var(--line)}
+.giro-passi i:after{content:"";position:absolute;inset:0;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+.giro-passi .fatto i:after{transform:none}
+.giro-passi [aria-current=true]{background:#ffffff08;box-shadow:0 0 0 1px var(--line) inset}
+.giro-passi [aria-current=true] b{color:var(--fg)}
+.giro-passi [aria-current=true] span{color:var(--fg-2)}
+.giro-passi [aria-current=true] i:after{animation:giro-barra 5s linear forwards}
+@keyframes giro-barra{to{transform:none}}
+.giro-tel{min-height:520px;display:grid;align-items:center}
+.giro-schermo{position:relative;min-height:440px;display:grid;align-items:center}
+.g-scena{display:grid;gap:14px;animation:g-entra .6s var(--ease-out) both}
+@keyframes g-entra{from{opacity:0;transform:translateY(14px)}}
+.g-cap{margin:0;text-align:center;font-size:13px;color:var(--fg-3)}
+.g-cartello{background:#f7fbfa;color:#0a0f0d;border-radius:18px;padding:22px 18px;display:grid;gap:12px;justify-items:center;text-align:center}
+.g-cartello b{font-size:19px;letter-spacing:-.03em}
+.g-cartello small{font-size:13px;color:#4a5552}
+.g-codice{position:relative;width:62%;aspect-ratio:1;padding:8px;background:#fff;border-radius:10px}
+.g-codice svg{width:100%;height:100%;display:block}
+.g-mira{position:absolute;inset:-6px;border-radius:14px;box-shadow:0 0 0 2px #0a0f0d;animation:g-mira 1.6s ease-in-out infinite}
+.g-mira:after{content:"";position:absolute;left:8%;right:8%;height:2px;background:#0a0f0d;top:10%;animation:g-linea 1.6s ease-in-out infinite alternate}
+@keyframes g-mira{50%{transform:scale(.96)}}
+@keyframes g-linea{to{top:88%}}
+.g-banner,.g-arriva{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#1b2022;box-shadow:0 0 0 1px #ffffff14 inset;font-size:13.5px;color:var(--fg-2)}
+.g-banner svg,.g-arriva svg{width:22px;height:22px;flex:none;color:var(--fg)}
+.g-banner b,.g-arriva b{display:block;color:var(--fg);font-size:14px}
+.g-banner{animation:g-cade .7s .2s var(--ease-out) both}
+@keyframes g-cade{from{opacity:0;transform:translateY(-16px)}}
+.g-bolla{padding:14px 16px;border-radius:16px 16px 6px 16px;background:#ffffff12;font-size:15px;line-height:1.45}
+.g-invia{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--fg-2)}
+.g-invia span{width:18px;height:18px;border-radius:50%;background:var(--fg);animation:g-pop .4s 1s both}
+@keyframes g-pop{from{transform:scale(0)}}
+.g-arriva{animation:g-cade .7s 2s var(--ease-out) both}
+.g-conto{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-radius:16px;box-shadow:0 0 0 1px var(--line-2) inset}
+.g-conto small{font-size:13.5px;color:var(--fg-2)}
+.g-conto b{font-size:28px;letter-spacing:-.04em}
+@media (max-width:959px){
+  .demo-giro .duo{display:flex;flex-direction:column;gap:0}
+  .demo-giro .duo>div:first-child{display:contents}
+  .demo-giro .titolo-sez{order:0}
+  .demo-giro .wallet{order:1;margin-top:20px}
+  .demo-giro .giro-passi{order:2;margin-top:18px;gap:2px}
+  .giro-tel{min-height:0;padding:40px 12px 20px;width:min(100%,300px)}
+  .giro-schermo{min-height:380px}
+  .giro-passi button{padding:12px 14px 14px}
+  .giro-passi button span{display:none}
+  .giro-passi button[aria-current=true] span{display:block}
+}
+@media (max-width:959px){.giro-schermo{min-height:0;height:350px}.giro-tel{padding:30px 12px 16px}.giro-passi button[aria-current=true] span{display:none}.giro-passi button{padding:11px 14px 13px}}

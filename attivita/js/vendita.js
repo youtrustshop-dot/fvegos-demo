@@ -105,22 +105,35 @@
   const riempi = r => r.style.setProperty('--v', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
   $$('input[type=range]').forEach(r => { riempi(r); r.addEventListener('input', () => riempi(r)); });
 
-  /* La tua carta: nome e settore cambiano la tessera in apertura e la carta nel Wallet */
-  const aggiornaCarta = () => {
-    const p = premi[settore], nome = nomeLocale || 'Il tuo locale';
-    $('#c-premio-nota').textContent = `Premio dopo ${p.totale} timbri: ${p.premio}. Lo scegli tu e lo cambi quando vuoi.`;
-    $('#wallet-pass').innerHTML = FV.pass({nome, settore, fatti: Math.round(p.totale * .7), totale: p.totale, premio: p.premio[0].toUpperCase() + p.premio.slice(1), cliente: 'Giulia'});
-    dipingi();
-    FV.store.set('carta', {nome, settore});
-  };
-  if (nomeLocale) $('#c-nome').value = nomeLocale;
-  $$('.settori button').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.s === settore));
-    b.addEventListener('click', () => { settore = b.dataset.s; $$('.settori button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); aggiornaCarta(); });
-  });
-  $('#c-nome').addEventListener('input', () => { nomeLocale = $('#c-nome').value.trim(); aggiornaCarta(); });
-  $('#carta-form').addEventListener('submit', e => { e.preventDefault(); nomeLocale = $('#c-nome').value.trim(); aggiornaCarta(); oggetto.scrollIntoView({block: 'center'}); });
-  aggiornaCarta();
+  /* Come funziona in 20 secondi: quattro scene animate, si toccano o scorrono da sole */
+  const schermo = $('#giro-schermo');
+  if (schermo) {
+    const p = premi[settore], nome = {bar: 'Bar Esempio', salone: 'Salone Esempio'}[settore] || 'Pizzeria Esempio';
+    const premio = p.premio[0].toUpperCase() + p.premio.slice(1);
+    const carta = (fatti, nuovo) => FV.pass({nome, settore, fatti, totale: p.totale, premio, cliente: 'Giulia', nuovo});
+    const scene = [
+      () => `<div class="g-scena g-qr"><p class="g-cap">Alla cassa</p><div class="g-cartello"><b>La nostra carta fedeltà</b><div class="g-codice">${FV.qr(nome)}<span class="g-mira"></span></div><small>Inquadra con la fotocamera</small></div></div>`,
+      () => `<div class="g-scena g-wallet"><div class="g-banner">${FV.ico('wallet')}<span><b>Aggiunta al Wallet</b>${esc(nome)}</span></div>${carta(1, 0)}</div>`,
+      () => `<div class="g-scena g-notifica"><p class="g-cap">App del titolare · martedì, 18:40</p><div class="g-bolla">Martedì sera c'è posto: con il prossimo timbro ti avvicini al premio.</div><div class="g-invia"><span></span>Mandata a 214 clienti</div><div class="g-arriva">${FV.ico('campana')}<span><b>${esc(nome)}</b>Martedì sera c'è posto: ti aspettiamo.</span></div></div>`,
+      () => `<div class="g-scena g-torna">${carta(2, 1)}<div class="g-conto"><small>Tornati dopo la notifica</small><b><span class="g-n">0</span></b></div></div>`
+    ];
+    const passi = $$('#giro-passi button');
+    const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ora = -1, timer = 0, visto = false;
+    const mostra = i => {
+      ora = (i + scene.length) % scene.length;
+      schermo.innerHTML = scene[ora]();
+      $$('.pass-qr,.pass-piede', schermo).forEach(e => e.remove());
+      passi.forEach((b, j) => { b.setAttribute('aria-current', String(j === ora)); b.classList.toggle('fatto', j < ora); });
+      if (ora === 3) { const n = $('.g-n', schermo); let k = 0; const conta = () => { if (!n.isConnected || k >= 38) return; n.textContent = ++k; setTimeout(conta, 40); }; setTimeout(conta, 900); }
+      clearTimeout(timer);
+      if (!fermo) timer = setTimeout(() => mostra(ora + 1), 5000);
+    };
+    passi.forEach(b => b.addEventListener('click', () => mostra(+b.dataset.g)));
+    new IntersectionObserver(e => { if (e[0].isIntersecting && !visto) { visto = true; mostra(0); } }, {threshold: .35}).observe(schermo);
+    schermo.innerHTML = scene[0]();
+  }
+
 
   /* Ricevuta: il conto con ipotesi prudenti */
   const ric = $('#ricevuta');

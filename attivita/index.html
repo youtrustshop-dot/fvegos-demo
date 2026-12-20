@@ -9,8 +9,8 @@
 <title>Conti che Tornano · Fvegos per le attività</title>
 <meta name="description" content="Carta fedeltà nel Wallet dei clienti per bar, ristoranti, saloni e palestre. Notifiche quando vuoi tu, i clienti tornati contati dall'app. 14 giorni gratis.">
 <link rel="icon" href="../risorse/carbonio/icon.png">
-<link rel="stylesheet" href="stile.css?v=20">
-<link rel="stylesheet" href="vendita.css?v=20">
+<link rel="stylesheet" href="stile.css?v=21">
+<link rel="stylesheet" href="vendita.css?v=21">
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -77,26 +77,18 @@
 </section>
 
 <!-- La tua carta -->
-<section class="sec tua-carta" id="carta">
+<section class="sec demo-giro" id="carta">
   <div class="wrap duo">
     <div>
-      <h2 class="entra titolo-sez">Scrivi il nome del tuo locale.</h2>
-      <p class="lead entra d1">La carta in apertura prende il tuo nome e il premio del tuo settore.</p>
-      <form class="campo-unico entra d1" id="carta-form" autocomplete="off">
-        <label class="sr" for="c-nome">Nome del locale</label>
-        <input id="c-nome" maxlength="24" placeholder="Nome del tuo locale" value="">
-        <button class="btn p" type="submit">Prova la carta</button>
-      </form>
-      <div class="settori entra d2" role="group" aria-label="Il tuo settore">
-        <button type="button" data-s="pizzeria" aria-pressed="true"><span data-ico="pizza"></span>Pizzeria</button>
-        <button type="button" data-s="bar" aria-pressed="false"><span data-ico="tazza"></span>Bar</button>
-        <button type="button" data-s="salone" aria-pressed="false"><span data-ico="forbici"></span>Salone</button>
-      </div>
-      <p class="small entra d3" id="c-premio-nota"></p>
+      <h2 class="entra titolo-sez">Come funziona, in 20 secondi.</h2>
+      <ol class="giro-passi entra d1" id="giro-passi">
+        <li><button type="button" data-g="0"><b>Il cliente inquadra il QR</b><span>Alla cassa, con la fotocamera. Nessuna app da scaricare.</span><i></i></button></li>
+        <li><button type="button" data-g="1"><b>La carta va nel Wallet</b><span>Con il nome del locale e il primo timbro già messo.</span><i></i></button></li>
+        <li><button type="button" data-g="2"><b>Il martedì è vuoto: mandi una notifica</b><span>Due righe dal telefono, quando decidi tu.</span><i></i></button></li>
+        <li><button type="button" data-g="3"><b>Il cliente torna e l'app lo conta</b><span>Timbro alla cassa: tornato dopo la notifica.</span><i></i></button></li>
+      </ol>
     </div>
-    <div class="wallet entra d1" aria-label="La carta nel Wallet del cliente">
-      <div class="wallet-tel"><div id="wallet-pass"></div></div>
-    </div>
+    <div class="wallet entra d1"><div class="wallet-tel giro-tel" aria-hidden="true"><div class="giro-schermo" id="giro-schermo"></div></div></div>
   </div>
 </section>
 
@@ -209,8 +201,8 @@
 </dialog>
 
 <script src="../risorse/carbonio/segno.js"></script>
-<script src="js/comune.js?v=20"></script>
-<script src="js/metallo.js?v=20"></script>
-<script src="js/vendita.js?v=20"></script>
+<script src="js/comune.js?v=21"></script>
+<script src="js/metallo.js?v=21"></script>
+<script src="js/vendita.js?v=21"></script>
 </body>
 </html>
