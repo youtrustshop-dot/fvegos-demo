@@ -404,3 +404,5 @@
 .giro-passi button:before{content:none!important}.giro-passi button{padding-left:18px!important}.giro-passi i{left:18px!important}
 
 .su-misura.extra{margin-top:-4px;font-size:15px;color:var(--fg-3)}
+
+.giro-cta{display:grid;justify-items:center;gap:10px;margin-top:36px;text-align:center}

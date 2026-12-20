@@ -157,7 +157,7 @@
   const dlg = $('#prenota');
   const anteprima = () => {
     const l = $('#pr-locale').value.trim(), z = $('#pr-zona').value.trim(), q = $('#pr-quando').value;
-    $('#pr-anteprima').textContent = l ? `${l}${z ? ', ' + z : ''} · ${q}. La carta è pronta da provare per 14 giorni, senza carta di credito.` : '';
+    $('#pr-anteprima').textContent = l ? `${l}${z ? ', ' + z : ''} · ${q}. La carta è pronta da provare per 14 giorni: il primo addebito arriva il giorno 15, con un avviso 3 giorni prima.` : '';
   };
   $$('#pr-form input,#pr-form select').forEach(i => i.addEventListener('input', anteprima));
   $$('[data-apri="prenota"]').forEach(a => a.addEventListener('click', e => {
