@@ -401,3 +401,4 @@
 .giro-schermo{height:600px;min-height:0;align-content:center}
 @media (max-width:959px){.giro-tel{width:250px}.giro-schermo{height:470px}.g-scena{gap:10px}}
 @media (max-width:959px){.giro-tel{width:236px}.giro-schermo{height:420px}}
+.giro-passi button:before{content:none!important}.giro-passi button{padding-left:18px!important}.giro-passi i{left:18px!important}
