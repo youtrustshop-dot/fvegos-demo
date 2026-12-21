@@ -142,7 +142,10 @@
 .dettagli .sec{padding-top:clamp(110px,14vw,160px)}
 .dettagli .occhiello{color:var(--fg-2);font-size:15px;margin:0 0 10px}
 .dettagli h2{font:590 clamp(21px,2vw,26px)/1.25 var(--display);letter-spacing:-.03em;margin:clamp(36px,5vw,52px) 0 14px;scroll-margin-top:110px}
-.dettagli ul{margin:0;padding:0 0 0 1.1em;display:grid;gap:10px;color:var(--fg-2)}
+.dettagli ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;color:var(--fg-2)}
+.dettagli li{position:relative;padding-left:22px}
+.dettagli li:before{content:"";position:absolute;left:0;top:.78em;width:10px;height:1.5px;background:var(--fg-3,#5d6468)}
+.dettagli .nota{margin-top:28px}
 .dettagli p{color:var(--fg-2)}
 .dettagli a,.piani-dettagli a,.garanzia p a,.faq-r a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .piani-dettagli{margin-top:clamp(20px,3vw,28px)}
