@@ -8,7 +8,7 @@ function photo10(i,pos){
 function strip10(){
  return `<div class="strip10" role="group" aria-label="Rullino dei locali">${reels.map(photo10).join('')}</div>`
 }
-ui.home=()=>`<main class="reels10">${nav('',`<nav>${btn('search','Cerca')}${btn('saved','Salvati')}${btn('how','Come funziona')}</nav>`)}<div class="top10"><div class="label">${I('film-strip')} Bologna • Sconti studenti</div><h1>Fuori dall’aula</h1></div>
+ui.home=()=>`<main class="reels10">${nav('',`<nav>${btn('search','Cerca')}${btn('saved','Salvati')}${btn('how','Come funziona')}</nav>`)}<div class="top10"><div class="label">${I('film-strip')} Palermo • Sconti studenti</div><h1>Fuori dall’aula</h1></div>
  ${strip10()}<div class="controller10">${circle('turn10:-1','arrow-left','Locale precedente')}<span id="current10">${id2(reel+1)}</span><div class="line10">${reels.map((i,j)=>btn('focus10:'+j,'','',V[i].n,`aria-pressed="${reel===j}"`)).join('')}</div><span>08</span>${circle('turn10:1','arrow-right','Locale successivo')}</div>${explore('L’intera selezione')}</main>`
 actions.turn10=a=>{reel=wrap(reel+(+a),8);$$('[data-spot]').forEach((el,j)=>{const d=wrap(j-reel+4,8)-4;el.style.setProperty('--d',d);el.style.setProperty('--abs',Math.abs(d));el.toggleAttribute('inert',Math.abs(d)>2);el.classList.toggle('center10',d===0);$('.film10',el).setAttribute('aria-label',(d===0?'Apri ':'Seleziona ')+V[reels[j]].n);$('.card10',el).tabIndex=d===0?0:-1});$$('.line10 button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===reel)));$('#current10').textContent=id2(reel+1)}
 actions.focus10=(j,arg,b)=>{if(+j===reel&&b.classList.contains('film10'))goPlace(reels[j]);else actions.turn10(+j-reel)}
