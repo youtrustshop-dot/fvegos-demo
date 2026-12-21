@@ -1,22 +1,8 @@
-/* Strato comune delle 15 proposte: marchio ufficiale, pianta di Palermo, piccoli ritocchi condivisi. */
+/* Solo il marchio nuovo sopra i design di Astra: nessun altro cambiamento. */
 :root{--fvm-segno:#1AFB57}
 .brand.fvm{gap:0;padding:0;transform:none;-webkit-text-stroke:0;letter-spacing:0;line-height:0;border-radius:6px}
 .brand.fvm:before,.brand.fvm:after{content:none;display:none}
 .fvm-m{position:relative;display:block;height:clamp(24px,1.9vw,30px);aspect-ratio:431/100;background:currentColor;-webkit-mask:url(../marchio/fvegos-marchio-verde.svg) left center/contain no-repeat;mask:url(../marchio/fvegos-marchio-verde.svg) left center/contain no-repeat}
 .fvm-m:after{content:'';position:absolute;inset:0 auto 0 0;width:22.8%;background:var(--fvm-segno)}
 .end .fvm-m{height:24px}
-/* Il segno nel resto della pagina (card, timbri) usa la forma nuova. */
-.emblem{-webkit-mask:url(../marchio/fvegos-segno-bianco.svg) center/contain no-repeat;mask:url(../marchio/fvegos-segno-bianco.svg) center/contain no-repeat}
-/* Sui fondi chiari il segno usa il verde scuro del marchio su chiaro. */
 [data-style="02"],[data-style="04"],[data-style="05"],[data-style="06"],[data-style="12"],[data-style="13"],[data-style="15"]{--fvm-segno:#0B7A52}
-.fvp-map{display:block;width:100%;height:auto;color:#15395a}
-.fvp-mare{fill:#9fd4f2}.fvp-terra{fill:#fbf6ea;stroke:#15395a22;stroke-width:4}
-.fvp-isolato{fill:#efe4cc;stroke:#d9c7a1;stroke-width:3}
-.fvp-via{fill:none;stroke:#e9a23b;stroke-width:22;stroke-linecap:round}
-.fvp-canti{fill:#fff;stroke:#15395a;stroke-width:8}
-.fvp-nomi text{font:700 34px/1 var(--display,sans-serif);fill:#15395a;letter-spacing:-.02em;text-anchor:middle}
-.fvp-nomi .fvp-piccolo{font-size:22px;font-weight:600;fill:#4d6676;text-anchor:start}
-.fvp-nomi .fvp-blu{fill:#1d5f86;font-size:28px}
-.fvp-citypic{background:#f1f6f8;border-radius:16px;overflow:hidden;padding:8px}
-.fvp-fatti{margin-top:18px;padding-top:16px;border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);font-size:15px;line-height:1.5;opacity:.85}
-@media(max-width:600px){.fvp-nomi text{font-size:48px}.fvp-nomi .fvp-piccolo{display:none}.fvp-nomi .fvp-blu{font-size:40px}}

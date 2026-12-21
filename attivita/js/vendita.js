@@ -1,5 +1,5 @@
 'use strict';
-/* Pagina di vendita su base Carbonio: tessera di metallo, città del circuito, conti, carta su misura, prenotazione. */
+/* Pagina di vendita su base Carbonio: tessera di metallo in apertura, un solo iPhone in "Come funziona", conti, prenotazione. */
 (() => {
   const {$, $$, euro, num, esc} = FV;
   FV.barra(); FV.osserva();
@@ -28,22 +28,80 @@
   let nomeLocale = salvata && salvata.nome !== 'Il tuo locale' ? salvata.nome : '';
   let finitura = FV.store.get('finitura', 0);
 
-  /* Apertura: il telefono di un cliente il martedì pomeriggio. Arriva l'avviso sulla carta del locale,
-     accanto il conto di chi è tornato. Numeri d'esempio, scritti come tali. */
-  const scena = $('#scena');
-  const disegnaScena = () => {
-    if (!scena) return;
-    const p = premi[settore], nome = nomeLocale || {bar: 'Bar Esempio', salone: 'Salone Esempio', palestra: 'Palestra Esempio'}[settore] || 'Pizzeria Esempio';
-    const avviso = {bar: 'Oggi dalle 15 alle 17 c’è posto: ogni caffè vale due timbri. Mostra la carta alla cassa.',
-      salone: 'Martedì pomeriggio abbiamo due poltrone libere: prenota e ti mettiamo un timbro in più.',
-      palestra: 'Martedì dalle 14 alle 17 la sala è vuota: vieni e il timbro vale doppio.'}[settore] || 'Stasera dalle 19 alle 20 la margherita è con il timbro doppio. Ti aspettiamo.';
-    $('#scena-pass').innerHTML = FV.pass({nome, settore, fatti: Math.round(p.totale * .6), totale: p.totale, premio: p.premio[0].toUpperCase() + p.premio.slice(1), cliente: 'Giulia'});
-    $('#scena-pass .pass-qr')?.remove(); $('#scena-pass .pass-piede')?.remove();
-    $('#scena-avviso b').textContent = nome; $('#scena-avviso p').textContent = avviso;
+  /* Tessera di metallo: il movimento firma della pagina, come in Carbonio.
+     Ondeggia piano, segue il puntatore, si trascina per girarla. Ferma con "riduci movimento". */
+  const oggetto = $('#oggetto'), modello = $('#modello'), galleggia = $('#galleggia');
+  if (oggetto) {
+  const [tela, telaRetro] = $$('canvas', modello);
+  const dipingi = () => {
+    const p = premi[settore], fatti = Math.round(p.totale * .7);
+    const opz = {nome: nomeLocale || ({bar: 'Bar Esempio', salone: 'Salone Esempio', palestra: 'Palestra Esempio'}[settore] || 'Pizzeria Esempio'), riga: `${fatti} timbri su ${p.totale} · premio: ${p.premio}`, fatti, totale: p.totale};
+    Metallo.base(tela, finitura, false, opz); Metallo.base(telaRetro, finitura, true, opz);
   };
-  disegnaScena();
-  if (scena && !FV.fermo) requestAnimationFrame(() => setTimeout(() => scena.classList.add('viva'), 500));
-  else scena?.classList.add('viva');
+  dipingi(); document.fonts?.ready.then(dipingi);
+  const morbido = t => 1 - Math.pow(1 - t, 3);
+  let x = 0, y = 0, ix = 0, iy = 0, gradi = 0, meta = 0, vel = 0, presa = null, fase = 0, t0 = performance.now(), ultimo = t0, giro = 0, visibile = true, noClick = 0;
+  const passo = ora => {
+    giro = 0;
+    if (!visibile || document.hidden) return;
+    const d = Math.min(38, Math.max(1, ora - ultimo)); ultimo = ora;
+    const segui = 1 - Math.exp(-d / 130);
+    x += (ix - x) * segui; y += (iy - y) * segui;
+    if (FV.fermo) { x = y = 0; gradi = meta; }
+    else if (presa) { gradi += (meta - gradi) * (1 - Math.exp(-d / 39)); vel = 0; }
+    else { const n = Math.max(1, Math.ceil(d / 6)); for (let j = 0; j < n; j++) { const dt = d / n; vel += ((meta - gradi) * .000169 - vel * .0235) * dt; gradi += vel * dt; } }
+    if (!FV.fermo) fase += d * .00069;
+    const a = FV.fermo ? 0 : Math.sin(fase + .9), b = FV.fermo ? 0 : Math.cos(fase * .73);
+    const arrivo = FV.fermo ? 0 : 1 - morbido(Math.min(1, (ora - t0) / 1520));
+    const roll = -10.55 + a * 1.9 + y * 2.3 - arrivo * 9, pitch = 9 + b * 5.2 - y * 15 + arrivo * 13;
+    const yaw = -13.6 + x * 18 + gradi + (FV.fermo ? 0 : Math.sin(fase * .95) * 6.7) - arrivo * 42;
+    galleggia.style.transform = `translate3d(${arrivo * 12}%,${a * 2.5 + arrivo * 6}%,0) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+    modello.style.setProperty('--pos', ((x * .62 + a * .48) * 48 + 43 + Math.sin(yaw * .01745) * 18 + arrivo * 76).toFixed(2) + '%');
+    modello.style.setProperty('--my', (y * 42 + 27).toFixed(2) + '%');
+    if (!FV.fermo) giro = requestAnimationFrame(passo);
+  };
+  const anima = () => { if (!giro && visibile && !document.hidden) giro = requestAnimationFrame(passo); };
+  const gira = () => {
+    if (performance.now() < noClick) return;
+    const retro = meta % 360 === 0; meta = retro ? 180 : 0;
+    modello.setAttribute('aria-pressed', String(retro));
+    modello.setAttribute('aria-label', retro ? 'Torna al fronte della carta' : 'Gira la carta per vedere il retro');
+    $('#gira span:last-child').textContent = retro ? 'Torna al fronte' : 'Gira la carta';
+    if (FV.fermo) passo(performance.now()); else anima();
+  };
+  modello.addEventListener('click', gira);
+  $('#gira').addEventListener('click', gira);
+  oggetto.addEventListener('pointermove', e => {
+    if (FV.fermo || (!presa && e.pointerType === 'touch')) return;
+    if (presa) { meta = presa.da + (e.clientX - presa.x) * 190 / Math.max(240, modello.clientWidth * .86); iy = Math.min(1, Math.max(-1, (e.clientY - presa.y) / 110)); return; }
+    const r = oggetto.getBoundingClientRect(); ix = (e.clientX - r.left) / r.width * 2 - 1; iy = (e.clientY - r.top) / r.height * 2 - 1;
+  });
+  oggetto.addEventListener('pointerleave', () => { if (!presa) ix = iy = 0; });
+  modello.addEventListener('pointerdown', e => {
+    if (FV.fermo || !e.isPrimary || e.button !== 0) return;
+    presa = {x: e.clientX, y: e.clientY, da: meta}; modello.setPointerCapture(e.pointerId); modello.classList.add('presa');
+  });
+  const lascia = e => {
+    if (!presa) return;
+    const mosso = Math.abs(e.clientX - presa.x) > 12, delta = Math.abs(meta - presa.da), da = presa.da;
+    presa = null; modello.classList.remove('presa'); ix = iy = 0; meta = da;
+    if (mosso && e.type !== 'pointercancel') { noClick = performance.now() + 360; if (delta > 39) { noClick = 0; gira(); noClick = performance.now() + 360; } }
+    anima();
+  };
+  modello.addEventListener('pointerup', lascia); modello.addEventListener('pointercancel', lascia);
+  new IntersectionObserver(([e]) => { visibile = e.isIntersecting; if (visibile) anima(); }).observe(oggetto);
+  document.addEventListener('visibilitychange', anima);
+  passo(performance.now()); anima();
+
+  /* Finiture della tessera, come le tre di Carbonio */
+  const scegliFinitura = n => {
+    finitura = n; FV.store.set('finitura', n); dipingi();
+    $$('.materiali button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === n)));
+    $('#finitura').textContent = Metallo.finiture[n];
+  };
+  $$('.materiali button').forEach(b => b.addEventListener('click', () => scegliFinitura(+b.dataset.m)));
+  scegliFinitura(finitura);
+  }
 
   /* Cursori: riempimento colorato fino al pollice */
   const riempi = r => r.style.setProperty('--v', ((r.value - r.min) / (r.max - r.min) * 100) + '%');

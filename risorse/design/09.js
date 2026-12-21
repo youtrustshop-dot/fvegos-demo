@@ -3,7 +3,7 @@ let budget=8,focus9=0
 const deals9=()=>places.filter(i=>price(i)<=budget).sort((a,b)=>price(b)-price(a))
 function bill9(i,detail=false){
  const v=V[i]
- return `<section class="receipt9"><div class="top9">${I('receipt')}<span>FV / PA / ${id2(i+1)}<br>STIMA DI SPESA</span>${detail?heart(i):I('seal-percent')}</div>
+ return `<section class="receipt9"><div class="top9">${I('receipt')}<span>FV / BO / ${id2(i+1)}<br>STIMA DI SPESA</span>${detail?heart(i):I('seal-percent')}</div>
  <h2>${v.n}</h2><p>${v.type} · ${v.area}</p>
  <div class="dotted9"><span>${v.product}</span><b>${eur(v.price)}</b><span>Sconto Fvegos</span><strong>−${less(i)}</strong></div>
  <div class="total9"><b>Totale</b><strong>${money(i)}</strong></div>
@@ -21,7 +21,7 @@ function values9(){
  $('#match9').innerHTML=match9();$('#list9').innerHTML=tiles(ids);$('#count9').innerText=ids.length+' '+(ids.length===1?'offerta':'offerte')+' entro '+eur(budget)
  $('#no9').hidden=ids.length>0
 }
-ui.home=()=>`<main><div class="blue9">${nav()}<div class="pocket9"><section><div class="label">${I('coins')} Palermo / Budget studenti</div><h1>Quanto vuoi <br>spendere?</h1><div class="adjust9">${circle('inc9:-1','minus','Riduci di un euro')}<output id="value9" for="range9">${eur(budget)}</output>${circle('inc9:1','plus','Aumenta di un euro')}</div><input id="range9" type="range" min="2" max="20" value="${budget}" aria-label="Budget massimo in euro"><div class="line"><span>2 €</span><span>20 €</span></div><p>Trova i locali dove il prezzo con la card rientra nel tuo budget. Locali e prezzi di esempio.</p></section><div id="match9" aria-live="polite"></div></div></div><section id="esplora" class="explore"><div class="line"><h2 id="count9">Offerte</h2>${btn('max9:20','Vedi tutte '+I('arrow-right'),'back')}</div><div id="list9" class="tile-grid"></div><p id="no9">Alza il limite per vedere le offerte disponibili.</p></section></main>`
+ui.home=()=>`<main><div class="blue9">${nav()}<div class="pocket9"><section><div class="label">${I('coins')} Bologna / Budget studenti</div><h1>Quanto vuoi <br>spendere?</h1><div class="adjust9">${circle('inc9:-1','minus','Riduci di un euro')}<output id="value9" for="range9">${eur(budget)}</output>${circle('inc9:1','plus','Aumenta di un euro')}</div><input id="range9" type="range" min="2" max="20" value="${budget}" aria-label="Budget massimo in euro"><div class="line"><span>2 €</span><span>20 €</span></div><p>Trova i locali dove il prezzo con la card rientra nel tuo budget.</p></section><div id="match9" aria-live="polite"></div></div></div><section id="esplora" class="explore"><div class="line"><h2 id="count9">Offerte</h2>${btn('max9:20','Vedi tutte '+I('arrow-right'),'back')}</div><div id="list9" class="tile-grid"></div><p id="no9">Alza il limite per vedere le offerte disponibili.</p></section></main>`
 ui.mount=i=>{if(i===-1){values9();$('#range9').oninput=e=>{budget=+e.target.value;values9()}}}
 actions.inc9=n=>{budget=Math.max(2,Math.min(20,budget+Number(n)));values9()}
 actions.max9=n=>{budget=+n;values9();if(n==='20')$('#esplora').scrollIntoView()}

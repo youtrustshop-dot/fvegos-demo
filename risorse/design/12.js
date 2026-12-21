@@ -11,7 +11,7 @@
  ui.home=()=>`<div class="heaven">${sky()}${nav('orbit-nav',`<nav>${pin()}${btn('saved','Salvati')}${btn('how','Come funziona')}</nav>`)}<main>
  <section class="cosmos">${sparkle()}<div class="orbit"><div class="orbit-inner"></div><div class="orbit-center" aria-live="polite">${orbitText()}</div>
  ${V.map((v,i)=>btn('orbit:'+i,pic(v.photos[0],'','',true)+`<span aria-hidden="true">${I('check-fat')}</span>`,'planet',v.n+', '+v.offer,`style="${orbitCoord(i)}" aria-pressed="${i===focusOrb}"`)).join('')}</div></section>
- <div class="orb-bottom"><span class="touch-tip">${I('cursor-click')} Scegli una foto</span>${pills()}${btn('explore','Tutti gli sconti '+I('arrow-down'),'back')}</div></main></div>${explore('La tua Palermo')}`
+ <div class="orb-bottom"><span class="touch-tip">${I('cursor-click')} Scegli una foto</span>${pills()}${btn('explore','Tutti gli sconti '+I('arrow-down'),'back')}</div></main></div>${explore('La tua Bologna')}`
  actions.orbit=val=>{
   let active=document.activeElement?.closest('.orb-control')?.querySelector(':focus')?.getAttribute('aria-label')
   focusOrb=+val;$$('.planet').forEach((el,k)=>{el.setAttribute('style',orbitCoord(k));el.setAttribute('aria-pressed',String(k===focusOrb))})

@@ -1,0 +1,83 @@
+/* Vetro: il livello visivo comune delle pagine per i locali, sopra Carbonio.
+   Un solo posto per vetro smerigliato, comparse allo scorrimento e notifiche in stile iOS.
+   Riferimenti: Liquid Glass di Apple (materiale che sfoca e satura ciò che sta dietro, bordo di luce
+   in alto), barre e schede di Revolut, comparse sfocate di openbot.run. Nessun codice copiato. */
+
+:root{
+  --vetro:rgba(22,27,29,.42);
+  --vetro-forte:rgba(14,18,20,.62);
+  --vetro-bordo:rgba(255,255,255,.12);
+  --vetro-luce:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05);
+  --vetro-sfoca:blur(28px) saturate(1.8);
+  --ombra-morbida:0 24px 60px -28px rgba(0,0,0,.75);
+  --molla:cubic-bezier(.16,1,.3,1);
+}
+
+/* Luce di fondo: serve al vetro per avere qualcosa da sfocare. Bassa, fissa, mai dietro il testo lungo. */
+body:before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vw 30vw at 88% 8%,rgba(26,251,87,.07),transparent 70%),
+    radial-gradient(34vw 28vw at 6% 46%,rgba(72,120,255,.06),transparent 70%),
+    radial-gradient(40vw 30vw at 70% 92%,rgba(26,251,87,.05),transparent 70%)}
+
+/* Barra in alto */
+.nav-in{background:var(--vetro);border:1px solid var(--vetro-bordo);box-shadow:var(--vetro-luce),0 12px 40px -18px rgba(0,0,0,.7);
+  backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca)}
+.nav.stretta .nav-in{background:var(--vetro-forte)}
+.tendina{background:rgba(6,8,9,.72);backdrop-filter:blur(36px) saturate(1.6);-webkit-backdrop-filter:blur(36px) saturate(1.6)}
+
+/* Pulsanti */
+.btn.p{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(26,251,87,.55);transition:transform .5s var(--molla),box-shadow .3s}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.p:active,.btn.s:active{transform:scale(.97)}
+.btn.s{background:rgba(255,255,255,.06);border-color:var(--vetro-bordo);box-shadow:var(--vetro-luce);
+  backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca);transition:transform .5s var(--molla),background .25s}
+
+/* Schede in vetro */
+.riquadro,.garanzia,.su-misura{background:var(--vetro);border-color:var(--vetro-bordo);box-shadow:var(--vetro-luce),var(--ombra-morbida);
+  backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca)}
+.riquadro{transition:transform .6s var(--molla),border-color .25s,background .25s}
+.riquadro:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.giro-passi button[aria-current=true]{background:var(--vetro);box-shadow:var(--vetro-luce);backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca)}
+
+/* Comparsa allo scorrimento: sale, si mette a fuoco, si ferma morbida */
+.entra{opacity:0;transform:translateY(26px) scale(.985);filter:blur(10px);
+  transition:opacity .9s var(--molla),transform 1.1s var(--molla),filter .9s var(--molla)}
+.entra.vista{opacity:1;transform:none;filter:none}
+.entra.d1{transition-delay:.07s}.entra.d2{transition-delay:.14s}.entra.d3{transition-delay:.21s}
+@media (prefers-reduced-motion:reduce){.entra{opacity:1;transform:none;filter:none;transition:none}}
+
+/* "Come funziona": l'unico iPhone della pagina, schermata di blocco con le notifiche in vetro */
+.giro-tel{width:auto;min-height:0;padding:0;background:none;box-shadow:none;border-radius:0;display:grid;place-items:center}
+.giro-tel:before{display:none}
+.demo-giro .telefono{--w:min(74vw,320px)}
+.demo-giro .schermo{background:
+  radial-gradient(120% 60% at 15% 0%,#1f6b52 0%,transparent 62%),
+  radial-gradient(110% 60% at 100% 100%,#24356e 0%,transparent 60%),
+  linear-gradient(180deg,#0b1412,#05070a)}
+.telefono .giro-schermo{position:absolute;inset:12.5% 5.5% 6.5%;height:auto;min-height:0;padding:0;background:none;border-radius:0;
+  overflow:visible;display:grid;align-content:center;z-index:1}
+.telefono .g-scena{gap:12px}
+.telefono .g-cap{color:rgba(255,255,255,.7);font-size:12.5px;text-align:center;letter-spacing:.01em}
+
+/* Notifica iOS: vetro chiaro sul fondo scuro, icona a squircle, titolo e testo come nel Centro notifiche */
+.telefono .g-banner,.telefono .g-arriva,.telefono .g-bolla{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:22px;
+  background:rgba(245,247,246,.16);color:#fff;font-size:13.5px;line-height:1.3;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px -12px rgba(0,0,0,.6);
+  backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9)}
+.telefono .g-bolla{display:block;color:rgba(255,255,255,.92)}
+.telefono .g-banner>svg,.telefono .g-arriva>svg{flex:none;width:36px;height:36px;padding:8px;border-radius:9px;background:#f4f6f5;color:#111}
+.telefono .g-arriva>svg{background:#1AFB57;color:#04140a}
+.telefono .g-banner b,.telefono .g-arriva b{display:block;font-weight:650;font-size:13.5px;color:#fff}
+.telefono .g-banner span,.telefono .g-arriva span{color:rgba(255,255,255,.82)}
+.telefono .g-invia{color:rgba(255,255,255,.72);font-size:12.5px;justify-content:center}
+.telefono .g-conto{background:rgba(245,247,246,.14);border-radius:22px;padding:14px 16px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.26);
+  backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9)}
+.telefono .g-conto small{color:rgba(255,255,255,.75)}
+.telefono .g-cartello{border-radius:24px}
+
+/* Le notifiche arrivano dall'alto con una molla, come su iPhone */
+@keyframes vetro-cade{from{opacity:0;transform:translateY(-14px) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.telefono .g-banner{animation:vetro-cade .8s .2s var(--molla) both}
+.telefono .g-arriva{animation:vetro-cade .8s 1.8s var(--molla) both}
+@media (prefers-reduced-motion:reduce){.telefono .g-banner,.telefono .g-arriva{animation:none}}
