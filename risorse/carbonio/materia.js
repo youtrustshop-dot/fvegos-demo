@@ -60,7 +60,7 @@ const Metallo=(()=>{
    c.restore()
    c.save();c.fillStyle=text
    mono(25,'STUDENT PASS',84,692,5.5)
-   reg(64,'Bologna',80,780)
+   reg(64,'Palermo',80,780)
    c.globalAlpha=.88;mono(23,'FV   /   01',85,828,3)
    c.restore()
    c.save();c.translate(1345,754);c.rotate(-Math.PI/2);mono(21,'FACSIMILE',0,0,3.8);c.restore()
@@ -69,7 +69,7 @@ const Metallo=(()=>{
     c.beginPath();c.arc(91+m*9,372+n*9,1.9,0,Math.PI*2);c.fill()
    }
   }else{
-   c.fillStyle='#070808';c.fillRect(0,78,1422,164);c.fillStyle=text;mono(27,'CARD STUDENTI    /    BOLOGNA',80,331,3.6)
+   c.fillStyle='#070808';c.fillRect(0,78,1422,164);c.fillStyle=text;mono(27,'CARD STUDENTI    /    PALERMO',80,331,3.6)
    reg(52,'Mostra la card prima del conto.',78,430)
    reg(35,'Controlla nella scheda i giorni e gli orari dello sconto.',80,496)
    c.globalAlpha=.75;mono(26,'DEMO   •   SOLO PER LA PROVA',80,776,3)

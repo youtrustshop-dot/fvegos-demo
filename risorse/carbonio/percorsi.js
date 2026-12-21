@@ -100,7 +100,7 @@ const FVPortal=window.FVPortal=(()=>{
  const walletPaint=()=>{
   const fin=Number(storeGet('metallo',0))
   const k=[0,1,2].includes(fin)?fin:0
-  return `<div class="fx-card fx-m${k}"><div>${logo()}${I('graduation-cap')}</div><div class="fx-card-wm">${symbol()}</div><div><div class="fx-card-txt"><small>CARD STUDENTI</small><b>FACSIMILE</b></div><small>BOLOGNA</small></div></div>`
+  return `<div class="fx-card fx-m${k}"><div>${logo()}${I('graduation-cap')}</div><div class="fx-card-wm">${symbol()}</div><div><div class="fx-card-txt"><small>CARD STUDENTI</small><b>FACSIMILE</b></div><small>PALERMO</small></div></div>`
  }
  function balance(){
   return state.log.reduce((s,v)=>s+v.saved,0)/100
@@ -112,7 +112,7 @@ const FVPortal=window.FVPortal=(()=>{
  function empty(title,t,c){return `<div class="fx-empty"><h3>${title}</h3><p>${t}</p>${c}</div>`}
  function account(){
   return grid(
-  pane('',`${walletPaint()}<div class="fx-line fx-identity"><div><b>${schools[state.kind]}</b><small>${active()?'Fino al '+toDate(state.until):'Bologna'}</small></div>${flag(labelState(),'cardholder',labelClass())}</div>
+  pane('',`${walletPaint()}<div class="fx-line fx-identity"><div><b>${schools[state.kind]}</b><small>${active()?'Fino al '+toDate(state.until):'Palermo'}</small></div>${flag(labelState(),'cardholder',labelClass())}</div>
    ${btnRow(butt('pass','Mostra la card','cardholder'),cta('abbonamento',active()?'Prova il rinnovo':'Attiva la card','arrow-right','fx-hollow'))}`)+
   pane('Il tuo risparmio',`<div class="fx-metric">${eur(balance())}<small>${state.log.length} ${state.log.length===1?'visita simulata':'visite simulate'}</small></div>${state.log.length?recentList(state.log.slice(0,3)): '<p>Scegli un locale e prova a usare lo sconto alla cassa. Il risparmio della simulazione comparirà qui.</p>'}${btnRow(cta(state.log.length?'storico':'catalogo',state.log.length?'Vedi le visite':'Scegli un locale','arrow-right','fx-hollow'))}`),
   pane('I tuoi posti',linkItem('salvati','heart','Salvati',saved.size+' locali')+linkItem('itinerario','calendar','La mia giornata',state.trips.length+' visite in programma')+linkItem('mappa','map-trifold','Mappa dei locali')+linkItem('storico','clock','Visite e risparmi'))+
@@ -219,7 +219,7 @@ const FVPortal=window.FVPortal=(()=>{
  }
  function share(id){
   const i=Number(id),v=V[i];if(!v)return
-  const msg=[v.n+' · Bologna',v.address+' · '+v.area,v.offer+(unknown(i)?' · Prezzo da verificare':' · '+money(i)+' con Fvegos'),hours(i),v.rule,'Fvegos · Offerta dimostrativa'].join('\n')
+  const msg=[v.n+' · Palermo',v.address+' · '+v.area,v.offer+(unknown(i)?' · Prezzo da verificare':' · '+money(i)+' con Fvegos'),hours(i),v.rule,'Fvegos · Offerta dimostrativa'].join('\n')
   box('Condividi il locale',`<p>Copia il riepilogo per un amico.</p><textarea class="fx-copy" readonly rows="6" aria-label="Riepilogo del locale">${esc(msg)}</textarea>${feedback}${btnRow(butt('fxCopy','Copia il testo','copy-simple'),butt('close','Chiudi','','fx-hollow'))}`,'fx-dialog')
  }
  async function copyFromBox(){
@@ -310,7 +310,7 @@ const FVPortal=window.FVPortal=(()=>{
    <path d="M568 468${track[i]}" stroke="#acf9d4" pathLength="1" class="fx-walk" stroke-linejoin="round" fill="none" stroke-width="6"/><circle cx="568" cy="468" r="13" fill="#adefcd" stroke="#1b433d" stroke-width="5"/></svg>`
   return `<div class="fx-map-filters">${categories.map(n=>btn('fxDistrict:'+n,n,'','',`aria-pressed="${mapFilter===n}"`)).join('')}</div>
   <div class="fx-district">
-  <div class="fx-map">${lines}<span class="fx-pinorigin">Campus</span><span class="fx-north">${I('navigation-arrow')} N</span><span class="fx-maptag">Bologna · Schema illustrativo</span>
+  <div class="fx-map">${lines}<span class="fx-pinorigin">Campus</span><span class="fx-north">${I('navigation-arrow')} N</span><span class="fx-maptag">Palermo · Schema illustrativo</span>
   ${ids.map(k=>btn('fxPoint:'+k,I(glyphs[k]),'fx-pin',V[k].n+' · '+duration(k),`style="left:${mapSpots[k][0]}%;top:${mapSpots[k][1]}%" aria-pressed="${i===k}" title="${V[k].n}"`)).join('')}</div>
   <div>${pane('',`<div class="fx-mapselect" role="status">${selectPlaces('fx-mapchoice',i,ids)}</div><div class="fx-mappic">${link(i,pic(v.photos[0],'',v.n))}${heart(i)}</div><div class="fx-line"><h2>${v.n}</h2>${pricePair(i)}</div><p>${v.address} · ${v.area}<br>${v.offer} · ${hours(i)}</p>
   ${flag(duration(i)+' dal campus','person-simple-walk')}${btnRow(link(i,'Vedi il locale'+I('arrow-right'),'fx-action'),butt('fvPlan:'+i,'Organizza','calendar-plus','fx-hollow'))}`)}</div></div>
@@ -383,7 +383,7 @@ const FVPortal=window.FVPortal=(()=>{
   return grid(pane('Prova come studente',`<p>Scegli uno stato della card. Le prove e i locali salvati restano disponibili.</p>${vocab.map((name,k)=>btn('fxLogin:'+k,`${I(['user-check','student','clock'][k])}<div><b>${name}</b><small>${['Usa subito gli sconti','Attiva la card con un codice','Prova il rinnovo'][k]}</small></div>${I((k===0?active():k===1?state.badge==='ospite':!active()&&state.badge!=='ospite')?'check-circle':'caret-right')}`,'fx-item')).join('')}`),pane('Prova come collaboratore',linkItem('locale-partner','storefront','Gestisci un locale')+linkItem('promoter','users-three','Gestisci un gruppo')+linkItem('recupero','keyhole','Prova il recupero accesso'))+note('Si tratta di profili fittizi selezionabili liberamente per valutare le schermate. Il login reale è scollegato.'))
  }
  function profilePage(){
-  return grid(pane('Studente di esempio',`${named('Città','Bologna')}${named('Profilo',schools[state.kind])}${named('Gruppo',team[state.club])}${named('Card',labelState())}<div class="fx-fields">${select('fx-level','Percorso di studi',schools.map((n,k)=>[k,n]),state.kind)}${butt('fxProfile','Salva preferenza','check')}${feedback}</div>`),pane('Impostazioni',`<div class="fx-line">Animazioni ${motion()}</div>`+linkItem('accesso','user-switch','Cambia profilo')+linkItem('rinnovi','receipt','Rinnovi')+linkItem('privacy','shield-check','Privacy della prova')+linkItem('cookie','arrow-counter-clockwise','Gestisci i dati locali'))+note('Il profilo usa solo dati di esempio. Nome, e-mail e password restano fuori dalla demo.'))
+  return grid(pane('Studente di esempio',`${named('Città','Palermo')}${named('Profilo',schools[state.kind])}${named('Gruppo',team[state.club])}${named('Card',labelState())}<div class="fx-fields">${select('fx-level','Percorso di studi',schools.map((n,k)=>[k,n]),state.kind)}${butt('fxProfile','Salva preferenza','check')}${feedback}</div>`),pane('Impostazioni',`<div class="fx-line">Animazioni ${motion()}</div>`+linkItem('accesso','user-switch','Cambia profilo')+linkItem('rinnovi','receipt','Rinnovi')+linkItem('privacy','shield-check','Privacy della prova')+linkItem('cookie','arrow-counter-clockwise','Gestisci i dati locali'))+note('Il profilo usa solo dati di esempio. Nome, e-mail e password restano fuori dalla demo.'))
  }
  function recovery(){
   return grid(pane('Rientra con un profilo demo',`<p>Scegli il percorso di studi e genera un collegamento di prova in questa pagina.</p><div class="fx-fields">${select('fx-recover','Profilo',schools.map((n,k)=>[k,n]),state.kind)}${butt('fxRecover','Crea link di esempio','keyhole')}</div><div class="fx-link-demo" aria-live="polite"></div>`),note('Nessuna e-mail inviata. Il collegamento riapre il profilo di esempio e funziona una sola volta su questa schermata.'))
@@ -533,7 +533,7 @@ const FVPortal=window.FVPortal=(()=>{
   return grid(pane('Inizia qui',stepsBlock(stepsHelp)),pane('Domande frequenti',faq(help))+pane('Assistenza',linkItem('aiuto','lifebuoy','Trova una risposta')+linkItem('segnala','flag','Segnala un problema')))
  }
  function about(){
-  return grid(pane('Una card per chi studia',`<div class="fx-promo-img">${pic(fresh?'notte':'studenti','','Studenti a Bologna')}</div><p>Fvegos riunisce in un solo posto gli sconti dei locali convenzionati con scuole superiori e università. A Bologna puoi provare un pranzo vicino alle aule, un ingresso in palestra o una serata al cinema.</p>${btnRow(cta('guida','Come funziona'),cta('catalogo','Esplora Bologna','compass','fx-hollow'))}`),pane('Entra nella rete',linkItem('locale-partner','storefront','Gestisci un locale')+linkItem('promoter','users-three','Rappresenta un gruppo')+linkItem('aiuto','lifebuoy','Assistenza'))+note('Questa edizione locale usa nomi, indirizzi, immagini e offerte a scopo dimostrativo.'))
+  return grid(pane('Una card per chi studia',`<div class="fx-promo-img">${pic(fresh?'notte':'studenti','','Studenti a Palermo')}</div><p>Fvegos riunisce in un solo posto gli sconti dei locali convenzionati con scuole superiori e università. A Palermo puoi provare un pranzo vicino alle aule, un ingresso in palestra o una serata al cinema.</p>${btnRow(cta('guida','Come funziona'),cta('catalogo','Esplora Palermo','compass','fx-hollow'))}`),pane('Entra nella rete',linkItem('locale-partner','storefront','Gestisci un locale')+linkItem('promoter','users-three','Rappresenta un gruppo')+linkItem('aiuto','lifebuoy','Assistenza'))+note('Questa edizione locale usa nomi, indirizzi, immagini e offerte a scopo dimostrativo.'))
  }
  function support(){
   return grid(pane('Come possiamo aiutarti?',faq(help)),pane('Segnalazioni',`<p>Prova a compilare una segnalazione su un’offerta. La bozza resta solo in questo browser.</p>${btnRow(cta('segnala','Prepara una segnalazione'))}`)+pane('Il tuo accesso',linkItem('recupero','keyhole','Recupero accesso')+linkItem('cookie','arrow-counter-clockwise','Gestisci la memoria locale')+linkItem('accesso','user-circle','Profili di prova')))

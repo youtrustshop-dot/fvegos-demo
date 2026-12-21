@@ -23,7 +23,7 @@ function doAction(a,b,e){
  case 'explore':return exploreFocus()
  case 'motion':quiet=!quiet;storeSet('pausa',quiet);runMotion();if(typeof ui.motion==='function')ui.motion(quiet);return
  case 'random':return goPlace((Math.floor(Math.random()*7)+Math.max(pageIndex,0)+1)%8)
- case 'menu':return box('Fvegos',`<nav class="mini-menu">${btn('search',I('magnifying-glass')+'Cerca un locale')}${btn('saved',I('heart')+'Locali salvati')}${btn('how',I('info')+'Come funziona')}${btn('city',I('map-pin')+'Bologna')}${btn('pass',I('cardholder')+'Mostra la card')}<div>Animazioni ${motion()}</div></nav>`)
+ case 'menu':return box('Fvegos',`<nav class="mini-menu">${btn('search',I('magnifying-glass')+'Cerca un locale')}${btn('saved',I('heart')+'Locali salvati')}${btn('how',I('info')+'Come funziona')}${btn('city',I('map-pin')+'Palermo')}${btn('pass',I('cardholder')+'Mostra la card')}<div>Animazioni ${motion()}</div></nav>`)
  case 'cat':filter=val;$$('[data-a^="cat:"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.a==='cat:'+val)));$$('[data-cat]').forEach(x=>{x.hidden=val!=='Tutti'&&val!==x.dataset.cat;x.classList.add('visible')});ui.onfilter?.(val);return
  case 'save':if(saved.has(n))saved.delete(n);else saved.add(n);storeSet('luoghi',[...saved]);drawSaved();if(modal.open)showSaved();else showToast(saved.has(n)?V[n].n+' salvato':V[n].n+' rimosso dai salvati');return
  case 'photo':return photo(n,Number(arg))

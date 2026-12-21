@@ -6,7 +6,7 @@ const I=name=>SEGNI[name]||'',C=PROGETTO
 const root=document.documentElement
 const pad=i=>String(i).padStart(2,'0')
 const themes=C.slice(17,22)
-const intro=['Gira la tessera e cambia il metallo. Ritrovi la finitura che scegli quando mostri la card alla cassa.','Passa dal pranzo al concerto con un gesto. La foto e l’offerta cambiano insieme all’ora.','Ruota Bologna, scegli un’insegna e segui il percorso a piedi dal campus.','Sposta il cursore del budget. Sullo scontrino vedi cosa puoi permetterti, fino all’ultimo euro.','Sfoglia i manifesti in profondità. Apri quello al centro per trovare prezzo e orari.']
+const intro=['Gira la tessera e cambia il metallo. Ritrovi la finitura che scegli quando mostri la card alla cassa.','Passa dal pranzo al concerto con un gesto. La foto e l’offerta cambiano insieme all’ora.','Ruota Palermo, scegli un’insegna e segui il percorso a piedi dal campus.','Sposta il cursore del budget. Sullo scontrino vedi cosa puoi permetterti, fino all’ultimo euro.','Sfoglia i manifesti in profondità. Apri quello al centro per trovare prezzo e orari.']
 const tasks=[
  ['catalogo','sliders-horizontal','Filtra gli sconti','Martedì alle 13, con 8 € a disposizione.'],
  ['locale/0','calendar-plus','Pianifica una visita','Scegli un orario valido e organizza la giornata.'],

@@ -31,7 +31,7 @@ const FVsite=window.FVsite=(()=>{
  function bottom(){
   const top=(t,n)=>linkTo(t,n,'fx-quiet')
   return `<footer class="fx-bottom ${recent?'fv-bottom':''}"><div class="fx-bottomcore">
-    <div>${recent?logo():mark()}<p>Fvegos per studenti<br>Bologna · Edizione demo</p>${motion()}</div>
+    <div>${recent?logo():mark()}<p>Fvegos per studenti<br>Palermo · Edizione demo</p>${motion()}</div>
     <div><h3>Scopri</h3>${top('catalogo','Tutti i locali')}${top('mappa','Mappa')}${top('salvati','Salvati')}${top('itinerario','La mia giornata')}</div>
     <div><h3>La card</h3>${top('area','Area personale')}${top('abbonamento','Attivazione e rinnovo')}${top('guida','Come funziona')}${top('aiuto','Assistenza')}</div>
     <div><h3>Collabora</h3>${top('locale-partner','Area convenzionati')}${top('promoter','Area promoter')}${top('classifica','Top partner')}${top('chi-siamo','Chi siamo')}</div>
@@ -44,7 +44,7 @@ const FVsite=window.FVsite=(()=>{
  const match=i=>{
   const v=V[i],q=query
   if(q.only&&!saved.has(i)||q.cat!=='Tutti'&&q.cat!==v.cat||q.walk&&v.walk>q.walk||q.week!==-1&&!v.days.includes(q.week))return 0
-  if(!norm([v.n,v.type,v.address,v.cat,v.area,v.tag,v.product,v.offer,v.extra,'Bologna'].join(' ')).includes(norm(q.q)))return 0
+  if(!norm([v.n,v.type,v.address,v.cat,v.area,v.tag,v.product,v.offer,v.extra,'Palermo'].join(' ')).includes(norm(q.q)))return 0
   if((q.limit&&ui.noPrice?.(i))||(q.hr>=0&&ui.noHours?.(i)))return -1
   return (!q.limit||price(i)<=q.limit)&&inWindow(i,q.hr)?1:0
  }
@@ -64,7 +64,7 @@ const FVsite=window.FVsite=(()=>{
   ${un.length?`<div class="fv-incomplete"><h3>Da verificare al banco</h3><p>Il locale deve confermare il prezzo o l’orario. L’offerta resta fuori dai risultati filtrati.</p>${un.map(i=>compact(i)).join('')}</div>`:''}`
  }
  function browser(full=false){
-  return `<section class="fv-browse" id="esplora"><div class="fv-browser-top"><${full?'h1':'h2'}>${full?'Tutti i locali':'Sconti a Bologna'}</${full?'h1':'h2'}><div class="fv-browser-actions">
+  return `<section class="fv-browse" id="esplora"><div class="fv-browser-top"><${full?'h1':'h2'}>${full?'Tutti i locali':'Sconti a Palermo'}</${full?'h1':'h2'}><div class="fv-browser-actions">
   <label class="fv-seek">${I('magnifying-glass')}<input type="search" id="fv-q" aria-label="Cerca locale, zona o prodotto" placeholder="Cerca un locale o una zona" value="${esc(query.q)}" maxlength="60" autocomplete="off"></label>
   ${btn('fvFilter',I('sliders-horizontal')+'Filtri'+(bucket()?' · '+bucket():''),'fv-morefilters')}</div></div>
   <div class="fv-browser-cats">${order.map(n=>btn('fvCategory:'+n,n,'','',`aria-pressed="${query.cat===n}"`)).join('')}${linkTo('mappa',I('map-trifold')+'Mappa','fv-mapbtn')}</div>

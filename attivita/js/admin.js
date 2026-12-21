@@ -5,7 +5,7 @@
   const locali = [
     {n: 'Pizzeria Esempio', c: 'Torino', piano: 'Pro', g: 42, t: 38, notif: '12/30', qr: true},
     {n: 'Bar del Porto', c: 'Genova', piano: 'Base', g: 31, t: 9, notif: '6/8', qr: true},
-    {n: 'Salone Aurora', c: 'Bologna', piano: 'Prova', g: 9, t: 0, notif: '0/8', qr: false},
+    {n: 'Salone Aurora', c: 'Palermo', piano: 'Prova', g: 9, t: 0, notif: '0/8', qr: false},
     {n: 'Barberia Nove', c: 'Madrid', piano: 'Prova', g: 4, t: 0, notif: '0/8', qr: true},
     {n: 'Caffè Centrale', c: 'Varsavia', piano: 'Prova', g: 12, t: 5, notif: '3/8', qr: true}
   ];
