@@ -40,6 +40,22 @@
 .schermo.chiaro .stato-barra{color:#111}
 .schermo.chiaro .indicatore{background:#111}
 
+/* Dynamic Island e barra di stato alle misure dell'iPhone 16 Pro (schermo 402x874 punti, isola 126x37 a 11 punti
+   dal bordo). Unità: 1em = 1/100 della larghezza del telefono; lo schermo è largo 93,1em, 1 punto = 0,2316em. */
+.telefono .isola{top:2.55em;left:0;right:0;width:29.2em;height:8.55em;margin:0 auto;translate:none;transform:none;border-radius:99em;background:#000}
+.telefono .isola:after{right:3.1em;width:3.3em;height:3.3em;margin-top:-1.65em;background:radial-gradient(circle at 38% 34%,#3a4a7a 0,#111527 45%,#05060b 75%)}
+.telefono .stato-barra{top:2.55em;left:0;right:0;height:8.55em;display:grid;grid-template-columns:1fr 29.2em 1fr;align-items:center;font-size:1em;color:#fff}
+.telefono .stato-barra>span:first-child{grid-column:1;text-align:center;padding-left:1.2em;font:600 3.95em/1 -apple-system,"SF Pro Text",var(--body);letter-spacing:-.01em}
+.telefono .stato-barra .ico-stato{grid-column:3;display:flex;justify-content:center;align-items:center;gap:1.35em;padding-right:1.4em}
+.telefono .stato-barra svg{display:block;width:auto;fill:currentColor}
+.telefono .i-rete,.telefono .i-wifi{height:2.75em}
+.telefono .i-batteria{height:3em}
+
+/* Domande: l'altezza la anima lo script, qui solo il testo che entra */
+.faq .faq-r{transition:none}
+.faq .faq-r p{transition:opacity .35s .1s,transform .5s .05s var(--molla)}
+.faq details.chiude .faq-r p{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s}
+
 .ios{position:absolute;inset:0;overflow:hidden;font:400 calc(var(--w)/26)/1.3 -apple-system,"SF Pro Text",var(--body);color:#fff;letter-spacing:-.01em;animation:ios-entra .5s ease both}
 @keyframes ios-entra{from{opacity:0}}
 .ios-wallet{display:block}
@@ -47,13 +63,11 @@
 /* Fotocamera: il cartello alla cassa, il riquadro giallo sul QR, il pulsante Wallet di iOS */
 .cam-foto{position:absolute;inset:-4%;background:var(--foto) center/cover;filter:brightness(.66) saturate(1.1);animation:cam-fuoco 1.4s var(--molla) both}
 @keyframes cam-fuoco{from{filter:brightness(.66) blur(6px);transform:scale(1.06)}}
-.cam-cartello{position:absolute;left:50%;top:43%;width:60%;transform:translate(-50%,-50%) rotate(-3deg);background:#fff;color:#111;border-radius:1.1em;padding:1em .9em .9em;text-align:center;box-shadow:0 1.4em 3em -1em rgba(0,0,0,.7)}
-.cam-cartello small{display:block;font-size:.82em;color:#6e6e73}
-.cam-cartello b{display:block;font-size:1.2em;font-weight:650;margin:.05em 0 .55em}
-.cam-cartello>span{display:block;margin-top:.6em;font-size:.8em;color:#6e6e73}
-.cam-qr{position:relative;width:74%;margin:0 auto}
-.cam-qr svg{display:block;width:100%;height:auto}
-.mira{--c:#ffd60a;position:absolute;inset:-13%;animation:mira .9s .5s var(--molla) both;
+.cam-cartello{position:absolute;left:50%;top:44%;width:58%;transform:translate(-50%,-50%);background:#fff;color:#111;border-radius:1.4em;padding:1.1em 1.1em 1.25em;text-align:center;box-shadow:0 1.6em 3.4em -1.2em rgba(0,0,0,.75)}
+.cam-cartello b{display:block;font-size:1.15em;font-weight:650;letter-spacing:-.01em;margin-bottom:.8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam-qr{position:relative;width:100%;aspect-ratio:1}
+.cam-qr svg{display:block;width:100%;height:100%}
+.mira{--c:#ffd60a;position:absolute;inset:-5%;animation:mira .9s .5s var(--molla) both;
   background:
    linear-gradient(var(--c),var(--c)) 0 0/24% .22em no-repeat,linear-gradient(var(--c),var(--c)) 0 0/.22em 24% no-repeat,
    linear-gradient(var(--c),var(--c)) 100% 0/24% .22em no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/.22em 24% no-repeat,

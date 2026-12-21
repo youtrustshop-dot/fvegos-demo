@@ -128,7 +128,7 @@
     const blocco = notifiche => `<div class="ios ios-blocco" ${sfondo}><div class="b-sfondo"></div><p class="b-data">martedì 14 gennaio</p><p class="b-ora">18:40</p><div class="b-notifiche">${notifiche}</div>${tasti}</div>`;
     const barre = [22, 30, 18, 26, 34, 20, 92].map((h, i) => `<i style="--h:${h}%"${i === 6 ? ' class="su"' : ''}></i>`).join('');
     const scene = [
-      () => `<div class="ios ios-cam" ${sfondo}><div class="cam-foto"></div><div class="cam-cartello"><small>Carta fedeltà</small><b>${esc(nome)}</b><div class="cam-qr">${FV.qr(nome)}<i class="mira"></i></div><span>Inquadra con la fotocamera</span></div><div class="cam-chip">${wallet}<span>Aggiungi a Wallet: ${esc(nome)}</span></div><div class="cam-scatto"><i></i></div></div>`,
+      () => `<div class="ios ios-cam" ${sfondo}><div class="cam-foto"></div><div class="cam-cartello"><b>${esc(nome)}</b><div class="cam-qr">${FV.qr(nome)}<i class="mira"></i></div></div><div class="cam-chip">${wallet}<span>Aggiungi a Wallet</span></div><div class="cam-scatto"><i></i></div></div>`,
       () => `<div class="ios ios-foglio"><div class="foglio-barra"><span>Annulla</span><b>Wallet</b><span class="forte">Aggiungi</span></div><div class="foglio-pass">${carta(1, 0)}</div><p class="foglio-nota">Il primo timbro è già sulla carta. Gli avvisi di ${esc(nome)} arrivano qui.</p></div>`,
       () => blocco(notifica(nome, avviso, 'ora', 'arriva')),
       () => `<div class="ios ios-app"><div class="app-testa"><b>Oggi</b><span>Esempio</span></div><div class="app-card"><small>Tornati dopo l'avviso di martedì</small><b><span class="g-n">0</span></b><span class="app-su">su 214 clienti avvisati</span><div class="app-barre">${barre}</div><div class="app-giorni"><span>mer</span><span>gio</span><span>ven</span><span>sab</span><span>dom</span><span>lun</span><span>mar</span></div></div><div class="app-lista"><div class="app-riga"><i>G</i><span><b>Giulia</b>Timbro 3 di ${p.totale} · 19:12</span><em>Tornata</em></div><div class="app-riga"><i>M</i><span><b>Marco</b>Timbro 6 di ${p.totale} · 19:31</span><em>Tornato</em></div></div></div>`
@@ -147,8 +147,10 @@
       if (!fermo) timer = setTimeout(() => mostra(ora + 1), 5000);
     };
     passi.forEach(b => b.addEventListener('click', () => mostra(+b.dataset.g)));
-    new IntersectionObserver(e => { if (e[0].isIntersecting && !visto) { visto = true; mostra(0); } }, {threshold: .35}).observe(schermo);
-    schermo.innerHTML = scene[0]();
+    /* ?giro=2 apre direttamente una schermata: serve al controllo visivo automatico (mvp/test/visivo.test.mjs) */
+    const prima = Math.min(scene.length - 1, Math.max(0, +new URLSearchParams(location.search).get('giro') || 0));
+    new IntersectionObserver(e => { if (e[0].isIntersecting && !visto) { visto = true; mostra(prima); } }, {threshold: .35}).observe(schermo);
+    mostra(prima); visto = false; clearTimeout(timer);
   }
 
 
@@ -221,21 +223,23 @@
   }));
   disegnaPiani();
 
-  /* Domande: apertura morbida */
+  /* Domande: apertura e chiusura fluide. Si anima l'altezza del <details> intero, dalla riga della domanda
+     all'altezza piena: il contenuto interno Chrome lo tratta come nascosto e lì l'animazione resta ferma. */
   $$('.faq details').forEach(d => {
-    const r = $('.faq-r', d);
-    $('summary', d).addEventListener('click', e => {
-      if (FV.fermo) return;
+    const sum = $('summary', d);
+    let anim = null;
+    sum.addEventListener('click', e => {
+      if (FV.fermo || !d.animate) return;
       e.preventDefault();
-      if (d.open) {
-        r.style.height = r.scrollHeight + 'px';
-        requestAnimationFrame(() => { r.style.height = '0px'; d.classList.remove('aperta'); });
-        r.addEventListener('transitionend', () => { d.open = false; r.style.height = ''; }, {once: true});
-      } else {
-        d.open = true; r.style.height = '0px';
-        requestAnimationFrame(() => { r.style.height = r.scrollHeight + 'px'; d.classList.add('aperta'); });
-        r.addEventListener('transitionend', () => { r.style.height = 'auto'; }, {once: true});
-      }
+      const da = d.getBoundingClientRect().height;
+      anim?.cancel();
+      const apre = !d.open || d.classList.contains('chiude');
+      d.style.overflow = 'hidden';
+      if (apre) { d.open = true; d.classList.remove('chiude'); d.classList.add('aperta'); }
+      else { d.classList.add('chiude'); d.classList.remove('aperta'); }
+      const a = apre ? d.scrollHeight : sum.getBoundingClientRect().height;
+      anim = d.animate({height: [da + 'px', a + 'px']}, {duration: apre ? 520 : 380, easing: apre ? 'cubic-bezier(.16,1,.3,1)' : 'cubic-bezier(.4,0,.2,1)'});
+      anim.onfinish = () => { anim = null; d.style.overflow = ''; if (!apre) { d.open = false; d.classList.remove('chiude'); } };
     });
   });
 })();

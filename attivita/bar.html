@@ -11,7 +11,7 @@
 <link rel="icon" href="../risorse/carbonio/icon.png">
 <link rel="stylesheet" href="stile.css?v=28">
 <link rel="stylesheet" href="vendita.css?v=28">
-<link rel="stylesheet" href="vetro.css?v=29">
+<link rel="stylesheet" href="vetro.css?v=30">
 </head>
 <body data-settore="bar">
 <svg class="vetro-filtri" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="vetro-liquido" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="onde"/><feGaussianBlur in="onde" stdDeviation="2.5" result="morbide"/><feDisplacementMap in="SourceGraphic" in2="morbide" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -96,7 +96,7 @@
         <div class="cornice">
         <div class="schermo">
           <div class="isola" aria-hidden="true"></div>
-          <div class="stato-barra" aria-hidden="true"><span>18:40</span><span class="ico-stato"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.8 10.8 0 0 0 8 .4C5.2.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.3 7.3 0 0 0 8 4c-1.9 0-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.1.2-1.5.6L8 11.5l1.5-1.6c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.8"/><path d="M24.2 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div>
+          <div class="stato-barra" aria-hidden="true"><span>18:40</span><span class="ico-stato"><svg class="i-rete" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7.5" width="3" height="4.5" rx="1"/><rect x="5" y="5.2" width="3" height="6.8" rx="1"/><rect x="10" y="2.8" width="3" height="9.2" rx="1"/><rect x="15" y=".4" width="3" height="11.6" rx="1"/></svg><svg class="i-wifi" viewBox="0 0 17 12" aria-hidden="true"><path d="M1.146 4.246A10.4 10.4 0 0 1 15.854 4.246L14.723 5.377A8.8 8.8 0 0 0 2.277 5.377Z"/><path d="M3.409 6.509A7.2 7.2 0 0 1 13.591 6.509L12.46 7.64A5.6 5.6 0 0 0 4.54 7.64Z"/><path d="M8.5 11.6L5.672 8.772A4 4 0 0 1 11.328 8.772Z"/></svg><svg class="i-batteria" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".38"/><rect x="2" y="2" width="16.5" height="9" rx="2.4"/><path d="M25 4.6v3.8c.8-.3 1.4-1 1.4-1.9S25.8 4.9 25 4.6Z" fill-opacity=".4"/></svg></span></div>
           <div class="giro-schermo" id="giro-schermo"></div><div class="indicatore" aria-hidden="true"></div>
         </div>
         </div>
@@ -105,14 +105,6 @@
   </div>
 </section>
 
-<!-- Tre cose in breve -->
-<section class="sec breve" id="problema">
-  <div class="wrap tre-link">
-    <a class="riquadro entra" href="#come"><span data-ico="wallet"></span><span><b>Nel Wallet, senza app</b>Il cliente inquadra il QR alla cassa</span><span data-ico="freccia"></span></a>
-    <a class="riquadro entra d1" href="#come"><span data-ico="orologio"></span><span><b>Notifiche quando vuoi tu</b>Ti diciamo quali ore sono vuote</span><span data-ico="freccia"></span></a>
-    <a class="riquadro entra d2" href="#offerta"><span data-ico="euro"></span><span><b>Sai chi torna</b>I clienti tornati dopo ogni notifica</span><span data-ico="freccia"></span></a>
-  </div>
-</section>
 
 <!-- Come funziona: tre momenti, con foto vere -->
 <section class="sec" id="come">
@@ -186,7 +178,7 @@
 <footer class="piede">
   <div class="wrap">
     <div class="piede-alto">
-      <div class="piede-marchio"><span class="brand" data-marchio=""></span><p>La carta fedeltà che riempie le ore vuote.</p></div>
+      <div class="piede-marchio"><span class="brand" data-marchio=""></span></div>
       <nav class="piede-link" aria-label="Link in fondo">
         <a href="#offerta">Piani</a><a href="#domande">Domande</a><a href="#prenota" data-apri="prenota">Prova gratis</a>
       </nav>
@@ -217,6 +209,6 @@
 <script src="../risorse/carbonio/segno.js"></script>
 <script src="js/comune.js?v=28"></script>
 <script src="js/metallo.js?v=28"></script>
-<script src="js/vendita.js?v=29"></script>
+<script src="js/vendita.js?v=32"></script>
 </body>
 </html>
