@@ -3,6 +3,8 @@
 (() => {
   const {$, $$, euro, num, esc} = FV;
   FV.barra(); FV.osserva();
+  /* Vetro liquido: il filtro che piega lo sfondo funziona solo sui browser Chromium (Chrome, Edge, Android). */
+  if (navigator.userAgentData && !FV.fermo) document.documentElement.classList.add('liquido');
 
   /* Menu sul telefono */
   const menu = $('.menu-apri'), tendina = $('#tendina');
@@ -113,11 +115,23 @@
     const p = premi[settore], nome = {bar: 'Bar Esempio', salone: 'Salone Esempio'}[settore] || 'Pizzeria Esempio';
     const premio = p.premio[0].toUpperCase() + p.premio.slice(1);
     const carta = (fatti, nuovo) => FV.pass({nome, settore, fatti, totale: p.totale, premio, cliente: 'Giulia', nuovo});
+    /* Quattro schermate come su un iPhone vero (riferimenti Mobbin: schermata di blocco di iOS,
+       foglio "Aggiungi a Wallet", schede di Revolut per il conto del titolare). Numeri d'esempio, scritti come tali. */
+    const foto = {bar: 'coffee', salone: 'rest2', palestra: 'sport2'}[settore] || 'pizza2';
+    const avviso = {bar: 'Oggi dalle 15 alle 17 c’è posto: ogni caffè vale due timbri.',
+      salone: 'Martedì pomeriggio due poltrone libere: il timbro vale doppio.',
+      palestra: 'Martedì dalle 14 alle 17 la sala è vuota: il timbro vale doppio.'}[settore] || 'Stasera dalle 19 alle 20 c’è posto: il timbro vale doppio.';
+    const wallet = '<svg class="ios-wallet" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#111"/><rect x="7" y="9" width="26" height="8" rx="2" fill="#4fb3ff"/><rect x="7" y="14" width="26" height="8" rx="2" fill="#ffc531"/><rect x="7" y="19" width="26" height="8" rx="2" fill="#ff5d4f"/><rect x="5" y="23" width="30" height="10" rx="2.5" fill="#2c2c2e"/></svg>';
+    const tasti = '<div class="b-tasti"><i><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v13h-4V9L8 6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></div>';
+    const sfondo = `style="--foto:url(../risorse/foto/${foto}.webp)"`;
+    const notifica = (titolo, testo, quando, cls = '') => `<div class="ios-notifica ${cls}">${wallet}<div><p><b>${esc(titolo)}</b><time>${quando}</time></p><span>${esc(testo)}</span></div></div>`;
+    const blocco = notifiche => `<div class="ios ios-blocco" ${sfondo}><div class="b-sfondo"></div><p class="b-data">martedì 14 gennaio</p><p class="b-ora">18:40</p><div class="b-notifiche">${notifiche}</div>${tasti}</div>`;
+    const barre = [22, 30, 18, 26, 34, 20, 92].map((h, i) => `<i style="--h:${h}%"${i === 6 ? ' class="su"' : ''}></i>`).join('');
     const scene = [
-      () => `<div class="g-scena g-qr"><p class="g-cap">Alla cassa</p><div class="g-cartello"><b>La nostra carta fedeltà</b><div class="g-codice">${FV.qr(nome)}<span class="g-mira"></span></div><small>Inquadra con la fotocamera</small></div></div>`,
-      () => `<div class="g-scena g-wallet"><div class="g-banner">${FV.ico('wallet')}<span><b>Aggiunta al Wallet</b>${esc(nome)}</span></div>${carta(1, 0)}</div>`,
-      () => `<div class="g-scena g-notifica"><p class="g-cap">App del titolare · martedì, 18:40</p><div class="g-bolla">Martedì sera c'è posto: con il prossimo timbro ti avvicini al premio.</div><div class="g-invia"><span></span>Mandata a 214 clienti</div><div class="g-arriva">${FV.ico('campana')}<span><b>${esc(nome)}</b>Martedì sera c'è posto: ti aspettiamo.</span></div></div>`,
-      () => `<div class="g-scena g-torna">${carta(2, 1)}<div class="g-conto"><small>Tornati dopo la notifica</small><b><span class="g-n">0</span></b></div></div>`
+      () => `<div class="ios ios-cam" ${sfondo}><div class="cam-foto"></div><div class="cam-cartello"><small>Carta fedeltà</small><b>${esc(nome)}</b><div class="cam-qr">${FV.qr(nome)}<i class="mira"></i></div><span>Inquadra con la fotocamera</span></div><div class="cam-chip">${wallet}<span>Aggiungi a Wallet: ${esc(nome)}</span></div><div class="cam-scatto"><i></i></div></div>`,
+      () => `<div class="ios ios-foglio"><div class="foglio-barra"><span>Annulla</span><b>Wallet</b><span class="forte">Aggiungi</span></div><div class="foglio-pass">${carta(1, 0)}</div><p class="foglio-nota">Il primo timbro è già sulla carta. Gli avvisi di ${esc(nome)} arrivano qui.</p></div>`,
+      () => blocco(notifica(nome, avviso, 'ora', 'arriva')),
+      () => `<div class="ios ios-app"><div class="app-testa"><b>Oggi</b><span>Esempio</span></div><div class="app-card"><small>Tornati dopo l'avviso di martedì</small><b><span class="g-n">0</span></b><span class="app-su">su 214 clienti avvisati</span><div class="app-barre">${barre}</div><div class="app-giorni"><span>mer</span><span>gio</span><span>ven</span><span>sab</span><span>dom</span><span>lun</span><span>mar</span></div></div><div class="app-lista"><div class="app-riga"><i>G</i><span><b>Giulia</b>Timbro 3 di ${p.totale} · 19:12</span><em>Tornata</em></div><div class="app-riga"><i>M</i><span><b>Marco</b>Timbro 6 di ${p.totale} · 19:31</span><em>Tornato</em></div></div></div>`
     ];
     const passi = $$('#giro-passi button');
     const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,6 +139,7 @@
     const mostra = i => {
       ora = (i + scene.length) % scene.length;
       schermo.innerHTML = scene[ora]();
+      schermo.closest('.schermo')?.classList.toggle('chiaro', ora === 1);
       $$('.pass-qr,.pass-piede', schermo).forEach(e => e.remove());
       passi.forEach((b, j) => { b.setAttribute('aria-current', String(j === ora)); b.classList.toggle('fatto', j < ora); });
       if (ora === 3) { const n = $('.g-n', schermo); let k = 0; const conta = () => { if (!n.isConnected || k >= 38) return; n.textContent = ++k; setTimeout(conta, 40); }; setTimeout(conta, 900); }

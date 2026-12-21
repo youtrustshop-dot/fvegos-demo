@@ -1,83 +1,124 @@
-/* Vetro: il livello visivo comune delle pagine per i locali, sopra Carbonio.
-   Un solo posto per vetro smerigliato, comparse allo scorrimento e notifiche in stile iOS.
-   Riferimenti: Liquid Glass di Apple (materiale che sfoca e satura ciò che sta dietro, bordo di luce
-   in alto), barre e schede di Revolut, comparse sfocate di openbot.run. Nessun codice copiato. */
+/* Vetro: il livello visivo comune delle pagine per i locali, sopra Carbonio. Un solo posto per:
+   vetro liquido (barra e pulsanti), comparse allo scorrimento, schermo dell'iPhone in "Come funziona".
+   Riferimenti: Liquid Glass di Apple (il vetro piega e sfoca ciò che c'è dietro, bordo di luce),
+   schermata di blocco di iOS e foglio "Aggiungi a Wallet", schede di Revolut, comparse di openbot.run.
+   Su Mobbin: Walmart e Gojek (notifiche sulla schermata di blocco), Revolut Home e Analytics. Nessun codice copiato. */
 
 :root{
-  --vetro:rgba(22,27,29,.42);
-  --vetro-forte:rgba(14,18,20,.62);
-  --vetro-bordo:rgba(255,255,255,.12);
-  --vetro-luce:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05);
-  --vetro-sfoca:blur(28px) saturate(1.8);
-  --ombra-morbida:0 24px 60px -28px rgba(0,0,0,.75);
   --molla:cubic-bezier(.16,1,.3,1);
+  --vetro-luce:inset 1px 1px 0 -.5px rgba(255,255,255,.55),inset -1px -1px 0 -.5px rgba(255,255,255,.22),inset 0 0 22px rgba(255,255,255,.05);
 }
 
-/* Luce di fondo: serve al vetro per avere qualcosa da sfocare. Bassa, fissa, mai dietro il testo lungo. */
-body:before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(38vw 30vw at 88% 8%,rgba(26,251,87,.07),transparent 70%),
-    radial-gradient(34vw 28vw at 6% 46%,rgba(72,120,255,.06),transparent 70%),
-    radial-gradient(40vw 30vw at 70% 92%,rgba(26,251,87,.05),transparent 70%)}
+/* Vetro liquido. Il filtro che piega lo sfondo (svg #vetro-liquido) funziona su Chrome, Edge e Android:
+   lì la pagina riceve la classe "liquido". Su Safari e Firefox resta il vetro smerigliato. */
+.nav-in{background:rgba(20,24,26,.34);border:0;box-shadow:var(--vetro-luce),0 10px 34px -12px rgba(0,0,0,.65);
+  backdrop-filter:blur(22px) saturate(1.9);-webkit-backdrop-filter:blur(22px) saturate(1.9)}
+.nav.stretta .nav-in{background:rgba(12,15,17,.5)}
+.liquido .nav-in{backdrop-filter:url(#vetro-liquido) blur(5px) saturate(1.9) brightness(1.08)}
+.tendina{background:rgba(6,8,9,.7);backdrop-filter:blur(36px) saturate(1.6);-webkit-backdrop-filter:blur(36px) saturate(1.6)}
 
-/* Barra in alto */
-.nav-in{background:var(--vetro);border:1px solid var(--vetro-bordo);box-shadow:var(--vetro-luce),0 12px 40px -18px rgba(0,0,0,.7);
-  backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca)}
-.nav.stretta .nav-in{background:var(--vetro-forte)}
-.tendina{background:rgba(6,8,9,.72);backdrop-filter:blur(36px) saturate(1.6);-webkit-backdrop-filter:blur(36px) saturate(1.6)}
+.btn.s{background:rgba(255,255,255,.05);border:0;box-shadow:var(--vetro-luce);
+  backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8)}
+.liquido .btn.s{backdrop-filter:url(#vetro-liquido) blur(3px) saturate(1.8)}
+.btn.p{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.08)}
+.btn.p,.btn.s{transition:transform .5s var(--molla),background .25s,box-shadow .25s}
+.btn.p:active,.btn.s:active{transform:scale(.96)}
 
-/* Pulsanti */
-.btn.p{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(26,251,87,.55);transition:transform .5s var(--molla),box-shadow .3s}
-.btn.p:hover{transform:translateY(-1px)}
-.btn.p:active,.btn.s:active{transform:scale(.97)}
-.btn.s{background:rgba(255,255,255,.06);border-color:var(--vetro-bordo);box-shadow:var(--vetro-luce);
-  backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca);transition:transform .5s var(--molla),background .25s}
-
-/* Schede in vetro */
-.riquadro,.garanzia,.su-misura{background:var(--vetro);border-color:var(--vetro-bordo);box-shadow:var(--vetro-luce),var(--ombra-morbida);
-  backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca)}
-.riquadro{transition:transform .6s var(--molla),border-color .25s,background .25s}
-.riquadro:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
-.giro-passi button[aria-current=true]{background:var(--vetro);box-shadow:var(--vetro-luce);backdrop-filter:var(--vetro-sfoca);-webkit-backdrop-filter:var(--vetro-sfoca)}
-
-/* Comparsa allo scorrimento: sale, si mette a fuoco, si ferma morbida */
-.entra{opacity:0;transform:translateY(26px) scale(.985);filter:blur(10px);
+/* Comparsa allo scorrimento: sale e si mette a fuoco */
+.entra{opacity:0;transform:translateY(22px);filter:blur(8px);
   transition:opacity .9s var(--molla),transform 1.1s var(--molla),filter .9s var(--molla)}
 .entra.vista{opacity:1;transform:none;filter:none}
 .entra.d1{transition-delay:.07s}.entra.d2{transition-delay:.14s}.entra.d3{transition-delay:.21s}
 @media (prefers-reduced-motion:reduce){.entra{opacity:1;transform:none;filter:none;transition:none}}
 
-/* "Come funziona": l'unico iPhone della pagina, schermata di blocco con le notifiche in vetro */
+/* ---------- L'iPhone di "Come funziona" ---------- */
 .giro-tel{width:auto;min-height:0;padding:0;background:none;box-shadow:none;border-radius:0;display:grid;place-items:center}
 .giro-tel:before{display:none}
 .demo-giro .telefono{--w:min(74vw,320px)}
-.demo-giro .schermo{background:
-  radial-gradient(120% 60% at 15% 0%,#1f6b52 0%,transparent 62%),
-  radial-gradient(110% 60% at 100% 100%,#24356e 0%,transparent 60%),
-  linear-gradient(180deg,#0b1412,#05070a)}
-.telefono .giro-schermo{position:absolute;inset:12.5% 5.5% 6.5%;height:auto;min-height:0;padding:0;background:none;border-radius:0;
-  overflow:visible;display:grid;align-content:center;z-index:1}
-.telefono .g-scena{gap:12px}
-.telefono .g-cap{color:rgba(255,255,255,.7);font-size:12.5px;text-align:center;letter-spacing:.01em}
+.demo-giro .schermo{background:#000;padding:0}
+.telefono .giro-schermo{position:absolute;inset:0;height:auto;min-height:0;padding:0;margin:0;background:none;border-radius:inherit;overflow:hidden;display:block;z-index:1}
+.schermo.chiaro .stato-barra{color:#111}
+.schermo.chiaro .indicatore{background:#111}
 
-/* Notifica iOS: vetro chiaro sul fondo scuro, icona a squircle, titolo e testo come nel Centro notifiche */
-.telefono .g-banner,.telefono .g-arriva,.telefono .g-bolla{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:22px;
-  background:rgba(245,247,246,.16);color:#fff;font-size:13.5px;line-height:1.3;
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px -12px rgba(0,0,0,.6);
-  backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9)}
-.telefono .g-bolla{display:block;color:rgba(255,255,255,.92)}
-.telefono .g-banner>svg,.telefono .g-arriva>svg{flex:none;width:36px;height:36px;padding:8px;border-radius:9px;background:#f4f6f5;color:#111}
-.telefono .g-arriva>svg{background:#1AFB57;color:#04140a}
-.telefono .g-banner b,.telefono .g-arriva b{display:block;font-weight:650;font-size:13.5px;color:#fff}
-.telefono .g-banner span,.telefono .g-arriva span{color:rgba(255,255,255,.82)}
-.telefono .g-invia{color:rgba(255,255,255,.72);font-size:12.5px;justify-content:center}
-.telefono .g-conto{background:rgba(245,247,246,.14);border-radius:22px;padding:14px 16px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.26);
-  backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9)}
-.telefono .g-conto small{color:rgba(255,255,255,.75)}
-.telefono .g-cartello{border-radius:24px}
+.ios{position:absolute;inset:0;overflow:hidden;font:400 calc(var(--w)/26)/1.3 -apple-system,"SF Pro Text",var(--body);color:#fff;letter-spacing:-.01em;animation:ios-entra .5s ease both}
+@keyframes ios-entra{from{opacity:0}}
+.ios-wallet{display:block}
 
-/* Le notifiche arrivano dall'alto con una molla, come su iPhone */
-@keyframes vetro-cade{from{opacity:0;transform:translateY(-14px) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.telefono .g-banner{animation:vetro-cade .8s .2s var(--molla) both}
-.telefono .g-arriva{animation:vetro-cade .8s 1.8s var(--molla) both}
-@media (prefers-reduced-motion:reduce){.telefono .g-banner,.telefono .g-arriva{animation:none}}
+/* Fotocamera: il cartello alla cassa, il riquadro giallo sul QR, il pulsante Wallet di iOS */
+.cam-foto{position:absolute;inset:-4%;background:var(--foto) center/cover;filter:brightness(.66) saturate(1.1);animation:cam-fuoco 1.4s var(--molla) both}
+@keyframes cam-fuoco{from{filter:brightness(.66) blur(6px);transform:scale(1.06)}}
+.cam-cartello{position:absolute;left:50%;top:43%;width:60%;transform:translate(-50%,-50%) rotate(-3deg);background:#fff;color:#111;border-radius:1.1em;padding:1em .9em .9em;text-align:center;box-shadow:0 1.4em 3em -1em rgba(0,0,0,.7)}
+.cam-cartello small{display:block;font-size:.82em;color:#6e6e73}
+.cam-cartello b{display:block;font-size:1.2em;font-weight:650;margin:.05em 0 .55em}
+.cam-cartello>span{display:block;margin-top:.6em;font-size:.8em;color:#6e6e73}
+.cam-qr{position:relative;width:74%;margin:0 auto}
+.cam-qr svg{display:block;width:100%;height:auto}
+.mira{--c:#ffd60a;position:absolute;inset:-13%;animation:mira .9s .5s var(--molla) both;
+  background:
+   linear-gradient(var(--c),var(--c)) 0 0/24% .22em no-repeat,linear-gradient(var(--c),var(--c)) 0 0/.22em 24% no-repeat,
+   linear-gradient(var(--c),var(--c)) 100% 0/24% .22em no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/.22em 24% no-repeat,
+   linear-gradient(var(--c),var(--c)) 0 100%/24% .22em no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/.22em 24% no-repeat,
+   linear-gradient(var(--c),var(--c)) 100% 100%/24% .22em no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/.22em 24% no-repeat}
+@keyframes mira{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
+.cam-chip{position:absolute;left:50%;bottom:9.6em;display:flex;align-items:center;gap:.5em;max-width:86%;padding:.45em .95em .45em .45em;border-radius:99px;background:#ffd60a;color:#111;font-weight:600;white-space:nowrap;transform:translateX(-50%);animation:chip .8s 1.3s var(--molla) both}
+.cam-chip .ios-wallet{flex:none;width:1.9em;height:1.9em}
+.cam-chip span{overflow:hidden;text-overflow:ellipsis}
+@keyframes chip{from{opacity:0;transform:translate(-50%,.9em) scale(.9)}to{opacity:1;transform:translateX(-50%)}}
+.cam-scatto{position:absolute;left:50%;bottom:2.4em;width:5.4em;height:5.4em;margin-left:-2.7em;border-radius:50%;border:.28em solid #fff;display:grid;place-items:center}
+.cam-scatto i{width:4.3em;height:4.3em;border-radius:50%;background:#fff}
+
+/* Foglio "Aggiungi a Wallet": chiaro, come quello di iOS */
+.ios-foglio{background:#f2f2f7;color:#111;padding:5.4em 1.1em 0}
+.foglio-barra{display:flex;justify-content:space-between;align-items:center;font-size:1.1em;margin-bottom:1.7em}
+.foglio-barra span{color:#0a84ff}
+.foglio-barra .forte{font-weight:600}
+.foglio-pass .pass{margin:0;animation:pass-sale .9s .2s var(--molla) both}
+@keyframes pass-sale{from{opacity:0;transform:translateY(2.4em) scale(.95)}to{opacity:1;transform:none}}
+.foglio-nota{margin:1.5em .5em 0;text-align:center;color:#6e6e73;font-size:1em}
+
+/* Schermata di blocco: foto sfocata del locale, orologio grande, notifica che sale dal basso */
+.b-sfondo{position:absolute;inset:-8%;background:var(--foto) center/cover;filter:blur(16px) saturate(1.25) brightness(.6)}
+.b-data,.b-ora{position:relative;margin:0;text-align:center}
+.b-data{padding-top:4.6em;font-size:1.25em;font-weight:600;color:rgba(255,255,255,.9)}
+.b-ora{font-size:6.4em;font-weight:700;line-height:1.02;letter-spacing:-.02em;color:rgba(255,255,255,.94)}
+.b-notifiche{position:absolute;left:.7em;right:.7em;bottom:7.9em;display:grid;gap:.5em}
+.ios-notifica{display:flex;gap:.75em;align-items:flex-start;padding:.9em .95em;border-radius:1.8em;background:rgba(246,246,248,.68);color:#111;
+  box-shadow:0 .6em 1.6em -.7em rgba(0,0,0,.4);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8)}
+.ios-notifica .ios-wallet{flex:none;width:3em;height:3em}
+.ios-notifica>div{flex:1;min-width:0}
+.ios-notifica p{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:.6em;font-size:1.04em}
+.ios-notifica b{font-weight:600}
+.ios-notifica time{flex:none;font-size:.9em;color:rgba(60,60,67,.62)}
+.ios-notifica span{display:block;margin-top:.05em;font-size:1.04em;color:#1c1c1e}
+.ios-notifica.arriva{animation:ios-sale .9s .8s var(--molla) both}
+@keyframes ios-sale{from{opacity:0;transform:translateY(1.4em) scale(.94)}to{opacity:1;transform:none}}
+.b-tasti{position:absolute;left:3.2em;right:3.2em;bottom:2.5em;display:flex;justify-content:space-between}
+.b-tasti i{width:3.9em;height:3.9em;border-radius:50%;display:grid;place-items:center;background:rgba(30,30,30,.32);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.b-tasti svg{width:1.5em;height:1.5em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* App del titolare: schede scure e numero grande, come Revolut */
+.ios-app{background:#0b0c0f;padding:5em 1em 0}
+.app-testa{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9em}
+.app-testa b{font-size:2.3em;font-weight:700;letter-spacing:-.02em}
+.app-testa span{font-size:.85em;color:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border-radius:99px;padding:.25em .75em}
+.app-card,.app-lista{background:#1b1c21;border-radius:1.6em}
+.app-card{padding:1.15em 1.15em 1em}
+.app-card small{display:block;color:rgba(255,255,255,.6);font-size:.95em}
+.app-card>b{display:block;font-size:3.4em;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-top:.1em}
+.app-su{display:block;color:rgba(255,255,255,.6);font-size:.95em}
+.app-barre{display:flex;align-items:flex-end;gap:.55em;height:5em;margin-top:1em}
+.app-barre i{flex:1;height:var(--h);border-radius:.35em;background:rgba(255,255,255,.14);transform-origin:bottom;animation:barra .8s .3s var(--molla) both}
+.app-barre i.su{background:#fff;animation-delay:.9s}
+@keyframes barra{from{transform:scaleY(0)}}
+.app-giorni{display:flex;gap:.55em;margin-top:.45em}
+.app-giorni span{flex:1;text-align:center;font-size:.72em;color:rgba(255,255,255,.45)}
+.app-lista{margin-top:.7em;padding:.2em 1.05em}
+.app-riga{display:flex;align-items:center;gap:.8em;padding:.8em 0;animation:ios-sale .8s var(--molla) both}
+.app-riga:nth-child(1){animation-delay:1.6s}.app-riga:nth-child(2){animation-delay:2.1s}
+.app-riga+.app-riga{border-top:1px solid rgba(255,255,255,.08)}
+.app-riga i{flex:none;width:2.7em;height:2.7em;border-radius:50%;display:grid;place-items:center;background:#2c2d33;font-style:normal;font-weight:600}
+.app-riga span{flex:1;min-width:0;font-size:.9em;color:rgba(255,255,255,.6)}
+.app-riga b{display:block;font-size:1.12em;font-weight:600;color:#fff}
+.app-riga em{font-style:normal;font-size:.9em;color:#30d158}
+
+@media (prefers-reduced-motion:reduce){.ios,.ios *{animation:none!important}}
