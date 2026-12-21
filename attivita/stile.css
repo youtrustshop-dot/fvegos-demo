@@ -400,3 +400,11 @@ input[type=range]::-moz-range-progress{background:var(--fg)}
 input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 5px #ffffff26,0 4px 10px #0008}
 input[type=range]::-moz-range-thumb{box-shadow:0 0 0 5px #ffffff26}
 .campo input:focus,.campo select:focus,.finestra input:focus{outline:2px solid var(--fg);outline-offset:0;border-color:transparent}
+
+/* Timbri come monete (riferimento: Honest Greens su Mobbin): cerchi, segno del marchio, l'ultimo è il premio */
+.timbri{gap:4px}
+.timbro{height:auto;aspect-ratio:1;border-radius:50%;background:#ffffff08;box-shadow:0 0 0 1px #ffffff24 inset}
+.timbro.pieno{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--acc) 30%,#16201c),color-mix(in srgb,var(--acc) 12%,#0b1210));color:var(--acc);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 60%,transparent) inset}
+.timbro.pieno svg{width:50%;height:50%}
+.timbro.premio:not(.pieno){color:#ffffff99;box-shadow:0 0 0 1px #ffffff40 inset;background:#ffffff0d}
+.timbro.premio svg{width:56%;height:56%}

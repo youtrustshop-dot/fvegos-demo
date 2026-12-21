@@ -184,9 +184,9 @@ FV.qr = (seme = 'FV') => {
     let on;
     if (occhio(x, y)) continue;
     on = rnd() > .52;
-    if (on) q.push(`M${x + .08} ${y + .5}a.42 .42 0 1 0 .84 0a.42 .42 0 1 0 -.84 0z`);
+    if (on) q.push(`M${x} ${y}h1v1h-1z`);
   }
-  const occhi = [[0, 0], [14, 0], [0, 14]].map(([x, y]) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.9" fill="none" stroke="#06100c"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9" fill="#06100c"/>`).join('');
+  const occhi = [[0, 0], [14, 0], [0, 14]].map(([x, y]) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.1" fill="none" stroke="#06100c"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".7" fill="#06100c"/>`).join('');
   return `<svg viewBox="0 0 21 21" aria-hidden="true"><path d="${q.join('')}" fill="#06100c"/>${occhi}</svg>`;
 };
 
@@ -194,7 +194,7 @@ FV.qr = (seme = 'FV') => {
 FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale = 10, premio = 'Una margherita', cliente = 'Giulia', colore = '#34e874', nuovo = -1} = {}) => {
   const B = window.FVBrand;
   const segno = B ? `<svg viewBox="0 0 98 100" fill="currentColor" aria-hidden="true"><path d="${B.mark}"/></svg>` : '';
-  const timbri = Array.from({length: totale}, (_, i) => `<span class="timbro ${i < fatti ? 'pieno' : ''} ${i === nuovo ? 'nuovo' : ''}">${i < fatti ? segno : ''}</span>`).join('');
+  const timbri = Array.from({length: totale}, (_, i) => `<span class="timbro ${i < fatti ? 'pieno' : ''} ${i === nuovo ? 'nuovo' : ''} ${i === totale - 1 ? 'premio' : ''}">${i < fatti ? segno : i === totale - 1 ? '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"9\" width=\"17\" height=\"11\" rx=\"2\"/><path d=\"M3.5 13h17M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9Zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9Z\"/></svg>' : ''}</span>`).join('');
   const mancano = Math.max(0, totale - fatti);
   return `<div class="pass" style="--acc:${colore}">
     <div class="pass-top"><span class="pass-logo">${segno}</span><span class="pass-nome">${FV.esc(nome)}</span><span class="pass-campo"><small>Timbri</small><b>${fatti}/${totale}</b></span></div>

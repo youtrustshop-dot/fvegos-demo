@@ -409,18 +409,20 @@
    Riferimenti: Circle Plus e Jeton (titolo a sinistra, telefono a destra), Toast Stack (13) per l'avviso. */
 .scena{position:relative;display:grid;place-items:center;padding:24px 0 40px;isolation:isolate}
 .scena:before{content:"";position:absolute;inset:8% 6% 14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#34e87424,transparent);filter:blur(20px)}
-/* iPhone 15 Pro in titanio naturale, in CSS: proporzioni da devices.css (MIT, Yan Zhu), 1em = 1/100 della larghezza */
-.telefono{--w:min(78vw,330px);position:relative;width:var(--w);aspect-ratio:428/868;font-size:calc(var(--w)/100);border-radius:16.2em;padding:1.05em;
-  background:linear-gradient(140deg,#d8d3cc 0%,#8f8a84 14%,#c9c4bd 30%,#77726c 52%,#bdb8b1 74%,#8a857f 90%,#d2cdc6 100%);
-  box-shadow:0 0 0 .25em #4a4743 inset,0 0 0 .1em #00000080,0 4em 7em -2.5em #000d,0 1.5em 3em -1em #0009}
-.telefono:before{content:"";position:absolute;inset:.45em;border-radius:15.8em;box-shadow:0 0 0 .14em #f4f1ec66 inset;pointer-events:none}
-.telefono .tasto{position:absolute;width:.8em;border-radius:.4em;background:linear-gradient(90deg,#5c5853,#c4bfb8 45%,#7b7670)}
-.telefono .tasto.azione{left:-.62em;top:21%;height:6.5%}
-.telefono .tasto.su{left:-.62em;top:31%;height:11.5%}
-.telefono .tasto.giu{left:-.62em;top:44.5%;height:11.5%}
-.telefono .tasto.accensione{right:-.62em;top:35%;height:17%}
-.bordo{position:relative;height:100%;border-radius:15.2em;padding:3.2em;background:#050505;box-shadow:0 0 0 .12em #2b2b2b inset}
-.schermo{position:relative;height:100%;border-radius:12.2em;overflow:hidden;padding:15% 4.6em 4em;display:flex;flex-direction:column;gap:4em;
+/* iPhone 16 Pro in titanio nero, in CSS: proporzioni da devices.css (MIT, Yan Zhu), cornici più sottili del 15,
+   tasto Azione a sinistra e Controllo fotocamera a destra. 1em = 1/100 della larghezza. */
+.telefono{--w:min(78vw,330px);position:relative;width:var(--w);aspect-ratio:428/880;font-size:calc(var(--w)/100);border-radius:16.4em;padding:.95em;
+  background:linear-gradient(140deg,#4a4a4d 0%,#1d1d1f 12%,#38383b 28%,#141416 50%,#2f2f32 72%,#19191b 88%,#444447 100%);
+  box-shadow:0 0 0 .22em #0a0a0b inset,0 0 0 .08em #6c6c70 inset,0 4em 7em -2.5em #000e,0 1.5em 3em -1em #000a}
+.telefono:before{content:"";position:absolute;inset:.42em;border-radius:16em;box-shadow:0 0 0 .12em #ffffff1c inset;pointer-events:none}
+.telefono .tasto{position:absolute;width:.75em;border-radius:.4em;background:linear-gradient(90deg,#0e0e10,#4b4b4f 45%,#1a1a1c)}
+.telefono .tasto.azione{left:-.58em;top:19.5%;height:6%}
+.telefono .tasto.su{left:-.58em;top:29%;height:10.5%}
+.telefono .tasto.giu{left:-.58em;top:41.5%;height:10.5%}
+.telefono .tasto.accensione{right:-.58em;top:30%;height:15.5%}
+.telefono .tasto.fotocamera{right:-.4em;top:60%;height:9%;width:.5em;background:linear-gradient(90deg,#26262a,#5c5c62 50%,#26262a);box-shadow:0 0 0 .08em #000 inset}
+.cornice{position:relative;height:100%;border-radius:15.5em;padding:2.5em;background:#030303;box-shadow:0 0 0 .1em #1f1f21 inset}
+.schermo{position:relative;height:100%;border-radius:13em;overflow:hidden;padding:15% 4.6em 4em;display:flex;flex-direction:column;gap:4em;
   background:radial-gradient(90% 55% at 80% 8%,#1f6b4f 0%,transparent 60%),radial-gradient(80% 50% at 0% 70%,#0d3b4a 0%,transparent 65%),linear-gradient(180deg,#0b1f1a,#060b0c 75%)}
 .schermo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#ffffff14 0%,#ffffff05 34%,transparent 35%)}
 .isola{position:absolute;top:3.1%;left:50%;width:31%;height:4.4%;transform:translateX(-50%);border-radius:10em;background:#000;z-index:3}
