@@ -182,11 +182,12 @@ FV.qr = (seme = 'FV') => {
   const occhio = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     let on;
-    if (occhio(x, y)) { const lx = x > 13 ? x - 14 : x, ly = y > 13 ? y - 14 : y; on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx > 1 && lx < 5 && ly > 1 && ly < 5); }
-    else on = rnd() > .52;
-    if (on) q.push(`M${x} ${y}h1v1h-1z`);
+    if (occhio(x, y)) continue;
+    on = rnd() > .52;
+    if (on) q.push(`M${x + .08} ${y + .5}a.42 .42 0 1 0 .84 0a.42 .42 0 1 0 -.84 0z`);
   }
-  return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path d="${q.join('')}" fill="#06100c"/></svg>`;
+  const occhi = [[0, 0], [14, 0], [0, 14]].map(([x, y]) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.9" fill="none" stroke="#06100c"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9" fill="#06100c"/>`).join('');
+  return `<svg viewBox="0 0 21 21" aria-hidden="true"><path d="${q.join('')}" fill="#06100c"/>${occhi}</svg>`;
 };
 
 /* Pass del Wallet: usato in vendita, app e carta */
@@ -211,7 +212,7 @@ FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale =
   const numeri = /(\d[\d.,]*%?) (?=\S)/g;
   const BLOCCHI = 'H1,H2,H3,H4,P,LI,SUMMARY,LABEL,FIGCAPTION,DD,DT,SPAN,SMALL';
   const sistema = radice => {
-    const w = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement?.closest('script,style,svg,textarea,input,code') ? 2 : 1});
+    const w = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement?.closest('script,style,svg,textarea,input,code,[data-libero]') ? 2 : 1});
     const nodi = []; let n; while ((n = w.nextNode())) nodi.push(n);
     for (const t of nodi) {
       let s = t.nodeValue;
@@ -222,7 +223,7 @@ FV.pass = ({nome = 'Pizzeria Esempio', settore = 'pizzeria', fatti = 3, totale =
     radice.querySelectorAll?.(BLOCCHI.toLowerCase()).forEach(b => {
       const w2 = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let ult = null, x;
       while ((x = w2.nextNode())) if (x.nodeValue.trim()) ult = x;
-      if (!ult || ult.parentElement.closest('svg')) return;
+      if (!ult || ult.parentElement.closest('svg,[data-libero]')) return;
       const v = ult.nodeValue, fine = v.trimEnd(), i = fine.lastIndexOf(' ');
       // già legata (l'ultimo spazio è indivisibile) o parola unica: non si tocca, così la regola non si ripete
       if (i > 0 && fine.lastIndexOf('\u00a0') < i && fine.slice(i + 1).length < 14) ult.nodeValue = v.slice(0, i) + '\u00a0' + v.slice(i + 1);

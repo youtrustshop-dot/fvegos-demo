@@ -405,4 +405,52 @@
 
 .su-misura.extra{margin-top:-4px;font-size:15px;color:var(--fg-3)}
 
-.giro-cta{display:grid;justify-items:center;gap:10px;margin-top:36px;text-align:center}
+/* Apertura: telefono con l'avviso del martedì sulla carta nel Wallet, e il conto di chi torna.
+   Riferimenti: Circle Plus e Jeton (titolo a sinistra, telefono a destra), Toast Stack (13) per l'avviso. */
+.scena{position:relative;display:grid;place-items:center;padding:24px 0 40px;isolation:isolate}
+.scena:before{content:"";position:absolute;inset:8% 6% 14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#34e87424,transparent);filter:blur(20px)}
+/* iPhone 15 Pro in titanio naturale, in CSS: proporzioni da devices.css (MIT, Yan Zhu), 1em = 1/100 della larghezza */
+.telefono{--w:min(78vw,330px);position:relative;width:var(--w);aspect-ratio:428/868;font-size:calc(var(--w)/100);border-radius:16.2em;padding:1.05em;
+  background:linear-gradient(140deg,#d8d3cc 0%,#8f8a84 14%,#c9c4bd 30%,#77726c 52%,#bdb8b1 74%,#8a857f 90%,#d2cdc6 100%);
+  box-shadow:0 0 0 .25em #4a4743 inset,0 0 0 .1em #00000080,0 4em 7em -2.5em #000d,0 1.5em 3em -1em #0009}
+.telefono:before{content:"";position:absolute;inset:.45em;border-radius:15.8em;box-shadow:0 0 0 .14em #f4f1ec66 inset;pointer-events:none}
+.telefono .tasto{position:absolute;width:.8em;border-radius:.4em;background:linear-gradient(90deg,#5c5853,#c4bfb8 45%,#7b7670)}
+.telefono .tasto.azione{left:-.62em;top:21%;height:6.5%}
+.telefono .tasto.su{left:-.62em;top:31%;height:11.5%}
+.telefono .tasto.giu{left:-.62em;top:44.5%;height:11.5%}
+.telefono .tasto.accensione{right:-.62em;top:35%;height:17%}
+.bordo{position:relative;height:100%;border-radius:15.2em;padding:3.2em;background:#050505;box-shadow:0 0 0 .12em #2b2b2b inset}
+.schermo{position:relative;height:100%;border-radius:12.2em;overflow:hidden;padding:15% 4.6em 4em;display:flex;flex-direction:column;gap:4em;
+  background:radial-gradient(90% 55% at 80% 8%,#1f6b4f 0%,transparent 60%),radial-gradient(80% 50% at 0% 70%,#0d3b4a 0%,transparent 65%),linear-gradient(180deg,#0b1f1a,#060b0c 75%)}
+.schermo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#ffffff14 0%,#ffffff05 34%,transparent 35%)}
+.isola{position:absolute;top:3.1%;left:50%;width:31%;height:4.4%;transform:translateX(-50%);border-radius:10em;background:#000;z-index:3}
+.isola:after{content:"";position:absolute;right:9%;top:50%;width:2.4em;height:2.4em;margin-top:-1.2em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a66,#0a0d1a 60%)}
+.stato-barra{position:absolute;top:3.6%;left:9%;right:8%;display:flex;justify-content:space-between;align-items:center;color:#f2f7f5;font-size:4.2em;font-weight:600;z-index:2}
+.stato-barra .ico-stato{display:flex;gap:.35em;align-items:center}
+.stato-barra svg{height:.78em;width:auto;fill:currentColor}
+.fondo-blocco{position:absolute;left:8%;right:8%;bottom:5.5%;display:flex;justify-content:space-between;z-index:2}
+.fondo-blocco span{width:13.5em;height:13.5em;border-radius:50%;display:grid;place-items:center;background:#1a1f1ecc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fondo-blocco svg{width:5.6em;height:5.6em;fill:none;stroke:#f2f7f5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.indicatore{position:absolute;left:50%;bottom:1.6%;width:36%;height:1.4em;margin-left:-18%;border-radius:1em;background:#f2f7f5;z-index:2}
+.blocco-ora{margin:7% 0 0;text-align:center;color:#eaf5f1;display:grid;gap:2px}
+.blocco-ora span{font-size:15px;color:#cfe0da}
+.blocco-ora b{font-size:64px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.scena-avviso{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:20px;background:#f2f7f5e8;color:#0b1210;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 30px -18px #000}
+.scena-avviso .app-ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#0b1210;color:#fff}
+.scena-avviso .app-ico svg{width:20px;height:20px}
+.scena-avviso small{display:block;font-size:12px;color:#55635e}
+.scena-avviso b{display:block;font-size:14px;line-height:1.25}
+.scena-avviso p{margin:2px 0 0;font-size:14px;line-height:1.3;color:#1c2723}
+.scena-pass .pass{width:100%;margin:0;transform-origin:50% 0}
+.scena-conto{position:absolute;right:max(0px,calc(50% - 345px));bottom:17%;width:200px;padding:14px 16px;border-radius:var(--r);background:#0b0f10f0;border:1px solid var(--line-2);box-shadow:0 24px 40px -24px #000;display:grid;gap:2px}
+.scena-conto small{font-size:13px;color:var(--fg-3)}
+.scena-conto b{font-size:40px;line-height:1.05;letter-spacing:-.03em;color:var(--mint)}
+.scena-conto span{font-size:14px;line-height:1.35;color:var(--fg-2)}
+@media (max-width:560px){.scena-conto{position:relative;right:auto;bottom:auto;width:min(100%,330px);margin-top:-30px}}
+/* Movimento: l'avviso scende, il conto entra. Una volta, poi fermo. */
+.scena .scena-avviso{transform:translateY(-30px) scale(.96);opacity:0;transition:transform .7s var(--ease-out),opacity .5s}
+.scena .scena-conto{transform:translateY(16px);opacity:0;transition:transform .7s .9s var(--ease-out),opacity .6s .9s}
+.scena.viva .scena-avviso,.scena.viva .scena-conto{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.scena .scena-avviso,.scena .scena-conto{transition:none;transform:none;opacity:1}}
+.scena-avviso>div{flex:1;min-width:0}
+.scena-avviso p,.scena-conto span{max-width:none;text-wrap:wrap}

@@ -149,14 +149,14 @@
         <div class="legenda"><span><i class="inv"></i>Tornati con una notifica</span><span><i></i>Altre visite</span></div>
       </div>
       <div class="scheda tasto">
-        <span class="etichetta">Incasso dalle ore vuote, stima</span>
-        <span class="numero">${euro(38 * 18)}</span>
-        <p class="nota" style="margin-top:8px">38 visite di clienti tornati × scontrino medio 18 € dichiarato da te. Il piano Pro costa ${euro(59)} al mese.</p>
+        <span class="etichetta">Visite in più grazie agli avvisi</span>
+        <span class="numero">${num(21)}</span>
+        <p class="nota" style="margin-top:8px">Confronto con 1 cliente su 5 che gli avvisi non li riceve: 0,42 visite a testa contro 0,30, su 176 clienti avvisati. Con lo scontrino medio di 18 € dichiarato da te sono circa ${euro(21 * 18)}. Il piano Pro costa ${euro(59)} al mese.</p>
       </div>
       <div class="scheda tasto garanzia-stato">
-        <span class="etichetta">Garanzia del primo mese</span>
-        <div class="progresso" style="--p:40%"><i></i></div>
-        <p class="nota">Se nel primo mese pagato nessun cliente torna con la carta, il secondo è gratis. Sei a 38 clienti tornati: la carta lavora.</p>
+        <span class="etichetta">Garanzia 100 in 30</span>
+        <div class="progresso" style="--p:100%"><i></i></div>
+        <p class="nota">Obiettivo: 100 clienti iscritti in 30 giorni. Sei a 142: obiettivo raggiunto al giorno 19.</p>
         <div class="condizione">${ico('ok')}<span>QR stampato e al banco</span><span class="pill ok">Fatto</span></div>
         <div class="condizione">${ico('ok')}<span>Notifiche mandate questo mese</span><span class="pill ok">${stato.mandate}</span></div>
       </div>
