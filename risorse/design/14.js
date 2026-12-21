@@ -5,14 +5,14 @@
  ui.validAt=(i,d)=>fits(i,d);ui.visitAt=()=>formatHour(hour)
  const timeDisplay=h=>`<div class="flip" role="img" aria-label="${formatHour(h)}">${[...formatHour(h)].map((s,k)=>s===':'?'<i aria-hidden="true">:</i>':`<b aria-hidden="true" style="--j:${k}">${s}</b>`).join('')}</div>`
  const matched=()=>places.filter(i=>fits(i))
- const timetools=()=>`<div class="line station-cap">${I('calendar-blank')}<span>${days[weekday]}</span><span class="time-zone">Bologna</span></div>
+ const timetools=()=>`<div class="line station-cap">${I('calendar-blank')}<span>${days[weekday]}</span><span class="time-zone">Palermo</span></div>
  <div class="choose-day">${allDays.map(n=>btn('dow:'+n,days[n].slice(0,3),'',days[n],`aria-pressed="${weekday===n}"`)).join('')}</div>
  <div class="time-plate">${timeDisplay(hour)}</div>
  <div class="slider-14">${circle('turn:-0.5','minus','Indietro di mezz’ora')}<div><input id="hour" type="range" min="7" max="23" step=".5" value="${hour}" aria-label="Orario della pausa" aria-valuetext="${formatHour(hour)}"><small><span>07:00</span><span>15:00</span><span>23:00</span></small></div>${circle('turn:0.5','plus','Avanti di mezz’ora')}</div>`
  const row14=i=>{const v=V[i];return link(i,`<div class="bay">${id2(i+1)}</div>${pic(v.photos[0],'','',true)}<div class="arrival"><h3>${v.n}</h3><span>${v.offer}</span></div><div class="t-mark">${showEvery?`<span>${period(i)}</span>`:''}<span>${when(i)}</span><small>${duration(i)}</small></div><div class="bill14">${money(i)}</div>${I('arrow-up-right')}`,'row14')}
  function list14(){const a=showEvery?places:matched();return `${a.length?`<div class="board-key" aria-hidden="true"><div>N°</div><div>Locale</div><div>Fascia</div><div>Con card</div></div>${a.map(row14).join('')}`:`<div class="empty14">${I('clock-countdown')}<h3>Prova un’altra fascia</h3><p>${days[weekday]} alle ${formatHour(hour)} nessuno sconto coincide con la tua pausa.</p>${btn('lunch','Vedi martedì alle 13','cta')}</div>`}`}
  const title14=()=>showEvery?'Tutti i locali':`${matched().length} ${matched().length===1?'offerta':'offerte'} alle ${formatHour(hour)}`
- ui.home=()=>`${nav()}<main class="terminal"><section class="clockboard"><div class="line label">${I('train-simple')} Bologna <span>/</span> Sconti studenti</div><h1>Quando <br>hai pausa?</h1><div class="station-dial">${timetools()}</div></section>
+ ui.home=()=>`${nav()}<main class="terminal"><section class="clockboard"><div class="line label">${I('train-simple')} Palermo <span>/</span> Sconti studenti</div><h1>Quando <br>hai pausa?</h1><div class="station-dial">${timetools()}</div></section>
  <section class="platform" id="esplora"><div class="line"><h2 aria-live="polite">${title14()}</h2>${search()}</div>
  <div class="tab14">${btn('show14:0','Alla mia ora','','',`aria-pressed="${!showEvery}"`)}${btn('show14:1','Tutti i locali','','',`aria-pressed="${showEvery}"`)}</div>
  <div class="platform-body">${list14()}</div><p class="station-note">${I('info')} Le fasce indicano quando vale lo sconto. Gli orari di apertura possono variare.</p></section></main>`

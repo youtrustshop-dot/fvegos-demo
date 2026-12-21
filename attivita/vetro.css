@@ -136,3 +136,13 @@
 .app-riga em{font-style:normal;font-size:.9em;color:#30d158}
 
 @media (prefers-reduced-motion:reduce){.ios,.ios *{animation:none!important}}
+
+/* Dettagli dell'offerta: una colonna di testo leggibile, stessa base di Carbonio */
+.dettagli .stretto{max-width:720px}
+.dettagli .sec{padding-top:clamp(110px,14vw,160px)}
+.dettagli .occhiello{color:var(--fg-2);font-size:15px;margin:0 0 10px}
+.dettagli h2{font:590 clamp(21px,2vw,26px)/1.25 var(--display);letter-spacing:-.03em;margin:clamp(36px,5vw,52px) 0 14px;scroll-margin-top:110px}
+.dettagli ul{margin:0;padding:0 0 0 1.1em;display:grid;gap:10px;color:var(--fg-2)}
+.dettagli p{color:var(--fg-2)}
+.dettagli a,.piani-dettagli a,.garanzia p a,.faq-r a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.piani-dettagli{margin-top:clamp(20px,3vw,28px)}

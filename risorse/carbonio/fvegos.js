@@ -4,11 +4,11 @@
 const FVApp=window.FVApp=(()=>{
  const {logo,linkTo:L}=FVsite
  const groups=[
-  ['home','Esplora','compass',fvMetalHero,'Sconti studenti a Bologna'],
+  ['home','Esplora','compass',fvMetalHero,'Sconti studenti a Palermo'],
   ['oggi','Oggi','sun',fvNight,'Dopo le lezioni'],
-  ['citta','Mappa 3D','map-trifold',fvTown,'Bologna in 3D'],
+  ['citta','Mappa 3D','map-trifold',fvTown,'Palermo in 3D'],
   ['budget','Budget','receipt',fvReceipt,'Scegli il budget'],
-  ['manifesti','Manifesti','stack',fvPosters,'Manifesti a Bologna']
+  ['manifesti','Manifesti','stack',fvPosters,'Manifesti a Palermo']
  ]
  const section=()=>location.hash.slice(1).split('/')[0]||'home'
  const match=()=>Math.max(0,groups.findIndex(q=>q[0]===section()))
@@ -90,14 +90,14 @@ const FVApp=window.FVApp=(()=>{
   return `<div class="fa-picks" role="group" aria-label="Filtri rapidi">${samples.map(([n,i,t,k])=>btn('faQuick:'+n,I(i)+`<div><b>${t}</b><small>${k}</small></div>`+I('arrow-up-right'),'')).join('')}</div>`
  }
  const reels=[
-  ['oggi','notte','Oggi a Bologna','Un’idea per ogni ora della giornata.'],
+  ['oggi','notte','Oggi a Palermo','Un’idea per ogni ora della giornata.'],
   ['citta','miniatura','Mappa 3D','Trova le offerte vicino al campus.'],
   ['budget','spicchio','Il mio budget','Scegli la spesa per persona.'],
   ['manifesti','palco','Manifesti','Concerti, cinema e posti da scoprire.']
  ]
  function more(){
   const k=match()
-  return `<section class="fa-more"><h2>Esplora Bologna</h2><div class="fa-minis">${reels.filter(([key])=>key!==selected()).map(([key,img,t,te])=>L(key,`<div>${pic(img,'','')}${I('arrow-up-right')}</div><h3>${t}</h3><p>${te}</p>`)).join('')}</div></section>`
+  return `<section class="fa-more"><h2>Esplora Palermo</h2><div class="fa-minis">${reels.filter(([key])=>key!==selected()).map(([key,img,t,te])=>L(key,`<div>${pic(img,'','')}${I('arrow-up-right')}</div><h3>${t}</h3><p>${te}</p>`)).join('')}</div></section>`
  }
  function home(){
   const k=match(),slot=groups[k]

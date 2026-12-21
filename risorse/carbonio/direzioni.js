@@ -6,7 +6,7 @@ const FVscena={fin:Math.max(0,Math.min(2,Number(storeGet('metallo',0))||0)),nigh
 const finiture=['Grafite','Argento','Laguna']
 const notti=[
  {when:'13:00',type:'Pranzo',img:'tavola',venue:0,body:'La pizza del giorno sotto i portici.',t:'Ci vediamo',em:'a pranzo?',alt:'Una fetta di pizza appena sfornata.'},
- {when:'19:30',type:'Cinema',img:'notte',venue:2,body:'Un film al Cinema Astra con la tua card.',t:'Bologna',em:'dopo le lezioni.',alt:'Tre amici all’uscita del cinema sotto i portici di Bologna.'},
+ {when:'19:30',type:'Cinema',img:'notte',venue:2,body:'Un film al Cinema Astra con la tua card.',t:'Palermo',em:'dopo le lezioni.',alt:'Tre amici all’uscita del cinema sotto i portici di Palermo.'},
  {when:'21:30',type:'Concerto',img:'palco',venue:3,body:'Musica dal vivo in Bolognina.',t:'Sotto',em:'il palco.',alt:'Una cantante sul palco di un piccolo club.'}
 ]
 const posters=[3,0,2,4,1,5,6,7]
@@ -19,7 +19,7 @@ const tabFV=(a,v,html,active,aria='')=>btn(a+':'+v,html,'',aria,`aria-pressed="$
 function fvMetalHero(){
  return `<div class="lega">
  <div class="lega-intro fv-arrive">
- <div class="carbon-label"><span class="pulse-dot"></span> Card studenti <b>/</b> Bologna</div>
+ <div class="carbon-label"><span class="pulse-dot"></span> Card studenti <b>/</b> Palermo</div>
  <h1>La tua città<br><em>costa meno.</em></h1>
  <p>Una pizza a ${money(0)}, un film a ${money(2)}. Trova uno sconto e mostra la tua card prima di pagare.</p>
  <div class="row">${fvCta('explore','Esplora i locali','arrow-down')}${btn('how',I('play-fill')+'Come funziona','fv-more')}</div>
@@ -38,7 +38,7 @@ function fvMetalHero(){
 }
 function fvNightText(){
  const j=FVscena.night,{when,type,img,venue:i,body,t,em,alt}=notti[j]
- return `<div class="night-text fv-arrive"><div class="carbon-label"><span class="pulse-dot"></span> Bologna <b>/</b> ${when}</div>
+ return `<div class="night-text fv-arrive"><div class="carbon-label"><span class="pulse-dot"></span> Palermo <b>/</b> ${when}</div>
  <h1>${t}<br><em>${em}</em></h1><p>${body}</p>${fvFull(i,V[i].n+' · '+money(i))}</div>`
 }
 function fvNight(){
@@ -55,7 +55,7 @@ function fvCitySpot(){
 }
 function fvTown(){
  return `<div class="fvt-stage">
- <div class="fvt-caption fv-arrive"><div class="carbon-label">${I('map-pin')} Bologna <b>/</b> ${V.length} locali</div><h1>A due passi<br><em>dal campus.</em></h1>
+ <div class="fvt-caption fv-arrive"><div class="carbon-label">${I('map-pin')} Palermo <b>/</b> ${V.length} locali</div><h1>A due passi<br><em>dal campus.</em></h1>
  <p>Scegli un’insegna sulla mappa per vedere lo sconto e il tempo a piedi.</p>
  <div class="fvt-spot" aria-live="polite">${fvCitySpot()}</div>
  <div class="fvt-choices">${circle('pinStep:-1','caret-left','Locale precedente')}<span><b data-town-count>${id2(FVscena.city+1)}</b> / ${id2(places.length)}</span>${circle('pinStep:1','caret-right','Locale successivo')}${btn('explore',I('list-bullets')+'Vedi elenco','fv-more')}</div></div>
@@ -69,7 +69,7 @@ function fvTckList(){return places.filter(i=>i!==6&&price(i)<=FVscena.budget).so
 function fvTckPaper(){
  const ids=fvTckList(),k=wrap(FVscena.ticket,ids.length||1),i=ids[k],v=V[i]
  return v?`<div class="paper-text"><div class="fvr-stamp">${FVsite.symbol()}<b>Fvegos</b></div>
- <div class="fvr-divider"></div><small>BOLOGNA <b>${id2(k+1)} / ${id2(ids.length)}</b></small>
+ <div class="fvr-divider"></div><small>PALERMO <b>${id2(k+1)} / ${id2(ids.length)}</b></small>
  <h2>${v.n}</h2><p>${v.product}</p>
  <div class="fvr-lines"><span>Prezzo</span><s>${eur(v.price)}</s><span>${v.kind==='gift'?'Panna inclusa':'Sconto Fvegos'}</span><b>−${less(i)}</b></div>
  <div class="fvr-divider"></div>
@@ -98,7 +98,7 @@ function posterFoot(){
  return `<div class="fvp-details"><span><b>${v.n}</b> <em>${v.area}</em></span><small>${v.offer} · ${hours(i)}</small></div>${fvFull(i,i===6?'Scopri il locale':'Vedi l’offerta · '+money(i))}`
 }
 function fvPosters(){
- return `<div class="fvp-stage"><div class="fvp-copy fv-arrive"><div class="carbon-label"><i class="pulse-dot"></i> A Bologna <b>/</b> 08 locali</div><h1>Cosa ti va <span>di <em>fare?</em></span></h1></div>
+ return `<div class="fvp-stage"><div class="fvp-copy fv-arrive"><div class="carbon-label"><i class="pulse-dot"></i> A Palermo <b>/</b> 08 locali</div><h1>Cosa ti va <span>di <em>fare?</em></span></h1></div>
  <div class="fvp-shelf" tabindex="0" role="group" aria-label="Locandine, sfoglia con le frecce sinistra e destra">${posters.map((i,j)=>posterPiece(i,j,j===FVscena.post)).join('')}
  <div class="fvp-step">${circle('postStep:-1','arrow-left','Manifesto precedente')}${circle('postStep:1','arrow-right','Manifesto successivo')}</div></div>
  <div class="fvp-toolbar"><div class="fvp-pages">${posters.map((i,j)=>tabFV('postSelect',j,`<i></i>`,j===FVscena.post,'Scegli '+V[i].n)).join('')}</div>

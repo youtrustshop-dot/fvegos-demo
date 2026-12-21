@@ -1,13 +1,13 @@
 
 const stories=[
- {img:'portici',title:'Bologna,<br><em>dopo lezione.</em>',label:'Pausa pranzo',k:0,tag:'Una pizza tra amici'},
+ {img:'portici',title:'Palermo,<br><em>dopo lezione.</em>',label:'Pausa pranzo',k:0,tag:'Una pizza tra amici'},
  {img:'rituale',title:'Prima di<br><em>entrare in aula.</em>',label:'Colazione',k:1,tag:'Il primo caffè'},
  {img:'night',title:'Ci vediamo<br><em>sotto il palco.</em>',label:'Musica live',k:3,tag:'Questa sera'}
 ]
 let story=0
 function scene(){
  const s=stories[story],v=V[s.k]
- return `<div class="scene-in">${pic(s.img,'cover-art','')}<div class="caption"><div class="label">${I('map-pin-fill')} Bologna, Italia</div>
+ return `<div class="scene-in">${pic(s.img,'cover-art','')}<div class="caption"><div class="label">${I('map-pin-fill')} Palermo, Italia</div>
  <h1>${s.title}</h1><p>Sconti per chi studia, dalla prima ora all’ultimo concerto. Ti basta la card Fvegos.</p>${btn('explore','Esplora i locali'+I('arrow-down'),'cta')}</div>
  ${link(s.k,`<div>${pic(v.photos[0],'','',true)}</div><span><small>${s.label} · ${v.walk} min</small><b>${v.n}</b><strong>${v.offer}</strong></span><i>${I('arrow-up-right')}</i>`,'focus-ticket',`Vedi ${v.n}, ${v.offer}`)}</div>`
 }

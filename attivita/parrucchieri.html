@@ -11,7 +11,7 @@
 <link rel="icon" href="../risorse/carbonio/icon.png">
 <link rel="stylesheet" href="stile.css?v=28">
 <link rel="stylesheet" href="vendita.css?v=28">
-<link rel="stylesheet" href="vetro.css?v=30">
+<link rel="stylesheet" href="vetro.css?v=31">
 </head>
 <body data-settore="salone">
 <svg class="vetro-filtri" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="vetro-liquido" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="onde"/><feGaussianBlur in="onde" stdDeviation="2.5" result="morbide"/><feDisplacementMap in="SourceGraphic" in2="morbide" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -49,7 +49,7 @@
       <div class="azioni entra d2">
         <a class="btn p" href="#prenota" data-apri="prenota">Prova 14 giorni gratis <span data-ico="freccia" data-ico-class="freccia"></span></a>
       </div>
-      <p class="nota entra d3">Poi da 24,90 € al mese. Se in 30 giorni la carta non arriva a 100 clienti, il mese dopo è gratis.</p>
+      <p class="nota entra d3">Poi da 24,90 € al mese. Con la garanzia 100 in 30.</p>
     </div>
 
     <div class="oggetto entra d1" id="oggetto">
@@ -138,13 +138,11 @@
   <div class="wrap">
     <h2 class="entra titolo-sez">14 giorni gratis. Poi scegli il piano.</h2>
     <div class="piani" id="piani"></div>
-    <p class="su-misura entra">Più di 5 sedi: Su misura, da 199 € al mese, con il tuo marchio e i collegamenti ai tuoi programmi. <a href="#prenota" data-apri="prenota">Chiedi il prezzo per le tue sedi</a></p>
-    <p class="su-misura extra entra">Se serve di più: 10 notifiche in più a 4,90 €, una sede in più a 19 € al mese, oppure il servizio Te la preparo io, a 79 € una volta sola: carta disegnata, QR stampato e prima notifica scritta insieme.</p>
-    <p class="nota entra" style="margin-top:14px">Prova di 14 giorni con carta, disdetta prima del giorno 15 senza addebiti. IVA esclusa.</p>
+    <p class="nota entra piani-dettagli">Più di 5 sedi, servizi in più e come funziona la prova: <a href="dettagli.html">tutti i dettagli dell'offerta</a>.</p>
     <div class="garanzia entra" id="garanzia">
       <span class="garanzia-tit">Garanzia 100 in 30</span>
-      <h3>100 clienti iscritti alla tua carta in 30 giorni. Se non ci arrivi, il mese dopo è gratis, e così ogni mese finché non ci arrivi, fino a 2 mesi.</h3>
-      <p>Lo conta l'app da sola, senza moduli. Ti chiediamo una cosa: il cartello con il QR in vista alla cassa.</p>
+      <h3>100 clienti iscritti alla tua carta in 30 giorni, o il mese dopo non lo paghi.</h3>
+      <p>Lo conta l'app da sola. <a href="dettagli.html#garanzia">Come funziona la garanzia</a></p>
     </div>
   </div>
 </section>
@@ -157,7 +155,7 @@
       <details><summary>Devo fare sconti ai clienti?<i></i></summary><div class="faq-r"><p>No. Le notifiche portano clienti a prezzo pieno. Il premio dopo i timbri lo scegli tu.</p></div></details>
       <details><summary>Quanto tempo mi chiede?<i></i></summary><div class="faq-r"><p>5 minuti per creare la carta. Poi una notifica quando hai un'ora vuota: due righe dal telefono.</p></div></details>
       <details><summary>I miei clienti devono scaricare un'app?<i></i></summary><div class="faq-r"><p>No. Inquadrano il QR alla cassa e la carta va nel Wallet di Apple o di Google. Il timbro lo mette chi sta alla cassa, in due secondi.</p></div></details>
-      <details><summary>Cosa succede dopo i 14 giorni?<i></i></summary><div class="faq-r"><p>Per la prova ti chiediamo la carta: il primo addebito arriva il giorno 15 e ti avvisiamo 3 giorni prima. Se disdici prima, non paghi niente.</p></div></details>
+      <details><summary>Posso provarla prima di decidere?<i></i></summary><div class="faq-r"><p>Sì, per 14 giorni gratis, con tutte le funzioni del piano che scegli. <a href="dettagli.html#prova">Come funziona la prova</a></p></div></details>
       <details><summary>Chi vede i dati dei miei clienti?<i></i></summary><div class="faq-r"><p>Tu e Fvegos, per far funzionare la carta. Le notifiche arrivano solo a chi le ha accettate, e ognuno può spegnerle con un tocco.</p></div></details>
     </div>
   </div>
@@ -180,7 +178,7 @@
     <div class="piede-alto">
       <div class="piede-marchio"><span class="brand" data-marchio=""></span></div>
       <nav class="piede-link" aria-label="Link in fondo">
-        <a href="#offerta">Piani</a><a href="#domande">Domande</a><a href="#prenota" data-apri="prenota">Prova gratis</a>
+        <a href="#offerta">Piani</a><a href="#domande">Domande</a><a href="dettagli.html">Dettagli dell'offerta</a><a href="#prenota" data-apri="prenota">Prova gratis</a>
       </nav>
     </div>
     <div class="piede-basso">
@@ -202,13 +200,13 @@
     <div class="campo"><label for="pr-quando">Settore</label><select id="pr-quando"><option>Bar</option><option>Ristorante o pizzeria</option><option>Salone</option><option>Palestra</option><option>Altro</option></select></div>
     <div class="anteprima" id="pr-anteprima" aria-live="polite"></div>
     <button class="btn p big largo" value="ok">Crea la mia carta</button>
-    <p class="nota">Primo addebito il giorno 15, con avviso 3 giorni prima. Nella dimostrazione non si crea nessun account e nessun dato lascia il dispositivo.</p>
+    <p class="nota">Primo addebito il giorno 15, con avviso 3 giorni prima: <a href="dettagli.html#prova">dettagli</a>. Nella dimostrazione non si crea nessun account e nessun dato lascia il dispositivo.</p>
   </form>
 </dialog>
 
 <script src="../risorse/carbonio/segno.js"></script>
 <script src="js/comune.js?v=28"></script>
 <script src="js/metallo.js?v=28"></script>
-<script src="js/vendita.js?v=32"></script>
+<script src="js/vendita.js?v=33"></script>
 </body>
 </html>

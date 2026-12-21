@@ -5,7 +5,7 @@ function meter(){return `<div class="meter" aria-hidden="true">${Array.from({len
 function artDisc(i){return `<div class="disc7"><div>${pic('vinyl','','Disco in vinile')}<span>${pic(V[i].photos[0],'','',true)}</span><b></b></div></div>`}
 function stage7(){
  const i=playlist[track],v=V[i]
- return `<div class="soundstage"><div class="copy7"><div class="label">${I('radio')} Bologna FM &nbsp; / &nbsp; Selezione studenti</div><h1>${v.n}</h1><p>${v.offer}. <span>${hours(i)}</span></p>${go(i,'Apri il biglietto')}</div>${artDisc(i)}</div>`
+ return `<div class="soundstage"><div class="copy7"><div class="label">${I('radio')} Palermo FM &nbsp; / &nbsp; Selezione studenti</div><h1>${v.n}</h1><p>${v.offer}. <span>${hours(i)}</span></p>${go(i,'Apri il biglietto')}</div>${artDisc(i)}</div>`
 }
 function controls7(){return `<div class="controls7">${circle('skip7:-1','caret-left','Traccia precedente')}<span>${id2(track+1)} / 08</span>${circle('skip7:1','caret-right','Traccia successiva')}${meter()}${motion()}</div>`}
 function list7(){
@@ -14,5 +14,5 @@ function list7(){
 ui.home=()=>`<main><div class="club7">${pic('night','wide7','')}${nav('',`<nav>${btn('explore','Scaletta')}${btn('saved','Salvati')}${btn('how','Come funziona')}</nav>`)}<div id="front7" aria-live="polite">${stage7()}</div><div class="bar7">${controls7()}${btn('explore','Scorri la scaletta '+I('arrow-down'),'back')}</div></div>${list7()}</main>`
 actions.skip7=d=>{track=wrap(track+Number(d),8);$('#front7').innerHTML=stage7();$('.controls7 span').textContent=id2(track+1)+' / 08';$$('.track').forEach(e=>e.dataset.live=e.dataset.track==track)}
 actions.tune=n=>{track=+n;actions.skip7(0);goHome()}
-ui.venue=i=>{const v=V[i];return `${nav()}<main class="room7">${back('Ritorna alla scaletta')}<div class="show7"><div class="bill7">${pic(v.photos[0],'',v.n)}<div class="line"><span class="label">${I('waveform')} ${v.type}</span>${heart(i)}</div><div><h1>${v.n}</h1><p>${v.address} / Bologna</p></div></div>
+ui.venue=i=>{const v=V[i];return `${nav()}<main class="room7">${back('Ritorna alla scaletta')}<div class="show7"><div class="bill7">${pic(v.photos[0],'',v.n)}<div class="line"><span class="label">${I('waveform')} ${v.type}</span>${heart(i)}</div><div><h1>${v.n}</h1><p>${v.address} / Palermo</p></div></div>
  <aside><div class="line"><span class="label">${I('ticket')} Pass studenti</span><strong>FV / ${id2(playlist.indexOf(i)+1)}</strong></div><div class="big7">${discount(i)}</div><h2>${v.offer}</h2><div class="product">${v.product}${pricePair(i)}</div><p>${v.rule}</p>${datePick(i)}${usePass(i)}</aside></div><section class="reverse7">${placeText(i)}${gallery(i)}</section></main>${more(i)}`}

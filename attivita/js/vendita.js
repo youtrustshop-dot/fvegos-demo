@@ -125,7 +125,20 @@
     const tasti = '<div class="b-tasti"><i><svg viewBox="0 0 24 24"><path d="M8 2h8v4l-2 3v13h-4V9L8 6z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></div>';
     const sfondo = `style="--foto:url(../risorse/foto/${foto}.webp)"`;
     const notifica = (titolo, testo, quando, cls = '') => `<div class="ios-notifica ${cls}">${wallet}<div><p><b>${esc(titolo)}</b><time>${quando}</time></p><span>${esc(testo)}</span></div></div>`;
-    const blocco = notifiche => `<div class="ios ios-blocco" ${sfondo}><div class="b-sfondo"></div><p class="b-data">martedì 14 gennaio</p><p class="b-ora">18:40</p><div class="b-notifiche">${notifiche}</div>${tasti}</div>`;
+    /* Il telefono mostra l'ora e la data di chi guarda, come un iPhone vero, e le aggiorna ogni minuto */
+    const adesso = () => {
+      const d = new Date();
+      return {ora: d.toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'}),
+              data: d.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'})};
+    };
+    const segnaOra = () => {
+      const a = adesso();
+      document.querySelectorAll('.telefono .stato-barra > span:first-child, .telefono .b-ora').forEach(e => { if (e.textContent !== a.ora) e.textContent = a.ora; });
+      document.querySelectorAll('.telefono .b-data').forEach(e => { if (e.textContent !== a.data) e.textContent = a.data; });
+    };
+    segnaOra();
+    setTimeout(() => { segnaOra(); setInterval(segnaOra, 60000); }, (60 - new Date().getSeconds()) * 1000 + 50);
+    const blocco = notifiche => `<div class="ios ios-blocco" ${sfondo}><div class="b-sfondo"></div><p class="b-data">${adesso().data}</p><p class="b-ora">${adesso().ora}</p><div class="b-notifiche">${notifiche}</div>${tasti}</div>`;
     const barre = [22, 30, 18, 26, 34, 20, 92].map((h, i) => `<i style="--h:${h}%"${i === 6 ? ' class="su"' : ''}></i>`).join('');
     const scene = [
       () => `<div class="ios ios-cam" ${sfondo}><div class="cam-foto"></div><div class="cam-cartello"><b>${esc(nome)}</b><div class="cam-qr">${FV.qr(nome)}<i class="mira"></i></div></div><div class="cam-chip">${wallet}<span>Aggiungi a Wallet</span></div><div class="cam-scatto"><i></i></div></div>`,
@@ -206,6 +219,7 @@
   ];
   let periodo = 'mese';
   const disegnaPiani = () => {
+    if (!$('#piani')) return;
     $('#piani').innerHTML = piani.map(p => {
       if (!p.mese) return `<article class="piano-card misura"><h3>${p.nome}</h3><p class="per">${p.per}</p><div class="cifra"><b>A preventivo</b></div><p class="risparmio">Prezzo sul tuo numero di sedi</p><ul>${p.voci.map(x => `<li>${FV.ico('ok')}${x}</li>`).join('')}</ul><a class="btn s largo" href="#prenota" data-apri="prenota">Chiedi il prezzo per le tue sedi</a></article>`;
       const prezzo = periodo === 'anno' ? p.mese * 10 : p.mese;

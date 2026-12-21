@@ -12,7 +12,7 @@ function header16(){
 }
 function hero16(){
  const i=choices16[current16],v=V[i]
- return `<div class="case16"><div class="claim16"><span class="over16">${I('graduation-cap')} Sconti studenti · Bologna</span>
+ return `<div class="case16"><div class="claim16"><span class="over16">${I('graduation-cap')} Sconti studenti · Palermo</span>
  <h1>${titles16[current16]} <br>a <em>${money(i)}<svg viewBox="0 0 202 20" fill="none" aria-hidden="true"><path d="M5 15Q83 -2 197 11" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg></em></h1>
  <p>${['Da <b>Forno Lento</b> la pizza del giorno costa 10 €. Con la card Fvegos ne risparmi 2.','Cappuccino e brioche da <b>Luce</b>. Con la card risparmi 1 € sulla colazione.','Un film al <b>Cinema Astra</b>. Con la card paghi 6 € invece di 9 € sul biglietto intero.'][current16]}</p>
  <div class="row">${go(i,'Vedi lo sconto')}${btn('explore','Tutti i locali '+I('arrow-down'),'sub16')}</div>
@@ -70,7 +70,7 @@ actions.filters16=filters16
 actions.apply16=()=>{day16=+$('#d16').value;at16=+$('#t16').value;limit16=+$('#b16').value;closeBox();refresh16();exploreFocus()}
 actions.clearbox16=()=>{closeBox();actions.clear16('all');exploreFocus()}
 ui.home=()=>`${header16()}<main><section class="top16"><div class="feature16" aria-live="polite">${hero16()}</div>${choose16()}</section>
- <section class="browse16" id="esplora"><div class="line heading16"><h2>Sconti a Bologna</h2><div class="find16"><label>${I('magnifying-glass')}<input type="search" maxlength="60" aria-label="Cerca locale, zona o prodotto" id="search16" placeholder="Cerca un locale, una zona…" value="${esc(text16)}"></label>${btn('filters16',I('sliders-horizontal')+'Filtri','morefilters16')}</div></div>
+ <section class="browse16" id="esplora"><div class="line heading16"><h2>Sconti a Palermo</h2><div class="find16"><label>${I('magnifying-glass')}<input type="search" maxlength="60" aria-label="Cerca locale, zona o prodotto" id="search16" placeholder="Cerca un locale, una zona…" value="${esc(text16)}"></label>${btn('filters16',I('sliders-horizontal')+'Filtri','morefilters16')}</div></div>
  ${catbar()}<div id="tags16">${extra16()}</div><div id="results16">${results16()}</div></section></main>`
 ui.mount=i=>{if(i===-1){$('#search16').oninput=e=>{text16=e.target.value;refresh16()};$('#search16').onkeydown=e=>{if(e.key==='Enter')$('#results16 .card16 a')?.focus()};refresh16()}}
 function shot16(i,k){
