@@ -213,8 +213,8 @@
 
   /* Piani: tre a vista, il centrale consigliato */
   const piani = [
-    {nome: 'Base', mese: 24.9, per: 'Un locale che parte', voci: ['1 sede', 'Fino a 500 clienti con la carta', '8 notifiche al mese, mandate da te', 'Timbri senza limite', 'Ore vuote e clienti tornati']},
-    {nome: 'Pro', mese: 59, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['Fino a 2 sedi', 'Fino a 2.000 clienti con la carta', '30 notifiche al mese', 'Notifiche automatiche: compleanno, cliente sparito, ora vuota', 'Timbri senza limite']},
+    {nome: 'Base', mese: 24.9, per: 'Un locale che parte', voci: ['1 sede', 'Fino a 500 clienti con la carta', '8 notifiche al mese, mandate da te', 'I clienti portano gli amici: un timbro a chi invita, quando l’amico passa alla cassa', 'Timbri senza limite', 'Ore vuote e clienti tornati']},
+    {nome: 'Pro', mese: 59, per: 'Il locale che vuole riempire le ore vuote', top: true, voci: ['Fino a 2 sedi', 'Fino a 2.000 clienti con la carta', '30 notifiche al mese', 'Notifiche automatiche: compleanno, cliente sparito, ora vuota', 'I clienti portano gli amici: un timbro a chi invita, quando l’amico passa alla cassa', 'Timbri senza limite']},
     {nome: 'Rete', mese: 99, per: 'Più sedi, un solo conto', rete: true, voci: ['Fino a 5 sedi', 'Fino a 10.000 clienti con la carta', '100 notifiche al mese', 'Tutto il Pro, più confronto tra sedi e ruoli del personale', 'Timbri senza limite']}
   ];
   let periodo = 'mese';
